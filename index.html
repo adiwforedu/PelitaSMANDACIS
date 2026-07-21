@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelita SMANDACIS | Portal Pendidikan Inklusif SMAN 2 Ciamis</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="ph-fill ph-student"></i>
+                <span>Pelita<strong>SMANDACIS</strong></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#beranda" class="active">Beranda</a></li>
+                <li><a href="#panduan">Panduan Praktis</a></li>
+                <li><a href="#akomodasi">Akomodasi UDL</a></li>
+                <li><a href="#workspace">Ruang Kolaborasi</a></li>
+            </ul>
+            <button class="btn-primary" onclick="window.location.href='#panduan'">Mulai Panduan</button>
+            <div class="menu-toggle">
+                <i class="ph ph-list"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+        <div class="hero-content">
+            <div class="badge">Pusat Layanan Pendidik</div>
+            <h1>Pendidikan Inklusif SMA Berkualitas Nasional</h1>
+            <p>Panduan komprehensif bagi guru SMA untuk mengidentifikasi, merancang akomodasi, dan menciptakan ekosistem belajar yang ramah bagi seluruh Peserta Didik Berkebutuhan Khusus (PDBK).</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="document.getElementById('panduan').scrollIntoView({behavior: 'smooth'})">Lihat Alur Penanganan</button>
+                <button class="btn-secondary" onclick="document.getElementById('workspace').scrollIntoView({behavior: 'smooth'})"><i class="ph ph-google-logo"></i> Integrasi Workspace</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="glass-card stat-card top-left">
+                <i class="ph-fill ph-users-three"></i>
+                <div>
+                    <h4>Kolaborasi Guru</h4>
+                    <span>Praktik Baik</span>
+                </div>
+            </div>
+            <div class="glass-card stat-card bottom-right">
+                <i class="ph-fill ph-check-circle"></i>
+                <div>
+                    <h4>Standar UDL</h4>
+                    <span>Kemendikdasmen</span>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Siswa belajar bersama dalam kelas inklusif" class="main-image">
+        </div>
+    </section>
+
+    <!-- Why Inclusive Section -->
+    <section class="features">
+        <div class="section-header">
+            <h2>Pilar Pendidikan Inklusif</h2>
+            <p>Memastikan setiap anak memiliki akses, partisipasi, dan prestasi yang bermakna.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon-wrapper blue">
+                    <i class="ph-fill ph-magnifying-glass"></i>
+                </div>
+                <h3>Identifikasi Dini</h3>
+                <p>Panduan observasi perilaku dan belajar untuk mengenali potensi dan hambatan siswa secara akurat tanpa melabeli.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper yellow">
+                    <i class="ph-fill ph-puzzle-piece"></i>
+                </div>
+                <h3>Akomodasi Kurikulum</h3>
+                <p>Modifikasi materi, proses, dan evaluasi pembelajaran menggunakan prinsip Universal Design for Learning (UDL).</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper teal">
+                    <i class="ph-fill ph-handshake"></i>
+                </div>
+                <h3>Kolaborasi Multidisiplin</h3>
+                <p>Membangun kerja sama antara Guru Mapel, Guru Pembimbing Khusus (GPK), Orang Tua, dan Profesional.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practical Guide Section -->
+    <section id="panduan" class="guide-section">
+        <div class="guide-container">
+            <div class="guide-text">
+                <h2>Alur Penanganan PDBK di Kelas</h2>
+                <p>Apa yang harus Anda lakukan saat menemui siswa yang membutuhkan pendampingan khusus? Ikuti 4 langkah terstruktur berikut.</p>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Observasi & Identifikasi</h4>
+                            <p>Catat hambatan belajar dan perilaku spesifik menggunakan form skrining standar. Jangan langsung mendiagnosis.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Koordinasi dengan Tim Sekolah</h4>
+                            <p>Diskusikan hasil observasi dengan Guru BK, Wali Kelas, atau Guru Pembimbing Khusus (GPK) jika ada.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Penyusunan PPI (Program Pembelajaran Individual)</h4>
+                            <p>Rancang penyesuaian target belajar bersama orang tua siswa berdasarkan asesmen yang ada.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-content last">
+                            <button class="btn-primary outline">Unduh Form Identifikasi (Google Docs)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="guide-illustration">
+                <div class="blob-bg"></div>
+                <img src="https://images.unsplash.com/photo-1531497865144-0464ef8fb9a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Guru berdiskusi">
+            </div>
+        </div>
+    </section>
+
+    <!-- UDL & Accommodation Section -->
+    <section id="akomodasi" class="accommodation">
+        <div class="section-header">
+            <h2>Panduan Akomodasi Spesifik</h2>
+            <p>Pilih kategori untuk melihat rekomendasi penyesuaian pembelajaran dan lingkungan.</p>
+        </div>
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab-btn active" data-target="autisme">Autisme / Neurodivergent</button>
+                <button class="tab-btn" data-target="adhd">ADHD</button>
+                <button class="tab-btn" data-target="disleksia">Disleksia</button>
+                <button class="tab-btn" data-target="sensorik">Hambatan Sensorik</button>
+            </div>
+            <div class="tab-content">
+                <div id="autisme" class="tab-pane active">
+                    <div class="pane-grid">
+                        <div class="pane-info">
+                            <h3>Akomodasi untuk Siswa dengan Autisme</h3>
+                            <ul class="check-list">
+                                <li><i class="ph-bold ph-check"></i> <strong>Lingkungan:</strong> Berikan tempat duduk yang minim distraksi visual/auditori.</li>
+                                <li><i class="ph-bold ph-check"></i> <strong>Instruksi:</strong> Gunakan bahasa langsung, jelas, dan hindari kiasan yang ambigu.</li>
+                                <li><i class="ph-bold ph-check"></i> <strong>Rutinitas:</strong> Berikan jadwal visual dan beritahu jauh-jauh hari jika ada perubahan jadwal.</li>
+                                <li><i class="ph-bold ph-check"></i> <strong>Tugas:</strong> Pecah tugas besar menjadi langkah-langkah kecil (chunking).</li>
+                            </ul>
+                        </div>
+                        <div class="pane-action">
+                            <div class="google-card">
+                                <i class="ph-fill ph-file-doc" style="color: #4285F4;"></i>
+                                <div>
+                                    <h5>Template Modul Ajar (Autisme)</h5>
+                                    <a href="#">Buka di Google Docs &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="adhd" class="tab-pane">
+                    <div class="pane-grid">
+                        <div class="pane-info">
+                            <h3>Akomodasi untuk Siswa dengan ADHD</h3>
+                            <ul class="check-list">
+                                <li><i class="ph-bold ph-check"></i> <strong>Fokus:</strong> Gunakan 'Brain Breaks' setiap 15-20 menit.</li>
+                                <li><i class="ph-bold ph-check"></i> <strong>Tugas:</strong> Berikan satu instruksi pada satu waktu (jangan bertumpuk).</li>
+                                <li><i class="ph-bold ph-check"></i> <strong>Fisik:</strong> Izinkan siswa bergerak dengan tujuan (misal: membagikan kertas).</li>
+                            </ul>
+                        </div>
+                        <div class="pane-action">
+                            <div class="google-card">
+                                <i class="ph-fill ph-file-doc" style="color: #4285F4;"></i>
+                                <div>
+                                    <h5>Checklist Manajemen Kelas ADHD</h5>
+                                    <a href="#">Buka di Google Docs &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="disleksia" class="tab-pane">
+                    <div class="pane-grid">
+                        <div class="pane-info">
+                            <h3>Akomodasi untuk Siswa dengan Disleksia</h3>
+                            <ul class="check-list">
+                                <li><i class="ph-bold ph-check"></i> <strong>Materi:</strong> Gunakan font sans-serif besar (misal: OpenDyslexic atau Arial 14pt).</li>
+                                <li><i class="ph-bold ph-check"></i> <strong>Evaluasi:</strong> Izinkan asesmen lisan sebagai pengganti tes tertulis.</li>
+                                <li><i class="ph-bold ph-check"></i> <strong>Teknologi:</strong> Izinkan penggunaan fitur text-to-speech.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sensorik" class="tab-pane">
+                    <div class="pane-grid">
+                        <div class="pane-info">
+                            <h3>Akomodasi Hambatan Sensorik (Tunanetra/Tunarungu)</h3>
+                            <ul class="check-list">
+                                <li><i class="ph-bold ph-check"></i> <strong>Tunarungu:</strong> Posisikan siswa di depan, gunakan visual cues, sediakan teks (caption) pada video.</li>
+                                <li><i class="ph-bold ph-check"></i> <strong>Tunanetra:</strong> Deskripsikan secara lisan semua materi visual di papan tulis, sediakan materi softcopy.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Workspace Integration Area -->
+    <section id="workspace" class="workspace-integration">
+        <div class="workspace-container">
+            <div class="section-header center">
+                <h2>Ruang Kolaborasi (Google Workspace)</h2>
+                <p>Akses berbagai dokumen, formulir asesmen, dan data praktik baik melalui integrasi Google Workspace for Education.</p>
+            </div>
+            
+            <div class="workspace-grid">
+                <div class="w-card">
+                    <i class="ph-fill ph-google-drive-logo google-icon" style="color:#1FA463"></i>
+                    <h4>Drive Materi Bersama</h4>
+                    <p>Akses bank soal modifikasi dan modul ajar inklusif dari guru seluruh Indonesia.</p>
+                    <button class="btn-text">Buka Drive &rarr;</button>
+                </div>
+                <div class="w-card">
+                    <i class="ph-fill ph-file-text google-icon" style="color:#7B1FA2"></i>
+                    <h4>Form Asesmen Diagnostik</h4>
+                    <p>Gunakan Google Forms untuk memetakan gaya belajar dan profil siswa di awal semester.</p>
+                    <button class="btn-text">Gunakan Template &rarr;</button>
+                </div>
+                <div class="w-card">
+                    <i class="ph-fill ph-presentation-chart google-icon" style="color:#F4B400"></i>
+                    <h4>Slide Panduan In-House</h4>
+                    <p>Presentasi untuk disosialisasikan kepada rekan sejawat di sekolah (In-House Training).</p>
+                    <button class="btn-text">Buka Slides &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="ph-fill ph-student"></i>
+                    <span>Pelita<strong>SMANDACIS</strong></span>
+                </div>
+                <p>Portal Edukasi Layanan Inklusif Terpadu & Akomodatif (PELITA) SMAN 2 Ciamis yang berpedoman pada standar Kemendikdasmen RI.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Tautan Penting</h4>
+                <ul>
+                    <li><a href="#">Buku Panduan Resmi</a></li>
+                    <li><a href="#">Regulasi Pemerintah</a></li>
+                    <li><a href="#">Jurnal Penelitian Edukasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Kontribusi Praktik Baik</h4>
+                <p>Punya pengalaman menarik di kelas inklusif Anda?</p>
+                <button class="btn-primary outline small" style="margin-top:10px;"><i class="ph ph-paper-plane-tilt"></i> Kirim (Google Forms)</button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Tim Ahli Pendidikan Inklusif - Dibuat untuk Kemendikdasmen. Terinspirasi oleh praktik baik nasional.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
