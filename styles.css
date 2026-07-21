@@ -182,6 +182,12 @@ button {
     color: var(--accent-yellow);
 }
 
+.school-logo {
+    height: 2.5rem;
+    width: auto;
+    object-fit: contain;
+}
+
 .nav-links {
     display: flex;
     gap: 2rem;
