@@ -17,19 +17,34 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">
-                <img src="https://drive.google.com/thumbnail?id=1JCFrKHla7j0bxwJhPKL3u-niPBZybL5D&sz=w200" alt="Logo SMANDACIS" class="school-logo">
-                <span>Pelita<strong>SMANDACIS</strong></span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#beranda" class="active">Beranda</a></li>
-                <li><a href="#panduan">Panduan Praktis</a></li>
-                <li><a href="#akomodasi">Akomodasi UDL</a></li>
-                <li><a href="#workspace">Ruang Kolaborasi</a></li>
-            </ul>
-            <button class="btn-primary" onclick="window.location.href='#panduan'">Mulai Panduan</button>
+            <!-- Left: Mobile Menu Hamburger Toggle Icon (Mode HP) -->
             <div class="menu-toggle">
                 <i class="ph ph-list"></i>
+            </div>
+
+            <!-- Middle/Left: School Logo & Brand Title -->
+            <div class="logo">
+                <img id="navLogo" src="https://drive.google.com/thumbnail?id=1JCFrKHla7j0bxwJhPKL3u-niPBZybL5D&sz=w200" alt="Logo SMANDACIS" class="school-logo">
+                <span>Pelita<strong>SMANDACIS</strong></span>
+            </div>
+
+            <!-- Desktop Navigation Links -->
+            <ul class="nav-links">
+                <li><a href="#beranda" class="active">Beranda</a></li>
+                <li><a href="#panduan">Alur Penanganan</a></li>
+                <li><a href="#identik">IDENTIK</a></li>
+                <li><a href="#akomodasi">Akomodasi UDL</a></li>
+                <li><a href="#referensi">Referensi</a></li>
+                <li><a href="#galeri">Galeri Foto</a></li>
+                <li><a href="#workspace">Ruang Kolaborasi</a></li>
+            </ul>
+
+            <!-- Right: Action Buttons (Tombol Kelola di Kanan) -->
+            <div class="nav-actions" style="display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0;">
+                <button class="btn-primary desktop-only-btn" onclick="document.getElementById('panduan').scrollIntoView({behavior: 'smooth'})" style="padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap;">Mulai Panduan</button>
+                <a href="admin.html" style="background: #F8FAFC; color: #475569; border: 1px solid #CBD5E1; text-decoration: none; font-size: 0.85rem; padding: 0.45rem 0.85rem; border-radius: 8px; white-space: nowrap; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s;" title="Kelola Konten Website">
+                    <i class="ph-bold ph-gear" style="color: #64748B;"></i> Kelola
+                </a>
             </div>
         </div>
     </nav>
@@ -37,9 +52,9 @@
     <!-- Hero Section -->
     <section id="beranda" class="hero">
         <div class="hero-content">
-            <div class="badge">Pusat Layanan Pendidik</div>
-            <h1>Pendidikan Inklusif SMA</h1>
-            <p>Portal Edukasi Layanan Inklusif Terpadu & Akomodatif (PELITA) bagi guru SMAN 2 Ciamis untuk mengidentifikasi, merancang akomodasi, dan menciptakan ekosistem belajar yang ramah bagi seluruh Peserta Didik Berkebutuhan Khusus (PDBK).</p>
+            <div id="displayBadge" class="badge">Pusat Layanan Pendidik</div>
+            <h1 id="displayTitle">Pendidikan Inklusif SMA</h1>
+            <p id="displayDesc">Panduan komprehensif bagi guru SMA untuk mengidentifikasi, merancang akomodasi, dan menciptakan ekosistem belajar yang ramah bagi seluruh Peserta Didik Berkebutuhan Khusus (PDBK).</p>
             <div class="hero-buttons">
                 <button class="btn-primary" onclick="document.getElementById('panduan').scrollIntoView({behavior: 'smooth'})">Lihat Alur Penanganan</button>
                 <button class="btn-secondary" onclick="document.getElementById('workspace').scrollIntoView({behavior: 'smooth'})"><i class="ph ph-google-logo"></i> Integrasi Workspace</button>
@@ -60,7 +75,7 @@
                     <span>Kemendikdasmen</span>
                 </div>
             </div>
-            <img src="https://drive.google.com/thumbnail?id=1KEgzT7uX2pQ8zGMWMVdM51QFf8azzZ2D&sz=w1200" alt="Kegiatan inklusif SMAN 2 Ciamis" class="main-image">
+            <img id="heroImage" src="https://drive.google.com/thumbnail?id=1KEgzT7uX2pQ8zGMWMVdM51QFf8azzZ2D&sz=w1200" alt="Kegiatan inklusif SMAN 2 Ciamis" class="main-image">
         </div>
     </section>
 
@@ -68,32 +83,61 @@
     <section class="features">
         <div class="section-header">
             <h2>Pilar Pendidikan Inklusif</h2>
-            <p>Memastikan setiap anak memiliki akses, partisipasi, dan prestasi yang bermakna.</p>
+            <p>Klik salah satu pilar di bawah untuk melihat rujukan panduan resmi Kemendikdasmen RI.</p>
         </div>
         <div class="feature-grid">
-            <div class="feature-card">
+            <div class="feature-card" onclick="openPilarModal(1)" style="cursor: pointer; transition: transform 0.2s;" title="Klik untuk membuka detail Pilar 1">
                 <div class="icon-wrapper blue">
                     <i class="ph-fill ph-magnifying-glass"></i>
                 </div>
-                <h3>Identifikasi Dini</h3>
-                <p>Panduan observasi perilaku dan belajar untuk mengenali potensi dan hambatan siswa secara akurat tanpa melabeli.</p>
+                <h3>Identifikasi Dini & Asesmen</h3>
+                <p>Panduan observasi perilaku dan pemetaan profil belajar siswa secara akurat tanpa melabeli.</p>
+                <div style="margin-top: 1rem; color: var(--primary-blue); font-weight: 700; font-size: 0.85rem; display: flex; items-center; gap: 0.3rem;">
+                    <span>Lihat Panduan Resmi</span> <i class="ph ph-arrow-right"></i>
+                </div>
             </div>
-            <div class="feature-card">
+            <div class="feature-card" onclick="openPilarModal(2)" style="cursor: pointer; transition: transform 0.2s;" title="Klik untuk membuka detail Pilar 2">
                 <div class="icon-wrapper yellow">
                     <i class="ph-fill ph-puzzle-piece"></i>
                 </div>
-                <h3>Akomodasi Kurikulum</h3>
-                <p>Modifikasi materi, proses, dan evaluasi pembelajaran menggunakan prinsip Universal Design for Learning (UDL).</p>
+                <h3>Akomodasi Kurikulum & UDL</h3>
+                <p>Modifikasi materi, proses, dan evaluasi pembelajaran menggunakan kerangka Universal Design for Learning.</p>
+                <div style="margin-top: 1rem; color: #B45309; font-weight: 700; font-size: 0.85rem; display: flex; items-center; gap: 0.3rem;">
+                    <span>Lihat Panduan Resmi</span> <i class="ph ph-arrow-right"></i>
+                </div>
             </div>
-            <div class="feature-card">
+            <div class="feature-card" onclick="openPilarModal(3)" style="cursor: pointer; transition: transform 0.2s;" title="Klik untuk membuka detail Pilar 3">
                 <div class="icon-wrapper teal">
                     <i class="ph-fill ph-handshake"></i>
                 </div>
                 <h3>Kolaborasi Multidisiplin</h3>
-                <p>Membangun kerja sama antara Guru Mapel, Guru Pembimbing Khusus (GPK), Orang Tua, dan Profesional.</p>
+                <p>Sinergitas antara Guru Mapel, GPK, Orang Tua, dan Profesional dalam ekosistem sekolah ramah inklusi.</p>
+                <div style="margin-top: 1rem; color: #15803D; font-weight: 700; font-size: 0.85rem; display: flex; items-center; gap: 0.3rem;">
+                    <span>Lihat Panduan Resmi</span> <i class="ph ph-arrow-right"></i>
+                </div>
             </div>
         </div>
     </section>
+
+    <!-- Pilar Detail Modal Popup -->
+    <div id="pilarModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); z-index: 9999; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div style="background: white; border-radius: 24px; max-width: 750px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);">
+            <button onclick="closePilarModal()" type="button" style="position: absolute; top: 1.5rem; right: 1.5rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: #64748B;"><i class="ph ph-x"></i></button>
+            <div id="pilarModalContent">
+                <!-- Content injected dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Spesifikasi Alat Bantu Adaptif Modal Popup -->
+    <div id="toolModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div style="background: white; border-radius: 20px; max-width: 600px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 2rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3); border: 1px solid #E2E8F0;">
+            <button onclick="closeToolModal()" type="button" style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: #64748B;"><i class="ph ph-x"></i></button>
+            <div id="toolModalContent">
+                <!-- Tool Spec details injected dynamically via JS -->
+            </div>
+        </div>
+    </div>
 
     <!-- Practical Guide Section -->
     <section id="panduan" class="guide-section">
@@ -106,8 +150,11 @@
                     <div class="step">
                         <div class="step-number">1</div>
                         <div class="step-content">
-                            <h4>Observasi & Identifikasi</h4>
-                            <p>Catat hambatan belajar dan perilaku spesifik menggunakan form skrining standar. Jangan langsung mendiagnosis.</p>
+                            <h4>Observasi & Identifikasi Awal</h4>
+                            <p>Catat hambatan belajar dan perilaku spesifik menggunakan instrumen skrining standar. Jangan langsung mendiagnosis.</p>
+                            <a href="#identik" class="btn-primary" style="margin-top: 0.75rem; padding: 0.4rem 0.9rem; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem;">
+                                <i class="ph ph-lightning"></i> Buka Instrumen IDENTIK di Bawah
+                            </a>
                         </div>
                     </div>
                     <div class="step">
@@ -126,105 +173,460 @@
                     </div>
                     <div class="step">
                         <div class="step-content last">
-                            <button class="btn-primary outline">Unduh Form Identifikasi (Google Docs)</button>
+                            <button class="btn-primary outline" onclick="document.getElementById('identik').scrollIntoView({behavior: 'smooth'})">Mulai Skrining Sekarang</button>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="guide-illustration">
                 <div class="blob-bg"></div>
-                <img src="https://images.unsplash.com/photo-1531497865144-0464ef8fb9a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Guru berdiskusi">
+                <img id="alurImage" src="https://images.unsplash.com/photo-1531497865144-0464ef8fb9a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Guru berdiskusi">
             </div>
+        </div>
+    </section>
+
+    <!-- IDENTIK Application Integration (Contextually Placed directly after Step 1 of Guide) -->
+    <section id="identik" style="background-color: white; padding: 5rem 2rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="section-header">
+            <div id="identikBadge" class="badge" style="background: rgba(39, 174, 96, 0.15); color: #1e824c;">Perkakas Langkah 1</div>
+            <h2 id="identikTitle">Aplikasi Instrumen Identifikasi (IDENTIK)</h2>
+            <p id="identikDesc">Sesuai dengan <strong>Langkah 1 Alur Penanganan PDBK</strong> di atas, gunakan instrumen interaktif berikut untuk melakukan observasi dan skrining awal hambatan belajar peserta didik di SMAN 2 Ciamis.</p>
+        </div>
+        <div style="max-width: 1200px; margin: 0 auto; height: 75vh; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); background: white;">
+            <iframe id="identikFrame" src="https://adiwforedu.github.io/IDENTIK/" style="width: 100%; height: 100%; border: none;" title="Aplikasi IDENTIK"></iframe>
+        </div>
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <a id="identikExternalLink" href="https://adiwforedu.github.io/IDENTIK/" target="_blank" class="btn-secondary">
+                <i class="ph ph-arrow-square-out"></i> Buka Layar Penuh (Tab Baru)
+            </a>
         </div>
     </section>
 
     <!-- UDL & Accommodation Section -->
     <section id="akomodasi" class="accommodation">
         <div class="section-header">
-            <h2>Panduan Akomodasi Spesifik</h2>
-            <p>Pilih kategori untuk melihat rekomendasi penyesuaian pembelajaran dan lingkungan.</p>
+            <h2>Matriks Akomodasi UDL 10 Kategori Hambatan</h2>
+            <p>Pilih kategori hambatan di bawah untuk melihat rekomendasi konkret penyesuaian pembelajaran dan alat bantu asistif.</p>
         </div>
         <div class="tabs-container">
             <div class="tabs">
-                <button class="tab-btn active" data-target="autisme">Autisme / Neurodivergent</button>
-                <button class="tab-btn" data-target="adhd">ADHD</button>
+                <button class="tab-btn active" data-target="autisme">Autisme (ASD)</button>
+                <button class="tab-btn" data-target="adhd">ADHD / GPPH</button>
                 <button class="tab-btn" data-target="disleksia">Disleksia</button>
-                <button class="tab-btn" data-target="sensorik">Hambatan Sensorik</button>
+                <button class="tab-btn" data-target="disgrafia">Disgrafia</button>
+                <button class="tab-btn" data-target="diskalkulia">Diskalkulia</button>
+                <button class="tab-btn" data-target="pendengaran">Hambatan Pendengaran</button>
+                <button class="tab-btn" data-target="penglihatan">Hambatan Penglihatan</button>
+                <button class="tab-btn" data-target="motorik">Hambatan Motorik</button>
+                <button class="tab-btn" data-target="intellectual">Lambat Belajar</button>
+                <button class="tab-btn" data-target="emosi">Hambatan Emosi & Perilaku</button>
             </div>
             <div class="tab-content">
+                <!-- 1. Autisme (ASD) Komprehensif -->
                 <div id="autisme" class="tab-pane active">
-                    <div class="pane-grid">
-                        <div class="pane-info">
-                            <h3>Akomodasi untuk Siswa dengan Autisme</h3>
-                            <ul class="check-list">
-                                <li><i class="ph-bold ph-check"></i> <strong>Lingkungan:</strong> Berikan tempat duduk yang minim distraksi visual/auditori.</li>
-                                <li><i class="ph-bold ph-check"></i> <strong>Instruksi:</strong> Gunakan bahasa langsung, jelas, dan hindari kiasan yang ambigu.</li>
-                                <li><i class="ph-bold ph-check"></i> <strong>Rutinitas:</strong> Berikan jadwal visual dan beritahu jauh-jauh hari jika ada perubahan jadwal.</li>
-                                <li><i class="ph-bold ph-check"></i> <strong>Tugas:</strong> Pecah tugas besar menjadi langkah-langkah kecil (chunking).</li>
-                            </ul>
-                        </div>
-                        <div class="pane-action">
-                            <div class="google-card">
-                                <i class="ph-fill ph-file-doc" style="color: #4285F4;"></i>
-                                <div>
-                                    <h5>Template Modul Ajar (Autisme)</h5>
-                                    <a href="#">Buka di Google Docs &rarr;</a>
-                                </div>
-                            </div>
-                        </div>
+                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi Komprehensif: Autisme (ASD) & Spektrum</h3>
+                    <div class="udl-table-container">
+                        <table class="udl-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 25%;">Aspek UDL / Dimensi</th>
+                                    <th>Rekomendasi Akomodasi Spesifik Guru</th>
+                                    <th style="width: 25%;">Perkakas / Alat Asistif</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="udl-badge sensori">Sensori & Lingkungan</span></td>
+                                    <td>Sediakan <em>Sensory Corner / Quiet Room</em> atau headphone peredam bising saat kebisingan tinggi. Posisikan bangku di area minim distraksi visual.</td>
+                                    <td>Noise-canceling Headphones, Sekat Meja Visual</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge instruksi">Struktur & Rutinitas</span></td>
+                                    <td>Berikan jadwal visual harian (Visual Schedule). Beritahu perubahan rutinitas jauh-jauh hari untuk mencegah kebingungan/kecemasan.</td>
+                                    <td>Papan Jadwal Visual, Visual Timer Bar</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge instruksi">Instruksi Komunikasi</span></td>
+                                    <td>Gunakan kalimat literal, langsung, dan lugas. Hindari metafora, ungkapan ambigu, atau sarkasme. Berikan waktu pemrosesan respon (5-10 detik).</td>
+                                    <td>Kartu Instruksi Bergambar (PECS)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge sosial">Interaksi & Kerja Kelompok</span></td>
+                                    <td>Berikan peran yang terstruktur dalam kelompok (misal: pencatat data) dan gunakan petunjuk sosial (Social Stories).</td>
+                                    <td>Social Storyboard, Template Peran Kelompok</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge tugas">Tugas & Evaluasi</span></td>
+                                    <td>Pecah tugas besar menjadi sub-tugas berurutan (chunking). Izinkan media ekspresi pilihan (visual/skema tulisan).</td>
+                                    <td>Template Skema Visual (Google Docs)</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
                 
+                <!-- 2. ADHD / GPPH -->
                 <div id="adhd" class="tab-pane">
-                    <div class="pane-grid">
-                        <div class="pane-info">
-                            <h3>Akomodasi untuk Siswa dengan ADHD</h3>
-                            <ul class="check-list">
-                                <li><i class="ph-bold ph-check"></i> <strong>Fokus:</strong> Gunakan 'Brain Breaks' setiap 15-20 menit.</li>
-                                <li><i class="ph-bold ph-check"></i> <strong>Tugas:</strong> Berikan satu instruksi pada satu waktu (jangan bertumpuk).</li>
-                                <li><i class="ph-bold ph-check"></i> <strong>Fisik:</strong> Izinkan siswa bergerak dengan tujuan (misal: membagikan kertas).</li>
-                            </ul>
-                        </div>
-                        <div class="pane-action">
-                            <div class="google-card">
-                                <i class="ph-fill ph-file-doc" style="color: #4285F4;"></i>
-                                <div>
-                                    <h5>Checklist Manajemen Kelas ADHD</h5>
-                                    <a href="#">Buka di Google Docs &rarr;</a>
-                                </div>
-                            </div>
-                        </div>
+                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: ADHD / GPPH</h3>
+                    <div class="udl-table-container">
+                        <table class="udl-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 25%;">Aspek UDL / Dimensi</th>
+                                    <th>Rekomendasi Akomodasi Spesifik Guru</th>
+                                    <th style="width: 25%;">Perkakas / Alat Asistif</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="udl-badge sensori">Regulasi Perhatian</span></td>
+                                    <td>Sediakan <em>Brain Breaks</em> (jeda istirahat otak 2-3 menit) setiap 15-20 menit pembelajaran.</td>
+                                    <td>Fidget Tools, Timer Kelas visual</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge instruksi">Penyampaian Tugas</span></td>
+                                    <td>Berikan satu instruksi tunggal secara berurutan, hindari daftar perintah bertumpuk sekaligus.</td>
+                                    <td>Checklist Tugas Harian Terurut</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge sosial">Kebutuhan Gerak Motorik</span></td>
+                                    <td>Salurkan kebutuhan gerak dengan memberikan peran aktif (misal: membagikan modul, memimpin barisan).</td>
+                                    <td>Bantal Duduk Gerak (Wobble Cushion)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge tugas">Penguatan Positif</span></td>
+                                    <td>Gunakan umpan balik segera (immediate feedback) dan papan pencapaian perilaku positif.</td>
+                                    <td>Token Economy Board / Papan Bintang</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
+                <!-- 3. Disleksia -->
                 <div id="disleksia" class="tab-pane">
-                    <div class="pane-grid">
-                        <div class="pane-info">
-                            <h3>Akomodasi untuk Siswa dengan Disleksia</h3>
-                            <ul class="check-list">
-                                <li><i class="ph-bold ph-check"></i> <strong>Materi:</strong> Gunakan font sans-serif besar (misal: OpenDyslexic atau Arial 14pt).</li>
-                                <li><i class="ph-bold ph-check"></i> <strong>Evaluasi:</strong> Izinkan asesmen lisan sebagai pengganti tes tertulis.</li>
-                                <li><i class="ph-bold ph-check"></i> <strong>Teknologi:</strong> Izinkan penggunaan fitur text-to-speech.</li>
-                            </ul>
-                        </div>
+                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: Disleksia (Hambatan Membaca)</h3>
+                    <div class="udl-table-container">
+                        <table class="udl-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 25%;">Aspek UDL / Dimensi</th>
+                                    <th>Rekomendasi Akomodasi Spesifik Guru</th>
+                                    <th style="width: 25%;">Perkakas / Alat Asistif</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="udl-badge instruksi">Format Teks Pembelajaran</span></td>
+                                    <td>Gunakan jenis huruf Sans-serif bersih (OpenDyslexic, Arial 14pt) dengan jarak antar-baris (line spacing 1.5).</td>
+                                    <td>Font OpenDyslexic / Overlays Transparan</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge sensori">Teknologi Asistif</span></td>
+                                    <td>Manfaatkan perangkat lunak <em>Text-to-Speech</em> atau rekaman audio buku teks.</td>
+                                    <td>Aplikasi Text-to-Speech / Audio Book</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge tugas">Bentuk Evaluasi</span></td>
+                                    <td>Izinkan ujian lisan atau presentasi sebagai bentuk asesmen alternatif dari tes baca-tulis.</td>
+                                    <td>Perekam Suara Audio Assesment</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
-                <div id="sensorik" class="tab-pane">
-                    <div class="pane-grid">
-                        <div class="pane-info">
-                            <h3>Akomodasi Hambatan Sensorik (Tunanetra/Tunarungu)</h3>
-                            <ul class="check-list">
-                                <li><i class="ph-bold ph-check"></i> <strong>Tunarungu:</strong> Posisikan siswa di depan, gunakan visual cues, sediakan teks (caption) pada video.</li>
-                                <li><i class="ph-bold ph-check"></i> <strong>Tunanetra:</strong> Deskripsikan secara lisan semua materi visual di papan tulis, sediakan materi softcopy.</li>
-                            </ul>
-                        </div>
+                <!-- 4. Disgrafia -->
+                <div id="disgrafia" class="tab-pane">
+                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: Disgrafia (Hambatan Menulis)</h3>
+                    <div class="udl-table-container">
+                        <table class="udl-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 25%;">Aspek UDL / Dimensi</th>
+                                    <th>Rekomendasi Akomodasi Spesifik Guru</th>
+                                    <th style="width: 25%;">Perkakas / Alat Asistif</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="udl-badge instruksi">Alat Bantu Tulis</span></td>
+                                    <td>Izinkan mengetik di laptop/tablet atau menggunakan fitur <em>Speech-to-Text</em> (dikte suara ke teks).</td>
+                                    <td>Perangkat Speech-to-Text (Voice Typing)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge tugas">Modifikasi Tulis Catatan</span></td>
+                                    <td>Berikan draf lembar kerja terstruktur, cetakan bagan isian, atau foto catatan kelas.</td>
+                                    <td>Lembar Kerja Terisi Sebagian (Guided Notes)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge sensori">Waktu Pengerjaan</span></td>
+                                    <td>Sediakan waktu tambahan 25-50% untuk tugas berbasis tulisan tangan.</td>
+                                    <td>Pena Ber-Grip Ergonomis Adaptif</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 5. Diskalkulia -->
+                <div id="diskalkulia" class="tab-pane">
+                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: Diskalkulia (Hambatan Berhitung)</h3>
+                    <div class="udl-table-container">
+                        <table class="udl-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 25%;">Aspek UDL / Dimensi</th>
+                                    <th>Rekomendasi Akomodasi Spesifik Guru</th>
+                                    <th style="width: 25%;">Perkakas / Alat Asistif</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="udl-badge instruksi">Alat Bantu Matematika</span></td>
+                                    <td>Izinkan penggunaan kalkulator, tabel rumus, dan kertas bergaris kotak (grid paper).</td>
+                                    <td>Kalkulator Grafik, Kertas Kotak Bergaris</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge sensori">Pendekatan Konkrit</span></td>
+                                    <td>Gunakan alat peraga manipulatif visual (balok, gambar) sebelum konsep numerik abstrak.</td>
+                                    <td>Alat Peraga Manipulatif Visual (Blocks/Abacus)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge tugas">Visualisasi Soal Cerita</span></td>
+                                    <td>Bantu siswa memecah soal cerita menjadi diagram atau gambar langkah-demi-langkah.</td>
+                                    <td>Diagram Peta Konsep Matematika</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 6. Hambatan Pendengaran -->
+                <div id="pendengaran" class="tab-pane">
+                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: Hambatan Pendengaran (Tuli / Low Hearing)</h3>
+                    <div class="udl-table-container">
+                        <table class="udl-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 25%;">Aspek UDL / Dimensi</th>
+                                    <th>Rekomendasi Akomodasi Spesifik Guru</th>
+                                    <th style="width: 25%;">Perkakas / Alat Asistif</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="udl-badge sensori">Posisi Duduk & Visual</span></td>
+                                    <td>Posisikan siswa di baris depan dengan jarak pandang jelas ke wajah guru untuk membaca gerak bibir.</td>
+                                    <td>Alat Bantu Dengar (Hearing Aid) / FM System</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge instruksi">Media Pembelajaran</span></td>
+                                    <td>Gunakan teks tertulis (captions/subtitles) untuk seluruh media audiovisual/video.</td>
+                                    <td>Aplikasi Auto-Captioning Live / Subtitle Video</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge sosial">Komunikasi Kelas</span></td>
+                                    <td>Pastikan guru menghadap ke siswa saat berbicara (tidak berbicara sambil menghadap papan tulis).</td>
+                                    <td>Papan Tulis Mini / Isyarat Bisindo/SIBI</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 7. Hambatan Penglihatan -->
+                <div id="penglihatan" class="tab-pane">
+                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: Hambatan Penglihatan (Tunanetra / Low Vision)</h3>
+                    <div class="udl-table-container">
+                        <table class="udl-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 25%;">Aspek UDL / Dimensi</th>
+                                    <th>Rekomendasi Akomodasi Spesifik Guru</th>
+                                    <th style="width: 25%;">Perkakas / Alat Asistif</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="udl-badge instruksi">Bahan Ajar Kontras Tinggi</span></td>
+                                    <td>Sediakan dokumen cetak font besar (minimal 18pt) dengan kontras tinggi (teks hitam di kertas kuning/putih).</td>
+                                    <td>Kaca Pembesar / Dokumen Cetak 18pt</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge sensori">Deskripsi Verbal</span></td>
+                                    <td>Verbalisasikan/ucapkan secara rinci semua tulisan dan gambar yang ada di papan tulis atau slide.</td>
+                                    <td>Audio Deskripsi Pembelajaran</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge tugas">Teknologi Pembaca Layar</span></td>
+                                    <td>Sediakan format digital yang dapat dibaca oleh pembaca layar (Screen Reader/NVDA/TalkBack).</td>
+                                    <td>Screen Reader NVDA / Braille Display</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 8. Hambatan Fisik & Motorik -->
+                <div id="motorik" class="tab-pane">
+                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: Hambatan Fisik & Motorik (Tunadaksa)</h3>
+                    <div class="udl-table-container">
+                        <table class="udl-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 25%;">Aspek UDL / Dimensi</th>
+                                    <th>Rekomendasi Akomodasi Spesifik Guru</th>
+                                    <th style="width: 25%;">Perkakas / Alat Asistif</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="udl-badge sensori">Aksesibilitas Ruang</span></td>
+                                    <td>Pastikan lorong kelas dan jalur menuju fasilitas sekolah bebas hambatan untuk pengguna kursi roda/alat bantu.</td>
+                                    <td>Ramp Aksesibel, Kursi Roda Adaptif</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge instruksi">Perabot Adaptif</span></td>
+                                    <td>Sesuaikan tinggi meja dan kursi, serta sediakan dudukan alat tulis ber-grip khusus.</td>
+                                    <td>Meja Adaptif Ketinggian, Hold-pen Grip</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge tugas">Teknologi Asistif</span></td>
+                                    <td>Sediakan keyboard adaptif, mouse bola (trackball), atau fitur pengenalan suara.</td>
+                                    <td>Trackball Mouse / Adaptive Switch Keyboard</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 9. Lambat Belajar (Slow Learner) -->
+                <div id="intellectual" class="tab-pane">
+                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: Lambat Belajar (Slow Learner & Intelektual)</h3>
+                    <div class="udl-table-container">
+                        <table class="udl-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 25%;">Aspek UDL / Dimensi</th>
+                                    <th>Rekomendasi Akomodasi Spesifik Guru</th>
+                                    <th style="width: 25%;">Perkakas / Alat Asistif</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="udl-badge instruksi">Pengulangan Konsep</span></td>
+                                    <td>Berikan pengulangan berkala (spaced repetition) dan contoh-contoh praktis kehidupan sehari-hari.</td>
+                                    <td>Kartu Pembelajaran Spaced Repetition</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge tugas">Scaffolding Sederhana</span></td>
+                                    <td>Berikan kerangka berpikir (graphic organizers) dan panduan langkah-langkah belajar yang konkret.</td>
+                                    <td>Bagan Konsep Bergambar Terpandu</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge sensori">Fleksibilitas Waktu & Target</span></td>
+                                    <td>Berikan alokasi waktu tambahan dan fokus pada penguasaan materi esensial (essential competencies).</td>
+                                    <td>Panduan Target Belajar Esensial</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 10. Hambatan Emosi & Perilaku -->
+                <div id="emosi" class="tab-pane">
+                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: Hambatan Emosi & Perilaku (Tunalaras)</h3>
+                    <div class="udl-table-container">
+                        <table class="udl-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 25%;">Aspek UDL / Dimensi</th>
+                                    <th>Rekomendasi Akomodasi Spesifik Guru</th>
+                                    <th style="width: 25%;">Perkakas / Alat Asistif</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="udl-badge sensori">Zona Regulasi Emosi</span></td>
+                                    <td>Sediakan sudut penenangan diri (Calming Zone) ketika siswa mengalami luapan emosi/stress tinggi.</td>
+                                    <td>Calming Corner Kit / Stress Ball</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge sosial">Kesepakatan Aturan Visual</span></td>
+                                    <td>Buat aturan kelas yang jelas, konsisten, dan ditampilkan secara visual di dinding kelas.</td>
+                                    <td>Poster Visual Aturan & Konsekuensi Logis</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="udl-badge instruksi">Strategi De-eskalasi</span></td>
+                                    <td>Gunakan nada suara tenang, berikan pilihan terkontrol (controlled choices), dan hindari konfrontasi di depan umum.</td>
+                                    <td>Kartu Isyarat Emosi (Emotion Cards)</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
             </div>
         </div>
     </section>
+
+    <!-- Landasan & Referensi Kredibel Section -->
+    <section id="referensi" style="background-color: var(--bg-light); padding: 5rem 2rem; border-top: 1px solid var(--border-color);">
+        <div class="section-header">
+            <div class="badge" style="background: rgba(10, 61, 98, 0.1); color: var(--primary-blue);">Pedoman & Landasan Ilmiah</div>
+            <h2>Referensi & Regulasi Resmi</h2>
+            <p>Penyusunan portal Pelita SMANDACIS berpedoman pada regulasi hukum nasional dan rujukan ilmiah internasional yang kredibel.</p>
+        </div>
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+            <div class="feature-card" style="background: white; border-radius: 16px; padding: 2rem; border: 1px solid var(--border-color);">
+                <div class="icon-wrapper blue"><i class="ph-fill ph-scales"></i></div>
+                <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem;">Permendikbudristek No. 48 Th 2023</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Landasan utama penyediaan Akomodasi yang Layak untuk Peserta Didik Penyandang Disabilitas pada Satuan Pendidikan.</p>
+                <span class="badge" style="font-size: 0.75rem; background: #e0f2fe; color: #0369a1;">Regulasi Resmi RI</span>
+            </div>
+            <div class="feature-card" style="background: white; border-radius: 16px; padding: 2rem; border: 1px solid var(--border-color);">
+                <div class="icon-wrapper yellow"><i class="ph-fill ph-book-bookmark"></i></div>
+                <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem;">Pedoman Inklusif Kemendikdasmen RI</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Panduan Pelaksanaan Pendidikan Inklusif SMA & Pedoman Asesmen PDBK dari Direktorat PMPK.</p>
+                <span class="badge" style="font-size: 0.75rem; background: #fef3c7; color: #b45309;">Kemendikdasmen</span>
+            </div>
+            <div class="feature-card" style="background: white; border-radius: 16px; padding: 2rem; border: 1px solid var(--border-color);">
+                <div class="icon-wrapper teal"><i class="ph-fill ph-globe-hemisphere-west"></i></div>
+                <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem;">CAST UDL Guidelines 2.2</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Kerangka kerja ilmiah Universal Design for Learning: Multiple Means of Engagement, Representation, & Expression.</p>
+                <span class="badge" style="font-size: 0.75rem; background: #dcfce7; color: #15803d;">Standar Internasional</span>
+            </div>
+            <div class="feature-card" style="background: white; border-radius: 16px; padding: 2rem; border: 1px solid var(--border-color);">
+                <div class="icon-wrapper blue"><i class="ph-fill ph-heartbeat"></i></div>
+                <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem;">Yayasan Autisme Indonesia & UNICEF</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Rujukan praktik baik klinis & edukatif dalam penanganan spektrum autisme dan pendampingan di sekolah umum.</p>
+                <span class="badge" style="font-size: 0.75rem; background: #f3e8ff; color: #6b21a8;">Praktik Baik</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri Dokumentasi & Praktik Baik Section -->
+    <section id="galeri" style="background-color: white; padding: 5rem 2rem; border-top: 1px solid var(--border-color);">
+        <div class="section-header">
+            <div class="badge" style="background: rgba(37, 99, 235, 0.1); color: var(--primary-blue);">Dokumentasi Kegiatan</div>
+            <h2>Galeri Praktik Baik Sekolah</h2>
+            <p>Dokumentasi foto kegiatan pendampingan dan penerapan kelas inklusif di SMAN 2 Ciamis.</p>
+        </div>
+        <div id="galeriContainer" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+            <!-- Dynamic Gallery Cards rendered via JS -->
+        </div>
+    </section>
+
+    <!-- Google Workspace Card Detail Modal Popup -->
+    <div id="workspaceModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div style="background: white; border-radius: 24px; max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3); border: 1px solid #E2E8F0;">
+            <button onclick="closeWorkspaceModal()" type="button" style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #64748B;"><i class="ph ph-x"></i></button>
+            <div id="workspaceModalContent">
+                <!-- Content injected dynamically via JS -->
+            </div>
+        </div>
+    </div>
 
     <!-- Google Workspace Integration Area -->
     <section id="workspace" class="workspace-integration">
@@ -235,34 +637,129 @@
             </div>
             
             <div class="workspace-grid">
-                <div class="w-card">
+                <div class="w-card" onclick="openWorkspaceModal(1)" style="cursor: pointer;" title="Klik untuk melihat detail & akses Drive">
                     <i class="ph-fill ph-google-drive-logo google-icon" style="color:#1FA463"></i>
                     <h4>Drive Materi Bersama</h4>
                     <p>Akses bank soal modifikasi dan modul ajar inklusif dari guru seluruh Indonesia.</p>
-                    <button class="btn-text">Buka Drive &rarr;</button>
+                    <button class="btn-text" type="button" onclick="event.stopPropagation(); openWorkspaceModal(1)">Buka Drive &rarr;</button>
                 </div>
-                <div class="w-card">
+                <div class="w-card" onclick="openWorkspaceModal(2)" style="cursor: pointer;" title="Klik untuk melihat detail & akses Form">
                     <i class="ph-fill ph-file-text google-icon" style="color:#7B1FA2"></i>
                     <h4>Form Asesmen Diagnostik</h4>
                     <p>Gunakan Google Forms untuk memetakan gaya belajar dan profil siswa di awal semester.</p>
-                    <button class="btn-text">Gunakan Template &rarr;</button>
+                    <button class="btn-text" type="button" onclick="event.stopPropagation(); openWorkspaceModal(2)">Gunakan Template &rarr;</button>
                 </div>
-                <div class="w-card">
+                <div class="w-card" onclick="openWorkspaceModal(3)" style="cursor: pointer;" title="Klik untuk melihat detail & akses Slides">
                     <i class="ph-fill ph-presentation-chart google-icon" style="color:#F4B400"></i>
                     <h4>Slide Panduan In-House</h4>
                     <p>Presentasi untuk disosialisasikan kepada rekan sejawat di sekolah (In-House Training).</p>
-                    <button class="btn-text">Buka Slides &rarr;</button>
+                    <button class="btn-text" type="button" onclick="event.stopPropagation(); openWorkspaceModal(3)">Buka Slides &rarr;</button>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Tautan Penting Detail Modal Popup -->
+    <div id="linkModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div style="background: white; border-radius: 24px; max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3); border: 1px solid #E2E8F0;">
+            <button onclick="closeLinkModal()" type="button" style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #64748B;"><i class="ph ph-x"></i></button>
+            <div id="linkModalContent">
+                <!-- Content injected dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Kontribusi Praktik Baik Multi-Media Modal Popup -->
+    <div id="contributionModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(10px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div style="background: white; border-radius: 24px; max-width: 750px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #E2E8F0;">
+            <button onclick="closeContributionModal()" type="button" style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #64748B;"><i class="ph ph-x"></i></button>
+            
+            <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.5rem; border-bottom: 1px solid #E2E8F0; padding-bottom: 1rem;">
+                <div style="width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #2563EB, #0D9488); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
+                    <i class="ph-bold ph-share-network"></i>
+                </div>
+                <div>
+                    <span style="background: #EFF6FF; color: #2563EB; font-weight: 800; font-size: 0.725rem; padding: 0.25rem 0.65rem; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Portal Berbagi Inklusif</span>
+                    <h3 style="font-size: 1.35rem; color: #0F172A; margin: 0.2rem 0 0; font-weight: 800;">Kirim Kontribusi Praktik Baik</h3>
+                </div>
+            </div>
+
+            <p style="color: #475569; font-size: 0.9rem; line-height: 1.55; margin-bottom: 1.5rem;">
+                Terbuka untuk <strong>Internal Guru SMAN 2 Ciamis</strong> maupun <strong>Eksternal (Guru Luar Sekolah, Terapis, Orang Tua, & Akademisi)</strong>. Bagikan pengalaman mengajar, metode UDL, teknologi adaptif, karya visual, audio, atau video pembelajaran Anda.
+            </p>
+
+            <form id="contribForm" onsubmit="submitContribution(event)" style="display: flex; flex-direction: column; gap: 1.1rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+                    <div>
+                        <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Nama Lengkap Kontributor *</label>
+                        <input type="text" id="cName" required placeholder="Contoh: Dra. Hj. Nining / Budi Prasetyo, M.Pd." style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem;">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Asal Instansi / Peran *</label>
+                        <input type="text" id="cRole" required placeholder="Contoh: Guru SMAN 2 Ciamis / Guru SLB / Praktisi Luar" style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem;">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+                    <div>
+                        <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Kategori Praktik Baik *</label>
+                        <select id="cCategory" required style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #2563EB; background: #EFF6FF; color: #1E3A8A; font-weight: 700; border-radius: 10px; font-size: 0.875rem;">
+                            <option value="Cerita & Pengalaman">📝 Cerita & Pengalaman Mengajar</option>
+                            <option value="Metode & UDL">💡 Metode Pembelajaran & Adaptasi UDL</option>
+                            <option value="Teknologi Asistif">🛠️ Teknologi Asistif & Perkakas Adaptif</option>
+                            <option value="Foto & Karya">🎨 Foto Dokumentasi & Karya Siswa</option>
+                            <option value="Audio & Podcast">🎙️ Rekaman Suara / Audio Podcast</option>
+                            <option value="Video Demonstrasi">🎬 Video Pembelajaran (YouTube / Drive)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Kontak / Email (Opsional)</label>
+                        <input type="text" id="cContact" placeholder="Email atau No. WhatsApp" style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem;">
+                    </div>
+                </div>
+
+                <div>
+                    <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Judul Praktik Baik *</label>
+                    <input type="text" id="cTitle" required placeholder="Contoh: Penerapan Visual Schedule & Dikte Suara pada Siswa Disgrafia Kelas X" style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem; font-weight: 700;">
+                </div>
+
+                <div>
+                    <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Deskripsi Pengalaman, Metode, & Langkah-Langkah *</label>
+                    <textarea id="cDesc" required rows="5" placeholder="Tuliskan latar belakang hambatan siswa, langkah metode/teknologi yang Anda gunakan, serta hasil positif yang dicapai..." style="width: 100%; padding: 0.75rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem; line-height: 1.5;"></textarea>
+                </div>
+
+                <div style="background: #F8FAFC; padding: 1rem; border-radius: 12px; border: 1px solid #E2E8F0;">
+                    <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #0F172A; margin-bottom: 0.35rem;">📎 Lampiran URL Media (Foto, Audio, atau Video YouTube/Drive)</label>
+                    <input type="url" id="cMediaUrl" placeholder="https://images.unsplash.com/... atau https://youtube.com/watch?v=... atau link Drive MP3" style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.825rem; font-family: monospace;">
+                    <span style="font-size: 0.75rem; color: #64748B; margin-top: 0.3rem; display: block;">* Masukkan link foto, audio podcast, atau video YouTube untuk memperkaya kontribusi Anda.</span>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem;">
+                    <button type="button" onclick="closeContributionModal()" style="padding: 0.65rem 1.25rem; border-radius: 10px; border: 1px solid #CBD5E1; background: white; color: #475569; font-weight: 600; cursor: pointer;">Batal</button>
+                    <button type="submit" id="btnSubmitContrib" style="padding: 0.65rem 1.5rem; border-radius: 10px; border: none; background: linear-gradient(135deg, #2563EB, #0D9488); color: white; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);">
+                        <i class="ph-bold ph-paper-plane-tilt"></i> Kirim Praktik Baik
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Multi-Media Detail Showcase Modal Popup -->
+    <div id="galleryDetailModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(10px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div style="background: white; border-radius: 24px; max-width: 800px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #E2E8F0;">
+            <button onclick="closeGalleryDetailModal()" type="button" style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #64748B;"><i class="ph ph-x"></i></button>
+            <div id="galleryDetailModalContent">
+                <!-- Dynamic Multi-Media showcase injected via JS -->
+            </div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer>
         <div class="footer-content">
             <div class="footer-brand">
                 <div class="logo">
-                    <img src="https://drive.google.com/thumbnail?id=1JCFrKHla7j0bxwJhPKL3u-niPBZybL5D&sz=w200" alt="Logo SMANDACIS" class="school-logo">
+                    <img id="footerLogo" src="https://drive.google.com/thumbnail?id=1JCFrKHla7j0bxwJhPKL3u-niPBZybL5D&sz=w200" alt="Logo SMANDACIS" class="school-logo">
                     <span>Pelita<strong>SMANDACIS</strong></span>
                 </div>
                 <p>Portal Edukasi Layanan Inklusif Terpadu & Akomodatif (PELITA) SMAN 2 Ciamis yang berpedoman pada standar Kemendikdasmen RI.</p>
@@ -270,22 +767,232 @@
             <div class="footer-links">
                 <h4>Tautan Penting</h4>
                 <ul>
-                    <li><a href="#">Buku Panduan Resmi</a></li>
-                    <li><a href="#">Regulasi Pemerintah</a></li>
-                    <li><a href="#">Jurnal Penelitian Edukasi</a></li>
+                    <li><a href="javascript:void(0)" onclick="openLinkModal(1)" style="cursor: pointer; text-decoration: underline;" title="Klik untuk membuka panduan resmi">Buku Panduan Resmi</a></li>
+                    <li><a href="javascript:void(0)" onclick="openLinkModal(2)" style="cursor: pointer; text-decoration: underline;" title="Klik untuk membuka regulasi pemerintah">Regulasi Pemerintah</a></li>
+                    <li><a href="javascript:void(0)" onclick="openLinkModal(3)" style="cursor: pointer; text-decoration: underline;" title="Klik untuk membuka jurnal penelitian">Jurnal Penelitian Edukasi</a></li>
                 </ul>
             </div>
             <div class="footer-contact">
                 <h4>Kontribusi Praktik Baik</h4>
-                <p>Punya pengalaman menarik di kelas inklusif Anda?</p>
-                <button class="btn-primary outline small" style="margin-top:10px;"><i class="ph ph-paper-plane-tilt"></i> Kirim (Google Forms)</button>
+                <p style="font-size: 0.85rem; color: #94A3B8; margin-bottom: 0.75rem;">Bagikan cerita mengajar, metode UDL, teknologi asistif, foto, audio podcast, atau video demonstrasi Anda (Internal & Publik).</p>
+                <button onclick="openContributionModal()" class="btn-primary small" type="button" style="background: linear-gradient(135deg, #2563EB, #0D9488); border: none; font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.1rem; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);">
+                    <i class="ph-bold ph-plus-circle" style="font-size: 1.1rem;"></i> Bagikan Praktik Baik
+                </button>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Tim Inklusif Smandacis</p>
+            <p>&copy; 2026 PELITA SMANDACIS • SMAN 2 Ciamis. All rights reserved.</p>
         </div>
     </footer>
 
     <script src="script.js"></script>
+    
+    <!-- Firebase Real-time Data Sync -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyCOMWclUga1hlFYegmVBuI7WjwEZY27xhA",
+          authDomain: "pelita-smandacis.firebaseapp.com",
+          databaseURL: "https://pelita-smandacis-default-rtdb.asia-southeast1.firebasedatabase.app",
+          projectId: "pelita-smandacis",
+          storageBucket: "pelita-smandacis.firebasestorage.app",
+          messagingSenderId: "629398383406",
+          appId: "1:629398383406:web:9050e040eedb708525e8bf"
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            const db = getDatabase(app);
+            const contentRef = ref(db, 'content');
+
+            // Listen for Real-time changes across ALL sections
+            onValue(contentRef, (snapshot) => {
+                const data = snapshot.val();
+                if (!data) return;
+
+                // 1. Hero & App Sync
+                if (data.hero) {
+                    if (data.hero.badge && document.getElementById('displayBadge')) document.getElementById('displayBadge').textContent = data.hero.badge;
+                    if (data.hero.title && document.getElementById('displayTitle')) document.getElementById('displayTitle').textContent = data.hero.title;
+                    if (data.hero.description && document.getElementById('displayDesc')) document.getElementById('displayDesc').textContent = data.hero.description;
+                }
+                if (data.apps) {
+                    if (data.apps.identikBadge && document.getElementById('identikBadge')) document.getElementById('identikBadge').textContent = data.apps.identikBadge;
+                    if (data.apps.identikTitle && document.getElementById('identikTitle')) document.getElementById('identikTitle').textContent = data.apps.identikTitle;
+                    if (data.apps.identikDesc && document.getElementById('identikDesc')) document.getElementById('identikDesc').textContent = data.apps.identikDesc;
+                    if (data.apps.identikUrl) {
+                        const identikFrame = document.getElementById('identikFrame');
+                        const identikExternalLink = document.getElementById('identikExternalLink');
+                        if (identikFrame && identikFrame.src !== data.apps.identikUrl && data.apps.identikUrl !== "") {
+                            identikFrame.src = data.apps.identikUrl;
+                            if (identikExternalLink) identikExternalLink.href = data.apps.identikUrl;
+                        }
+                    }
+                }
+
+                // 2. Pilars Sync
+                if (data.pilars) {
+                    const featureCards = document.querySelectorAll('.features .feature-card');
+                    if (featureCards[0] && data.pilars.p1) { if(data.pilars.p1.title) featureCards[0].querySelector('h3').textContent = data.pilars.p1.title; if(data.pilars.p1.desc) featureCards[0].querySelector('p').textContent = data.pilars.p1.desc; }
+                    if (featureCards[1] && data.pilars.p2) { if(data.pilars.p2.title) featureCards[1].querySelector('h3').textContent = data.pilars.p2.title; if(data.pilars.p2.desc) featureCards[1].querySelector('p').textContent = data.pilars.p2.desc; }
+                    if (featureCards[2] && data.pilars.p3) { if(data.pilars.p3.title) featureCards[2].querySelector('h3').textContent = data.pilars.p3.title; if(data.pilars.p3.desc) featureCards[2].querySelector('p').textContent = data.pilars.p3.desc; }
+                }
+
+                // 3. Alur Penanganan Sync
+                if (data.alur) {
+                    const steps = document.querySelectorAll('.steps .step');
+                    if (steps[0] && data.alur.s1) { if(data.alur.s1.title) steps[0].querySelector('h4').textContent = data.alur.s1.title; if(data.alur.s1.desc) steps[0].querySelector('p').textContent = data.alur.s1.desc; }
+                    if (steps[1] && data.alur.s2) { if(data.alur.s2.title) steps[1].querySelector('h4').textContent = data.alur.s2.title; if(data.alur.s2.desc) steps[1].querySelector('p').textContent = data.alur.s2.desc; }
+                    if (steps[2] && data.alur.s3) { if(data.alur.s3.title) steps[2].querySelector('h4').textContent = data.alur.s3.title; if(data.alur.s3.desc) steps[2].querySelector('p').textContent = data.alur.s3.desc; }
+                }
+
+                // 4. 10 Akomodasi UDL Sync
+                if (data.akomodasi) {
+                    Object.keys(data.akomodasi).forEach(catKey => {
+                        const pane = document.getElementById(catKey);
+                        if (pane) {
+                            const catData = data.akomodasi[catKey];
+                            if (catData.title) {
+                                const h3 = pane.querySelector('h3');
+                                if (h3) h3.textContent = catData.title;
+                            }
+                            if (catData.points && Array.isArray(catData.points)) {
+                                const tbody = pane.querySelector('tbody');
+                                if (tbody) {
+                                    tbody.innerHTML = catData.points.map(pt => {
+                                        const parts = pt.split(':');
+                                        const aspect = parts.length > 1 ? parts[0] : 'Pedoman';
+                                        const desc = parts.length > 1 ? parts.slice(1).join(':') : pt;
+                                        const cleanAspect = aspect.replace(/'/g, "\\'");
+                                        const cleanDesc = desc.replace(/'/g, "\\'");
+                                        return `<tr>
+                                            <td><span class="udl-badge instruksi">${aspect}</span></td>
+                                            <td>${desc}</td>
+                                            <td>
+                                                <button type="button" onclick="openToolModal('${cleanAspect}', '${cleanDesc}')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;">
+                                                    <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                                </button>
+                                            </td>
+                                        </tr>`;
+                                    }).join('');
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // 5. Referensi Sync
+                if (data.referensi) {
+                    const refCards = document.querySelectorAll('#referensi .feature-card');
+                    if (refCards[0] && data.referensi.r1) { if(data.referensi.r1.title) refCards[0].querySelector('h4').textContent = data.referensi.r1.title; if(data.referensi.r1.desc) refCards[0].querySelector('p').textContent = data.referensi.r1.desc; }
+                    if (refCards[1] && data.referensi.r2) { if(data.referensi.r2.title) refCards[1].querySelector('h4').textContent = data.referensi.r2.title; if(data.referensi.r2.desc) refCards[1].querySelector('p').textContent = data.referensi.r2.desc; }
+                    if (refCards[2] && data.referensi.r3) { if(data.referensi.r3.title) refCards[2].querySelector('h4').textContent = data.referensi.r3.title; if(data.referensi.r3.desc) refCards[2].querySelector('p').textContent = data.referensi.r3.desc; }
+                    if (refCards[3] && data.referensi.r4) { if(data.referensi.r4.title) refCards[4]?.querySelector('h4') ? refCards[3].querySelector('h4').textContent = data.referensi.r4.title : null; if(data.referensi.r4.desc && refCards[3]) refCards[3].querySelector('p').textContent = data.referensi.r4.desc; }
+                }
+
+                // 6. Workspace Sync
+                if (data.workspace) {
+                    window.workspaceData = data.workspace;
+                    const wsCards = document.querySelectorAll('#workspace .w-card');
+                    if (wsCards[0] && data.workspace.w1) { 
+                        if(data.workspace.w1.title) wsCards[0].querySelector('h4').textContent = data.workspace.w1.title; 
+                        if(data.workspace.w1.desc) wsCards[0].querySelector('p').textContent = data.workspace.w1.desc; 
+                    }
+                    if (wsCards[1] && data.workspace.w2) { 
+                        if(data.workspace.w2.title) wsCards[1].querySelector('h4').textContent = data.workspace.w2.title; 
+                        if(data.workspace.w2.desc) wsCards[1].querySelector('p').textContent = data.workspace.w2.desc; 
+                    }
+                    if (wsCards[2] && data.workspace.w3) { 
+                        if(data.workspace.w3.title) wsCards[2].querySelector('h4').textContent = data.workspace.w3.title; 
+                        if(data.workspace.w3.desc) wsCards[2].querySelector('p').textContent = data.workspace.w3.desc; 
+                    }
+                }
+
+                // 7. Images & Gallery Sync
+                if (data.images) {
+                    if (data.images.logoUrl) {
+                        const navLogo = document.getElementById('navLogo');
+                        const footerLogo = document.getElementById('footerLogo');
+                        if (navLogo) navLogo.src = data.images.logoUrl;
+                        if (footerLogo) footerLogo.src = data.images.logoUrl;
+                    }
+                    if (data.images.heroImageUrl) {
+                        const heroImage = document.getElementById('heroImage');
+                        if (heroImage) heroImage.src = data.images.heroImageUrl;
+                    }
+                    if (data.images.alurImageUrl) {
+                        const alurImage = document.getElementById('alurImage');
+                        if (alurImage) alurImage.src = data.images.alurImageUrl;
+                    }
+                    if (data.images.galeri && Array.isArray(data.images.galeri)) {
+                        const container = document.getElementById('galeriContainer');
+                        if (container) {
+                            container.innerHTML = data.images.galeri.map(item => {
+                                const cleanTitle = (item.title || '').replace(/'/g, "\\'");
+                                const cleanDesc = (item.desc || '').replace(/'/g, "\\'");
+                                const cleanUrl = (item.url || '').replace(/'/g, "\\'");
+                                return `
+                                    <div class="feature-card" onclick="openGalleryDetailModal('${cleanTitle}', '${cleanDesc}', '${cleanUrl}')" style="background: white; border-radius: 16px; overflow: hidden; padding: 0; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); cursor: pointer; transition: transform 0.2s;" title="Klik untuk membuka cerita lengkap & media">
+                                        <div style="height: 190px; overflow: hidden; position: relative;">
+                                            <img src="${item.url}" alt="${item.title}" style="width: 100%; height: 100%; object-fit: cover;">
+                                            <span style="position: absolute; bottom: 10px; right: 10px; background: rgba(15,23,42,0.8); color: white; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; backdrop-filter: blur(4px); font-weight: 700;">
+                                                <i class="ph ph-magnifying-glass-plus"></i> Detail & Media
+                                            </span>
+                                        </div>
+                                        <div style="padding: 1.5rem;">
+                                            <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 700;">${item.title}</h4>
+                                            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">${item.desc}</p>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('');
+                        }
+                    }
+                }
+        // Active Tab Scroll Sync for Mobile Bottom Bar
+        window.addEventListener('scroll', () => {
+            const sections = ['beranda', 'panduan', 'identik', 'akomodasi'];
+            const navItems = document.querySelectorAll('.mobile-bottom-item');
+            let current = 'beranda';
+            sections.forEach(sec => {
+                const el = document.getElementById(sec);
+                if(el && window.scrollY >= (el.offsetTop - 150)) {
+                    current = sec;
+                }
+            });
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if(item.getAttribute('href') === '#' + current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+    <!-- Mobile Native Bottom Navigation Dock (Khusus HP - Ergonomis Ala iOS/Android Native) -->
+    <div id="mobileBottomBar" class="mobile-bottom-bar">
+        <a href="#beranda" class="mobile-bottom-item active">
+            <i class="ph-fill ph-house"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="#panduan" class="mobile-bottom-item">
+            <i class="ph-fill ph-path"></i>
+            <span>Alur</span>
+        </a>
+        <a href="#identik" class="mobile-bottom-item">
+            <i class="ph-fill ph-clipboard-text"></i>
+            <span>IDENTIK</span>
+        </a>
+        <a href="#akomodasi" class="mobile-bottom-item">
+            <i class="ph-fill ph-sliders"></i>
+            <span>UDL</span>
+        </a>
+        <a href="admin.html" class="mobile-bottom-item">
+            <i class="ph-fill ph-gear"></i>
+            <span>Kelola</span>
+        </a>
+    </div>
 </body>
 </html>

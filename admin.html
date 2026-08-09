@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Dynamic Admin CMS | Pelita SMANDACIS</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+        .tab-active {
+            background-color: #eff6ff;
+            color: #2563eb;
+            border-right-width: 4px;
+            border-color: #2563eb;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="text-slate-800 h-screen flex overflow-hidden">
+
+    <!-- Admin Password Authentication Lock Screen Overlay -->
+    <div id="loginGate" class="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-[9999] flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl border border-slate-200 text-center relative overflow-hidden">
+            <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-inner">
+                <i class="ph-bold ph-lock-key"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-800 mb-1">Akses Admin PELITA</h2>
+            <p class="text-sm text-slate-500 mb-6">Portal CMS Layanan Inklusif SMAN 2 Ciamis. Masukkan Kata Sandi Admin untuk melanjutkan.</p>
+            
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <input type="password" id="adminPasswordInput" required placeholder="Masukkan Password Admin" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-center font-bold text-lg outline-none focus:ring-2 focus:ring-blue-600 transition-all">
+                    <p id="loginErrorMsg" class="text-xs text-red-500 font-bold mt-2 hidden">⚠️ Password salah! Silakan coba lagi.</p>
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-200 transition-all flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-sign-in"></i> Masuk Dasbor Admin
+                </button>
+            </form>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                <span>Status Keamanan: <strong class="text-emerald-600 font-bold">Terproteksi Password</strong></span>
+                <a href="index.html" class="text-blue-600 hover:underline">Kembali ke Web</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col hidden md:flex">
+        <div class="h-16 flex items-center px-6 border-b border-slate-200">
+            <i class="ph-fill ph-student text-2xl text-yellow-500 mr-2"></i>
+            <span class="font-bold text-lg text-slate-800">Pelita<span class="text-blue-600">CMS</span></span>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li>
+                    <button onclick="switchTab('heroTab')" id="btn-heroTab" class="w-full text-left flex items-center px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors tab-active">
+                        <i class="ph ph-browser text-xl mr-3"></i> 1. Hero & Identitas
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('imagesTab')" id="btn-imagesTab" class="w-full text-left flex items-center px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors">
+                        <i class="ph ph-image text-xl mr-3 text-purple-600"></i> 2. Foto & Galeri (CRUD)
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('pilarTab')" id="btn-pilarTab" class="w-full text-left flex items-center px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors">
+                        <i class="ph ph-columns text-xl mr-3"></i> 3. Pilar Inklusif
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('alurTab')" id="btn-alurTab" class="w-full text-left flex items-center px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors">
+                        <i class="ph ph-list-numbers text-xl mr-3"></i> 4. Alur Penanganan
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('akomodasiTab')" id="btn-akomodasiTab" class="w-full text-left flex items-center px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors">
+                        <i class="ph ph-sliders-horizontal text-xl mr-3"></i> 5. 10 Akomodasi UDL
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('referensiTab')" id="btn-referensiTab" class="w-full text-left flex items-center px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors">
+                        <i class="ph ph-books text-xl mr-3"></i> 6. Referensi Resmi
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('workspaceTab')" id="btn-workspaceTab" class="w-full text-left flex items-center px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors">
+                        <i class="ph ph-google-logo text-xl mr-3"></i> 7. Ruang Kolaborasi
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('contribTab')" id="btn-contribTab" class="w-full text-left flex items-center px-6 py-3 text-indigo-600 font-bold hover:bg-indigo-50 transition-colors">
+                        <i class="ph ph-paper-plane-tilt text-xl mr-3 text-indigo-600"></i> 8. Moderasi Kontribusi Masuk
+                    </button>
+                </li>
+                <li class="pt-4 border-t border-slate-100">
+                    <a href="index.html" target="_blank" class="flex items-center px-6 py-3 text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+                        <i class="ph ph-arrow-square-out text-xl mr-3"></i> Pratinjau Website
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-slate-50">
+        <!-- Header -->
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 z-10 flex-shrink-0">
+            <h1 class="text-base md:text-xl font-bold text-slate-800 flex items-center gap-2">
+                <i class="ph-bold ph-shield-check text-blue-600 text-lg md:text-xl"></i> 
+                <span>Dasbor CMS <span class="hidden sm:inline">Admin</span></span>
+            </h1>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="statusIndicator" class="flex items-center gap-2 px-2.5 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-medium">
+                    <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-yellow-500"></span></span>
+                    <span class="hidden sm:inline">Connecting Firebase...</span>
+                </div>
+                <button type="button" onclick="changeAdminPassword()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors">
+                    <i class="ph ph-key"></i> <span class="hidden sm:inline">Ganti Password</span>
+                </button>
+                <button type="button" onclick="adminLogOut()" class="px-2.5 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-xs font-bold flex items-center gap-1 transition-colors">
+                    <i class="ph ph-lock-key"></i> <span class="hidden sm:inline">Lock Out</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Section Selector Header Bar (Khusus Layar HP / Mobile Mode) -->
+        <div class="md:hidden bg-slate-900 text-white p-3 border-b border-slate-800 flex items-center justify-between gap-2 z-20 flex-shrink-0">
+            <div class="flex items-center gap-2 flex-1">
+                <i class="ph-bold ph-sliders-horizontal text-yellow-400 text-lg"></i>
+                <select id="mobileTabSelect" onchange="switchTab(this.value)" class="bg-slate-800 text-white text-xs font-bold py-2 px-3 rounded-lg border border-slate-700 outline-none w-full">
+                    <option value="heroTab">1. Hero & Identitas</option>
+                    <option value="imagesTab">2. Foto & Galeri (CRUD)</option>
+                    <option value="pilarTab">3. Pilar Inklusif</option>
+                    <option value="alurTab">4. Alur Penanganan</option>
+                    <option value="akomodasiTab">5. 10 Akomodasi UDL</option>
+                    <option value="referensiTab">6. Referensi Resmi</option>
+                    <option value="workspaceTab">7. Ruang Kolaborasi</option>
+                    <option value="contribTab">8. Moderasi Kontribusi Masuk</option>
+                </select>
+            </div>
+            <a href="index.html" target="_blank" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-300 text-xs font-bold flex items-center gap-1 flex-shrink-0">
+                <i class="ph ph-arrow-square-out text-base"></i> Web
+            </a>
+        </div>
+
+        <!-- Panels Container -->
+        <div class="flex-1 overflow-y-auto p-6 md:p-10">
+            <div class="max-w-4xl mx-auto">
+                
+                <!-- TAB 1: HERO & GENERAL -->
+                <div id="heroTab" class="tab-panel space-y-6">
+                    <div class="glass-panel rounded-2xl p-6 md:p-8">
+                        <h2 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-200 flex items-center gap-2">
+                            <i class="ph ph-browser text-blue-600 text-xl"></i> Edit Teks Hero & IDENTIK URL
+                        </h2>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Hero Badge (Label Atas)</label>
+                                <input type="text" id="heroBadge" class="w-full px-4 py-2 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Hero Judul Utama (Heading)</label>
+                                <input type="text" id="heroTitle" class="w-full px-4 py-2 border border-slate-300 rounded-lg font-bold text-lg outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Hero Deskripsi Subtitle</label>
+                                <textarea id="heroDesc" rows="3" class="w-full px-4 py-2 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            <hr class="my-4 border-slate-200">
+                            <div>
+                                <label class="block text-sm font-semibold text-emerald-800 mb-1">Seksi IDENTIK Badge (misal: "Perkakas Langkah 1")</label>
+                                <input type="text" id="identikBadge" class="w-full px-4 py-2 border border-emerald-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500 font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-emerald-800 mb-1">Seksi IDENTIK Judul</label>
+                                <input type="text" id="identikTitle" class="w-full px-4 py-2 border border-emerald-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500 font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-emerald-800 mb-1">Seksi IDENTIK Deskripsi Penjelasan</label>
+                                <textarea id="identikDesc" rows="2" class="w-full px-4 py-2 border border-emerald-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500 text-sm"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-emerald-800 mb-1">URL Aplikasi IDENTIK</label>
+                                <input type="url" id="identikUrl" class="w-full px-4 py-2 border border-emerald-300 text-emerald-700 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500 font-mono text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: MANAJEMEN FOTO & GALERI -->
+                <div id="imagesTab" class="tab-panel hidden space-y-6">
+                    <div class="glass-panel rounded-2xl p-6 md:p-8">
+                        <h2 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-200 flex items-center gap-2">
+                            <i class="ph ph-image text-purple-600 text-xl"></i> Kelola Foto Website (Ubah, Tambah, Hapus)
+                        </h2>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="p-4 bg-purple-50/50 rounded-xl border border-purple-200 space-y-3">
+                                <div>
+                                    <label class="block text-sm font-semibold text-purple-900 mb-1">URL Logo Sekolah (Navbar & Footer)</label>
+                                    <input type="url" id="logoUrl" class="w-full px-3 py-2 border rounded-md font-mono text-xs text-purple-700">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-purple-900 mb-1">URL Gambar Ilustrasi Utama Hero</label>
+                                    <input type="url" id="heroImageUrl" class="w-full px-3 py-2 border rounded-md font-mono text-xs text-purple-700">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-purple-900 mb-1">URL Gambar Ilustrasi Alur Penanganan</label>
+                                    <input type="url" id="alurImageUrl" class="w-full px-3 py-2 border rounded-md font-mono text-xs text-purple-700">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Galeri Dynamic List -->
+                        <div class="border-t border-slate-200 pt-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-bold text-slate-800 text-md">Galeri Foto Praktik Baik (Tambah & Hapus Konten)</h3>
+                                <button type="button" onclick="addGalleryItem()" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-sm font-bold flex items-center gap-1">
+                                    <i class="ph ph-plus-circle text-lg"></i> Tambah Foto Baru
+                                </button>
+                            </div>
+                            <div id="galleryAdminList" class="space-y-4">
+                                <!-- Dynamic Gallery Admin Items rendered via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: PILAR INKLUSIF -->
+                <div id="pilarTab" class="tab-panel hidden space-y-6">
+                    <div class="glass-panel rounded-2xl p-6 md:p-8">
+                        <h2 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-200 flex items-center gap-2">
+                            <i class="ph ph-columns text-blue-600 text-xl"></i> Edit 3 Pilar Pendidikan Inklusif
+                        </h2>
+                        <div class="space-y-6">
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                <h3 class="font-bold text-blue-900 mb-2">Pilar 1</h3>
+                                <input type="text" id="pilar1Title" class="w-full px-3 py-2 mb-2 border rounded-md font-bold">
+                                <textarea id="pilar1Desc" rows="2" class="w-full px-3 py-2 border rounded-md text-sm"></textarea>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                <h3 class="font-bold text-amber-900 mb-2">Pilar 2</h3>
+                                <input type="text" id="pilar2Title" class="w-full px-3 py-2 mb-2 border rounded-md font-bold">
+                                <textarea id="pilar2Desc" rows="2" class="w-full px-3 py-2 border rounded-md text-sm"></textarea>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                <h3 class="font-bold text-emerald-900 mb-2">Pilar 3</h3>
+                                <input type="text" id="pilar3Title" class="w-full px-3 py-2 mb-2 border rounded-md font-bold">
+                                <textarea id="pilar3Desc" rows="2" class="w-full px-3 py-2 border rounded-md text-sm"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: ALUR PENANGANAN -->
+                <div id="alurTab" class="tab-panel hidden space-y-6">
+                    <div class="glass-panel rounded-2xl p-6 md:p-8">
+                        <h2 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-200 flex items-center gap-2">
+                            <i class="ph ph-list-numbers text-blue-600 text-xl"></i> Edit Langkah Alur Penanganan PDBK
+                        </h2>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                <h3 class="font-bold text-blue-900 mb-2">Langkah 1: Observasi & Identifikasi</h3>
+                                <input type="text" id="step1Title" class="w-full px-3 py-2 mb-2 border rounded-md font-bold">
+                                <textarea id="step1Desc" rows="2" class="w-full px-3 py-2 border rounded-md text-sm"></textarea>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                <h3 class="font-bold text-blue-900 mb-2">Langkah 2: Koordinasi Tim Sekolah</h3>
+                                <input type="text" id="step2Title" class="w-full px-3 py-2 mb-2 border rounded-md font-bold">
+                                <textarea id="step2Desc" rows="2" class="w-full px-3 py-2 border rounded-md text-sm"></textarea>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                <h3 class="font-bold text-blue-900 mb-2">Langkah 3: Penyusunan PPI</h3>
+                                <input type="text" id="step3Title" class="w-full px-3 py-2 mb-2 border rounded-md font-bold">
+                                <textarea id="step3Desc" rows="2" class="w-full px-3 py-2 border rounded-md text-sm"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: 10 AKOMODASI UDL -->
+                <div id="akomodasiTab" class="tab-panel hidden space-y-6">
+                    <div class="glass-panel rounded-2xl p-6 md:p-8">
+                        <h2 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-200 flex items-center gap-2">
+                            <i class="ph ph-sliders-horizontal text-blue-600 text-xl"></i> Edit 10 Kategori Akomodasi UDL
+                        </h2>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Pilih Kategori Hambatan:</label>
+                            <select id="categorySelect" onchange="loadCategoryData()" class="w-full px-4 py-2.5 border border-blue-400 bg-blue-50 font-bold text-blue-900 rounded-xl outline-none">
+                                <option value="autisme">1. Autisme (ASD) & Spektrum</option>
+                                <option value="adhd">2. ADHD / GPPH</option>
+                                <option value="disleksia">3. Disleksia (Membaca)</option>
+                                <option value="disgrafia">4. Disgrafia (Menulis)</option>
+                                <option value="diskalkulia">5. Diskalkulia (Berhitung)</option>
+                                <option value="pendengaran">6. Hambatan Pendengaran</option>
+                                <option value="penglihatan">7. Hambatan Penglihatan</option>
+                                <option value="motorik">8. Hambatan Fisik & Motorik</option>
+                                <option value="intellectual">9. Lambat Belajar (Slow Learner)</option>
+                                <option value="emosi">10. Hambatan Emosi & Perilaku</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-4 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Judul Kategori Matriks</label>
+                                <input type="text" id="catTitle" class="w-full px-3 py-2 border rounded-md font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Poin-poin Akomodasi UDL (Format: "Aspek: Rekomendasi")</label>
+                                <textarea id="catPoints" rows="8" class="w-full px-3 py-2 border rounded-md font-mono text-sm" placeholder="Sensori & Lingkungan: Sediakan Sensory Corner&#10;Struktur & Rutinitas: Berikan jadwal visual harian"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: REFERENSI -->
+                <div id="referensiTab" class="tab-panel hidden space-y-6">
+                    <div class="glass-panel rounded-2xl p-6 md:p-8">
+                        <h2 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-200 flex items-center gap-2">
+                            <i class="ph ph-books text-blue-600 text-xl"></i> Edit 4 Referensi & Regulasi Resmi
+                        </h2>
+                        <div class="space-y-4">
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                <label class="block text-xs font-bold text-blue-800">Referensi 1</label>
+                                <input type="text" id="ref1Title" class="w-full px-3 py-1.5 border rounded font-bold mb-1 text-sm">
+                                <textarea id="ref1Desc" rows="2" class="w-full px-3 py-1.5 border rounded text-xs"></textarea>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                <label class="block text-xs font-bold text-amber-800">Referensi 2</label>
+                                <input type="text" id="ref2Title" class="w-full px-3 py-1.5 border rounded font-bold mb-1 text-sm">
+                                <textarea id="ref2Desc" rows="2" class="w-full px-3 py-1.5 border rounded text-xs"></textarea>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                <label class="block text-xs font-bold text-emerald-800">Referensi 3</label>
+                                <input type="text" id="ref3Title" class="w-full px-3 py-1.5 border rounded font-bold mb-1 text-sm">
+                                <textarea id="ref3Desc" rows="2" class="w-full px-3 py-1.5 border rounded text-xs"></textarea>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                <label class="block text-xs font-bold text-purple-800">Referensi 4</label>
+                                <input type="text" id="ref4Title" class="w-full px-3 py-1.5 border rounded font-bold mb-1 text-sm">
+                                <textarea id="ref4Desc" rows="2" class="w-full px-3 py-1.5 border rounded text-xs"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 7: RUANG KOLABORASI WORKSPACE -->
+                <div id="workspaceTab" class="tab-panel hidden space-y-6">
+                    <div class="glass-panel rounded-2xl p-6 md:p-8">
+                        <h2 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-200 flex items-center gap-2">
+                            <i class="ph ph-google-logo text-emerald-600 text-xl"></i> Edit Ruang Kolaborasi Workspace
+                        </h2>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                                <label class="block text-sm font-bold text-emerald-800">Kartu 1: Google Drive</label>
+                                <input type="text" id="ws1Title" placeholder="Judul Kartu 1" class="w-full px-3 py-1.5 border rounded font-bold text-sm">
+                                <textarea id="ws1Desc" rows="2" placeholder="Deskripsi Ringkas" class="w-full px-3 py-1.5 border rounded text-xs"></textarea>
+                                <input type="url" id="ws1Url" placeholder="URL Tautan Google Drive (misal: https://drive.google.com/...)" class="w-full px-3 py-1.5 border border-emerald-300 rounded font-mono text-xs text-emerald-700">
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                                <label class="block text-sm font-bold text-purple-800">Kartu 2: Google Forms</label>
+                                <input type="text" id="ws2Title" placeholder="Judul Kartu 2" class="w-full px-3 py-1.5 border rounded font-bold text-sm">
+                                <textarea id="ws2Desc" rows="2" placeholder="Deskripsi Ringkas" class="w-full px-3 py-1.5 border rounded text-xs"></textarea>
+                                <input type="url" id="ws2Url" placeholder="URL Tautan Google Forms (misal: https://docs.google.com/forms/...)" class="w-full px-3 py-1.5 border border-purple-300 rounded font-mono text-xs text-purple-700">
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+                                <label class="block text-sm font-bold text-amber-800">Kartu 3: Google Slides</label>
+                                <input type="text" id="ws3Title" placeholder="Judul Kartu 3" class="w-full px-3 py-1.5 border rounded font-bold text-sm">
+                                <textarea id="ws3Desc" rows="2" placeholder="Deskripsi Ringkas" class="w-full px-3 py-1.5 border rounded text-xs"></textarea>
+                                <input type="url" id="ws3Url" placeholder="URL Tautan Google Slides (misal: https://docs.google.com/presentation/...)" class="w-full px-3 py-1.5 border border-amber-300 rounded font-mono text-xs text-amber-700">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 8: MODERASI KONTRIBUSI MASUK -->
+                <div id="contribTab" class="tab-panel hidden space-y-6">
+                    <div class="glass-panel rounded-2xl p-6 md:p-8">
+                        <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-200">
+                            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                                <i class="ph ph-paper-plane-tilt text-indigo-600 text-xl"></i> Kotak Masuk Kontribusi Praktik Baik
+                            </h2>
+                            <button type="button" onclick="loadIncomingContributions()" class="px-3 py-1.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-lg text-xs font-bold flex items-center gap-1 transition-colors">
+                                <i class="ph ph-arrows-clockwise"></i> Muat Ulang Data
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-600 mb-4">Tinjau kiriman narasi pengalaman mengajar, metode UDL, foto, audio podcast, atau video demonstrasi dari guru internal Smanda maupun praktisi luar.</p>
+                        
+                        <div id="incomingContribList" class="space-y-4">
+                            <!-- Dynamic submissions rendered here via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Global Save Button -->
+                <div class="flex justify-end pt-6 pb-12">
+                    <button id="saveBtn" type="button" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-blue-200 flex items-center gap-2 transition-all transform hover:-translate-y-0.5">
+                        <i class="ph ph-floppy-disk text-xl"></i> Simpan Seluruh Perubahan Web
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 z-50">
+        <i class="ph-fill ph-check-circle text-emerald-400 text-2xl"></i>
+        <div>
+            <div class="font-bold text-sm">100% Ter-update!</div>
+            <div class="text-xs text-slate-300">Seluruh konten web telah tersimpan di Firebase Realtime Database.</div>
+        </div>
+    </div>
+
+    <!-- Firebase Script -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyCOMWclUga1hlFYegmVBuI7WjwEZY27xhA",
+          authDomain: "pelita-smandacis.firebaseapp.com",
+          databaseURL: "https://pelita-smandacis-default-rtdb.asia-southeast1.firebasedatabase.app",
+          projectId: "pelita-smandacis",
+          storageBucket: "pelita-smandacis.firebasestorage.app",
+          messagingSenderId: "629398383406",
+          appId: "1:629398383406:web:9050e040eedb708525e8bf"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const contentRef = ref(db, 'content');
+
+        // Full Default Data matching index.html 100%
+        const DEFAULT_DATA = {
+            hero: {
+                badge: "Pusat Layanan Pendidik",
+                title: "Pendidikan Inklusif SMA",
+                description: "Panduan komprehensif bagi guru SMA untuk mengidentifikasi, merancang akomodasi, dan menciptakan ekosistem belajar yang ramah bagi seluruh Peserta Didik Berkebutuhan Khusus (PDBK)."
+            },
+            apps: {
+                identikBadge: "Perkakas Langkah 1",
+                identikTitle: "Aplikasi Instrumen Identifikasi (IDENTIK)",
+                identikDesc: "Sesuai dengan Langkah 1 Alur Penanganan PDBK di atas, gunakan instrumen interaktif berikut untuk melakukan observasi dan skrining awal hambatan belajar peserta didik di SMAN 2 Ciamis.",
+                identikUrl: "https://adiwforedu.github.io/IDENTIK/"
+            },
+            images: {
+                logoUrl: "https://drive.google.com/thumbnail?id=1JCFrKHla7j0bxwJhPKL3u-niPBZybL5D&sz=w200",
+                heroImageUrl: "https://drive.google.com/thumbnail?id=1KEgzT7uX2pQ8zGMWMVdM51QFf8azzZ2D&sz=w1200",
+                alurImageUrl: "https://images.unsplash.com/photo-1531497865144-0464ef8fb9a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                galeri: [
+                    { title: "Pendampingan Siswa Inklusif", desc: "Guru memberikan asistensi khusus saat pembelajaran kelas.", url: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" },
+                    { title: "Diskusi Multidisiplin", desc: "Koordinasi berkala tim guru dan pembimbing khusus.", url: "https://images.unsplash.com/photo-1531497865144-0464ef8fb9a9?auto=format&fit=crop&w=600&q=80" }
+                ]
+            },
+            pilars: {
+                p1: { title: "Identifikasi Dini", desc: "Panduan observasi perilaku dan belajar untuk mengenali potensi dan hambatan siswa secara akurat tanpa melabeli." },
+                p2: { title: "Akomodasi Kurikulum", desc: "Modifikasi materi, proses, dan evaluasi pembelajaran menggunakan prinsip Universal Design for Learning (UDL)." },
+                p3: { title: "Kolaborasi Multidisiplin", desc: "Membangun kerja sama antara Guru Mapel, Guru Pembimbing Khusus (GPK), Orang Tua, dan Profesional." }
+            },
+            alur: {
+                s1: { title: "Observasi & Identifikasi Awal", desc: "Catat hambatan belajar dan perilaku spesifik menggunakan instrumen skrining standar. Jangan langsung mendiagnosis." },
+                s2: { title: "Koordinasi dengan Tim Sekolah", desc: "Diskusikan hasil observasi dengan Guru BK, Wali Kelas, atau Guru Pembimbing Khusus (GPK) jika ada." },
+                s3: { title: "Penyusunan PPI (Program Pembelajaran Individual)", desc: "Rancang penyesuaian target belajar bersama orang tua siswa berdasarkan asesmen yang ada." }
+            },
+            akomodasi: {
+                autisme: {
+                    title: "Matriks Akomodasi Komprehensif: Autisme (ASD) & Spektrum",
+                    points: [
+                        "Sensori & Lingkungan: Sediakan Sensory Corner / Quiet Room atau noise-canceling headphones saat kebisingan tinggi. Posisikan bangku di area minim distraksi visual.",
+                        "Struktur & Rutinitas: Berikan jadwal visual harian (Visual Schedule). Beritahu perubahan rutinitas jauh-jauh hari untuk mencegah kebingungan/kecemasan.",
+                        "Instruksi Komunikasi: Gunakan kalimat literal, langsung, dan lugas. Hindari metafora, ungkapan ambigu, atau sarkasme. Berikan waktu pemrosesan respon (5-10 detik).",
+                        "Interaksi & Kerja Kelompok: Berikan peran yang terstruktur dalam kelompok (misal: pencatat data) dan gunakan petunjuk sosial (Social Stories).",
+                        "Tugas & Penilaian: Pecah tugas besar menjadi sub-tugas berurutan (chunking). Izinkan media ekspresi pilihan (visual/skema tulisan)."
+                    ]
+                },
+                adhd: {
+                    title: "Matriks Akomodasi: ADHD / GPPH",
+                    points: [
+                        "Regulasi Perhatian: Sediakan Brain Breaks (jeda istirahat otak 2-3 menit) setiap 15-20 menit pembelajaran.",
+                        "Penyampaian Tugas: Berikan satu instruksi tunggal secara berurutan, hindari daftar perintah bertumpuk sekaligus.",
+                        "Kebutuhan Gerak Motorik: Salurkan kebutuhan gerak dengan memberikan peran aktif (misal: membagikan modul, memimpin barisan).",
+                        "Penguatan Positif: Gunakan umpan balik segera (immediate feedback) dan papan pencapaian perilaku positif."
+                    ]
+                },
+                disleksia: {
+                    title: "Matriks Akomodasi: Disleksia (Hambatan Membaca)",
+                    points: [
+                        "Format Teks Pembelajaran: Gunakan jenis huruf Sans-serif bersih (OpenDyslexic, Arial 14pt) dengan jarak antar-baris (line spacing 1.5).",
+                        "Teknologi Asistif: Manfaatkan perangkat lunak Text-to-Speech atau rekaman audio buku teks.",
+                        "Bentuk Evaluasi: Izinkan ujian lisan atau presentasi sebagai bentuk asesmen alternatif dari tes baca-tulis."
+                    ]
+                },
+                disgrafia: {
+                    title: "Matriks Akomodasi: Disgrafia (Hambatan Menulis)",
+                    points: [
+                        "Alat Bantu Tulis: Izinkan mengetik di laptop/tablet atau menggunakan fitur Speech-to-Text (dikte suara ke teks).",
+                        "Modifikasi Tulis Catatan: Berikan draf lembar kerja terstruktur, cetakan bagan isian, atau foto catatan kelas.",
+                        "Waktu Pengerjaan: Sediakan waktu tambahan 25-50% untuk tugas berbasis tulisan tangan."
+                    ]
+                },
+                diskalkulia: {
+                    title: "Matriks Akomodasi: Diskalkulia (Hambatan Berhitung)",
+                    points: [
+                        "Alat Bantu Matematika: Izinkan penggunaan kalkulator, tabel rumus, dan kertas bergaris kotak (grid paper).",
+                        "Pendekatan Konkrit: Gunakan alat peraga manipulatif visual (balok, gambar) sebelum konsep numerik abstrak.",
+                        "Visualisasi Soal Cerita: Bantu siswa memecah soal cerita menjadi diagram atau gambar langkah-demi-langkah."
+                    ]
+                },
+                pendengaran: {
+                    title: "Matriks Akomodasi: Hambatan Pendengaran (Tuli / Hard of Hearing)",
+                    points: [
+                        "Posisi Duduk & Visual: Posisikan siswa di baris depan dengan jarak pandang jelas ke wajah guru untuk membaca gerak bibir.",
+                        "Media Pembelajaran: Gunakan teks tertulis (captions/subtitles) untuk seluruh media audiovisual/video.",
+                        "Komunikasi Kelas: Pastikan guru menghadap ke siswa saat berbicara (tidak berbicara sambil menghadap papan tulis)."
+                    ]
+                },
+                penglihatan: {
+                    title: "Matriks Akomodasi: Hambatan Penglihatan (Tunanetra / Low Vision)",
+                    points: [
+                        "Bahan Ajar Kontras Tinggi: Sediakan dokumen cetak font besar (minimal 18pt) dengan kontras tinggi (teks hitam di kertas kuning/putih).",
+                        "Deskripsi Verbal: Verbalisasikan/ucapkan secara rinci semua tulisan dan gambar yang ada di papan tulis atau slide.",
+                        "Teknologi Pembaca Layar: Sediakan format digital yang dapat dibaca oleh pembaca layar (Screen Reader/NVDA/TalkBack)."
+                    ]
+                },
+                motorik: {
+                    title: "Matriks Akomodasi: Hambatan Fisik & Motorik (Tunadaksa)",
+                    points: [
+                        "Aksesibilitas Ruang: Pastikan lorong kelas dan jalur menuju fasilitas sekolah bebas hambatan untuk pengguna kursi roda/alat bantu.",
+                        "Perabot Adaptif: Sesuaikan tinggi meja dan kursi, serta sediakan dudukan alat tulis ber-grip khusus.",
+                        "Teknologi Asistif: Sediakan keyboard adaptif, mouse bola (trackball), atau fitur pengenalan suara."
+                    ]
+                },
+                intellectual: {
+                    title: "Matriks Akomodasi: Lambat Belajar (Slow Learner & Intelektual)",
+                    points: [
+                        "Pengulangan Konsep: Berikan pengulangan berkala (spaced repetition) dan contoh-contoh praktis kehidupan sehari-hari.",
+                        "Scaffolding Sederhana: Berikan kerangka berpikir (graphic organizers) dan panduan langkah-langkah belajar yang konkret.",
+                        "Fleksibilitas Waktu & Target: Berikan alokasi waktu tambahan dan fokus pada penguasaan materi esensial (essential competencies)."
+                    ]
+                },
+                emosi: {
+                    title: "Matriks Akomodasi: Hambatan Emosi & Perilaku (Tunalaras)",
+                    points: [
+                        "Zona Regulasi Emosi: Sediakan sudut penenangan diri (Calming Zone) ketika siswa mengalami luapan emosi/stress tinggi.",
+                        "Kesepakatan Aturan Visual: Buat aturan kelas yang jelas, konsisten, dan ditampilkan secara visual di dinding kelas.",
+                        "Strategi De-eskalasi: Gunakan nada suara tenang, berikan pilihan terkontrol (controlled choices), dan hindari konfrontasi di depan umum."
+                    ]
+                }
+            },
+            referensi: {
+                r1: { title: "Permendikbudristek No. 48 Th 2023", desc: "Landasan utama penyediaan Akomodasi yang Layak untuk Peserta Didik Penyandang Disabilitas pada Satuan Pendidikan." },
+                r2: { title: "Pedoman Inklusif Kemendikdasmen RI", desc: "Panduan Pelaksanaan Pendidikan Inklusif SMA & Pedoman Asesmen PDBK dari Direktorat PMPK." },
+                r3: { title: "CAST UDL Guidelines 2.2", desc: "Kerangka kerja ilmiah Universal Design for Learning: Multiple Means of Engagement, Representation, & Expression." },
+                r4: { title: "Yayasan Autisme Indonesia & UNICEF", desc: "Rujukan praktik baik klinis & edukatif dalam penanganan spektrum autisme dan pendampingan di sekolah umum." }
+            },
+            workspace: {
+                w1: { title: "Drive Materi Bersama", desc: "Akses bank soal modifikasi dan modul ajar inklusif dari guru seluruh Indonesia." },
+                w2: { title: "Form Asesmen Diagnostik", desc: "Gunakan Google Forms untuk memetakan gaya belajar dan profil siswa di awal semester." },
+                w3: { title: "Slide Panduan In-House", desc: "Presentasi untuk disosialisasikan kepada rekan sejawat di sekolah (In-House Training)." }
+            }
+        };
+
+        window.siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+        // Realtime Data Sync
+        onValue(contentRef, (snapshot) => {
+            const data = snapshot.val();
+            const status = document.getElementById('statusIndicator');
+            status.innerHTML = `<span class="relative flex h-3 w-3"><span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span></span> Realtime Active`;
+            status.className = "flex items-center gap-2 px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium";
+
+            if (data) {
+                window.siteData = {
+                    hero: { ...DEFAULT_DATA.hero, ...(data.hero || {}) },
+                    apps: { ...DEFAULT_DATA.apps, ...(data.apps || {}) },
+                    images: { ...DEFAULT_DATA.images, ...(data.images || {}) },
+                    pilars: {
+                        p1: { ...DEFAULT_DATA.pilars.p1, ...((data.pilars && data.pilars.p1) || {}) },
+                        p2: { ...DEFAULT_DATA.pilars.p2, ...((data.pilars && data.pilars.p2) || {}) },
+                        p3: { ...DEFAULT_DATA.pilars.p3, ...((data.pilars && data.pilars.p3) || {}) }
+                    },
+                    alur: {
+                        s1: { ...DEFAULT_DATA.alur.s1, ...((data.alur && data.alur.s1) || {}) },
+                        s2: { ...DEFAULT_DATA.alur.s2, ...((data.alur && data.alur.s2) || {}) },
+                        s3: { ...DEFAULT_DATA.alur.s3, ...((data.alur && data.alur.s3) || {}) }
+                    },
+                    akomodasi: { ...DEFAULT_DATA.akomodasi, ...(data.akomodasi || {}) },
+                    referensi: {
+                        r1: { ...DEFAULT_DATA.referensi.r1, ...((data.referensi && data.referensi.r1) || {}) },
+                        r2: { ...DEFAULT_DATA.referensi.r2, ...((data.referensi && data.referensi.r2) || {}) },
+                        r3: { ...DEFAULT_DATA.referensi.r3, ...((data.referensi && data.referensi.r3) || {}) },
+                        r4: { ...DEFAULT_DATA.referensi.r4, ...((data.referensi && data.referensi.r4) || {}) }
+                    },
+                    workspace: {
+                        w1: { ...DEFAULT_DATA.workspace.w1, ...((data.workspace && data.workspace.w1) || {}) },
+                        w2: { ...DEFAULT_DATA.workspace.w2, ...((data.workspace && data.workspace.w2) || {}) },
+                        w3: { ...DEFAULT_DATA.workspace.w3, ...((data.workspace && data.workspace.w3) || {}) }
+                    }
+                };
+            }
+            populateForm(window.siteData);
+        }, (err) => {
+            console.warn("Local default mode active:", err);
+            populateForm(window.siteData);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateForm(window.siteData);
+        });
+
+        function populateForm(d) {
+            const activeId = document.activeElement ? document.activeElement.id : null;
+
+            // Hero & IDENTIK
+            if(d.hero) {
+                if (activeId !== 'heroBadge') document.getElementById('heroBadge').value = d.hero.badge || DEFAULT_DATA.hero.badge;
+                if (activeId !== 'heroTitle') document.getElementById('heroTitle').value = d.hero.title || DEFAULT_DATA.hero.title;
+                if (activeId !== 'heroDesc') document.getElementById('heroDesc').value = d.hero.description || DEFAULT_DATA.hero.description;
+            }
+            if(d.apps) {
+                if (activeId !== 'identikBadge') document.getElementById('identikBadge').value = d.apps.identikBadge || DEFAULT_DATA.apps.identikBadge;
+                if (activeId !== 'identikTitle') document.getElementById('identikTitle').value = d.apps.identikTitle || DEFAULT_DATA.apps.identikTitle;
+                if (activeId !== 'identikDesc') document.getElementById('identikDesc').value = d.apps.identikDesc || DEFAULT_DATA.apps.identikDesc;
+                if (activeId !== 'identikUrl') document.getElementById('identikUrl').value = d.apps.identikUrl || DEFAULT_DATA.apps.identikUrl;
+            }
+
+            // Images & Gallery
+            if(d.images) {
+                if (activeId !== 'logoUrl') document.getElementById('logoUrl').value = d.images.logoUrl || DEFAULT_DATA.images.logoUrl;
+                if (activeId !== 'heroImageUrl') document.getElementById('heroImageUrl').value = d.images.heroImageUrl || DEFAULT_DATA.images.heroImageUrl;
+                if (activeId !== 'alurImageUrl') document.getElementById('alurImageUrl').value = d.images.alurImageUrl || DEFAULT_DATA.images.alurImageUrl;
+                if (!document.getElementById('galleryAdminList').contains(document.activeElement)) {
+                    renderGalleryAdminList(d.images.galeri || DEFAULT_DATA.images.galeri);
+                }
+            }
+            
+            // Pilars
+            if(d.pilars) {
+                if(d.pilars.p1) { 
+                    if (activeId !== 'pilar1Title') document.getElementById('pilar1Title').value = d.pilars.p1.title; 
+                    if (activeId !== 'pilar1Desc') document.getElementById('pilar1Desc').value = d.pilars.p1.desc; 
+                }
+                if(d.pilars.p2) { 
+                    if (activeId !== 'pilar2Title') document.getElementById('pilar2Title').value = d.pilars.p2.title; 
+                    if (activeId !== 'pilar2Desc') document.getElementById('pilar2Desc').value = d.pilars.p2.desc; 
+                }
+                if(d.pilars.p3) { 
+                    if (activeId !== 'pilar3Title') document.getElementById('pilar3Title').value = d.pilars.p3.title; 
+                    if (activeId !== 'pilar3Desc') document.getElementById('pilar3Desc').value = d.pilars.p3.desc; 
+                }
+            }
+
+            // Alur
+            if(d.alur) {
+                if(d.alur.s1) { 
+                    if (activeId !== 'step1Title') document.getElementById('step1Title').value = d.alur.s1.title; 
+                    if (activeId !== 'step1Desc') document.getElementById('step1Desc').value = d.alur.s1.desc; 
+                }
+                if(d.alur.s2) { 
+                    if (activeId !== 'step2Title') document.getElementById('step2Title').value = d.alur.s2.title; 
+                    if (activeId !== 'step2Desc') document.getElementById('step2Desc').value = d.alur.s2.desc; 
+                }
+                if(d.alur.s3) { 
+                    if (activeId !== 'step3Title') document.getElementById('step3Title').value = d.alur.s3.title; 
+                    if (activeId !== 'step3Desc') document.getElementById('step3Desc').value = d.alur.s3.desc; 
+                }
+            }
+
+            // Referensi
+            if(d.referensi) {
+                if(d.referensi.r1) { 
+                    if (activeId !== 'ref1Title') document.getElementById('ref1Title').value = d.referensi.r1.title; 
+                    if (activeId !== 'ref1Desc') document.getElementById('ref1Desc').value = d.referensi.r1.desc; 
+                }
+                if(d.referensi.r2) { 
+                    if (activeId !== 'ref2Title') document.getElementById('ref2Title').value = d.referensi.r2.title; 
+                    if (activeId !== 'ref2Desc') document.getElementById('ref2Desc').value = d.referensi.r2.desc; 
+                }
+                if(d.referensi.r3) { 
+                    if (activeId !== 'ref3Title') document.getElementById('ref3Title').value = d.referensi.r3.title; 
+                    if (activeId !== 'ref3Desc') document.getElementById('ref3Desc').value = d.referensi.r3.desc; 
+                }
+                if(d.referensi.r4) { 
+                    if (activeId !== 'ref4Title') document.getElementById('ref4Title').value = d.referensi.r4.title; 
+                    if (activeId !== 'ref4Desc') document.getElementById('ref4Desc').value = d.referensi.r4.desc; 
+                }
+            }
+
+            // Workspace
+            if(d.workspace) {
+                if(d.workspace.w1) { 
+                    if (activeId !== 'ws1Title') document.getElementById('ws1Title').value = d.workspace.w1.title || DEFAULT_DATA.workspace.w1.title; 
+                    if (activeId !== 'ws1Desc') document.getElementById('ws1Desc').value = d.workspace.w1.desc || DEFAULT_DATA.workspace.w1.desc; 
+                    if (activeId !== 'ws1Url') document.getElementById('ws1Url').value = d.workspace.w1.url || DEFAULT_DATA.workspace.w1.url; 
+                }
+                if(d.workspace.w2) { 
+                    if (activeId !== 'ws2Title') document.getElementById('ws2Title').value = d.workspace.w2.title || DEFAULT_DATA.workspace.w2.title; 
+                    if (activeId !== 'ws2Desc') document.getElementById('ws2Desc').value = d.workspace.w2.desc || DEFAULT_DATA.workspace.w2.desc; 
+                    if (activeId !== 'ws2Url') document.getElementById('ws2Url').value = d.workspace.w2.url || DEFAULT_DATA.workspace.w2.url; 
+                }
+                if(d.workspace.w3) { 
+                    if (activeId !== 'ws3Title') document.getElementById('ws3Title').value = d.workspace.w3.title || DEFAULT_DATA.workspace.w3.title; 
+                    if (activeId !== 'ws3Desc') document.getElementById('ws3Desc').value = d.workspace.w3.desc || DEFAULT_DATA.workspace.w3.desc; 
+                    if (activeId !== 'ws3Url') document.getElementById('ws3Url').value = d.workspace.w3.url || DEFAULT_DATA.workspace.w3.url; 
+                }
+            }
+
+            loadCategoryData();
+        }
+
+        // Gallery Dynamic Admin Manager Functions
+        window.renderGalleryAdminList = function(list) {
+            const container = document.getElementById('galleryAdminList');
+            if(!container) return;
+            container.innerHTML = list.map((item, idx) => `
+                <div class="p-4 bg-white rounded-xl border border-slate-200 flex flex-col md:flex-row gap-4 items-start md:items-center justify-between shadow-sm">
+                    <div class="w-20 h-20 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0 border">
+                        <img src="${item.url}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 space-y-2 w-full">
+                        <input type="text" value="${item.title}" onchange="updateGalleryItem(${idx}, 'title', this.value)" placeholder="Judul Foto" class="w-full px-3 py-1.5 border rounded text-sm font-bold">
+                        <input type="text" value="${item.desc}" onchange="updateGalleryItem(${idx}, 'desc', this.value)" placeholder="Keterangan Deskripsi" class="w-full px-3 py-1.5 border rounded text-xs">
+                        <input type="url" value="${item.url}" onchange="updateGalleryItem(${idx}, 'url', this.value)" placeholder="URL Gambar Foto" class="w-full px-3 py-1.5 border rounded text-xs font-mono text-purple-700">
+                    </div>
+                    <button type="button" onclick="deleteGalleryItem(${idx})" class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors flex-shrink-0 font-semibold text-xs flex items-center gap-1">
+                        <i class="ph ph-trash text-base"></i> Hapus
+                    </button>
+                </div>
+            `).join('');
+        };
+
+        window.updateGalleryItem = function(idx, field, val) {
+            if(window.siteData && window.siteData.images && window.siteData.images.galeri) {
+                window.siteData.images.galeri[idx][field] = val;
+            }
+        };
+
+        window.addGalleryItem = function() {
+            if(!window.siteData.images) window.siteData.images = DEFAULT_DATA.images;
+            if(!window.siteData.images.galeri) window.siteData.images.galeri = [];
+            window.siteData.images.galeri.push({
+                title: "Foto Kegiatan Baru",
+                desc: "Deskripsi singkat foto pendampingan kelas.",
+                url: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80"
+            });
+            renderGalleryAdminList(window.siteData.images.galeri);
+        };
+
+        window.deleteGalleryItem = function(idx) {
+            if(window.siteData && window.siteData.images && window.siteData.images.galeri) {
+                window.siteData.images.galeri.splice(idx, 1);
+                renderGalleryAdminList(window.siteData.images.galeri);
+            }
+        };
+
+        window.loadCategoryData = function() {
+            const catKey = document.getElementById('categorySelect').value;
+            const catData = (window.siteData && window.siteData.akomodasi && window.siteData.akomodasi[catKey]) || DEFAULT_DATA.akomodasi[catKey] || null;
+            if(catData) {
+                document.getElementById('catTitle').value = catData.title || '';
+                document.getElementById('catPoints').value = (catData.points || []).join('\n');
+            }
+        };
+
+        // Save Action
+        document.getElementById('saveBtn').addEventListener('click', () => {
+            const btn = document.getElementById('saveBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<i class="ph ph-spinner animate-spin text-xl"></i> Menyimpan Seluruh Data...`;
+            btn.disabled = true;
+
+            const catKey = document.getElementById('categorySelect').value;
+            const pointsArray = document.getElementById('catPoints').value.split('\n').filter(p => p.trim() !== '');
+
+            const currentAkomodasi = (window.siteData && window.siteData.akomodasi) || DEFAULT_DATA.akomodasi;
+            currentAkomodasi[catKey] = {
+                title: document.getElementById('catTitle').value,
+                points: pointsArray
+            };
+
+            const payload = {
+                hero: {
+                    badge: document.getElementById('heroBadge').value,
+                    title: document.getElementById('heroTitle').value,
+                    description: document.getElementById('heroDesc').value
+                },
+                apps: {
+                    identikBadge: document.getElementById('identikBadge').value,
+                    identikTitle: document.getElementById('identikTitle').value,
+                    identikDesc: document.getElementById('identikDesc').value,
+                    identikUrl: document.getElementById('identikUrl').value
+                },
+                images: {
+                    logoUrl: document.getElementById('logoUrl').value,
+                    heroImageUrl: document.getElementById('heroImageUrl').value,
+                    alurImageUrl: document.getElementById('alurImageUrl').value,
+                    galeri: (window.siteData.images && window.siteData.images.galeri) || DEFAULT_DATA.images.galeri
+                },
+                pilars: {
+                    p1: { title: document.getElementById('pilar1Title').value, desc: document.getElementById('pilar1Desc').value },
+                    p2: { title: document.getElementById('pilar2Title').value, desc: document.getElementById('pilar2Desc').value },
+                    p3: { title: document.getElementById('pilar3Title').value, desc: document.getElementById('pilar3Desc').value }
+                },
+                alur: {
+                    s1: { title: document.getElementById('step1Title').value, desc: document.getElementById('step1Desc').value },
+                    s2: { title: document.getElementById('step2Title').value, desc: document.getElementById('step2Desc').value },
+                    s3: { title: document.getElementById('step3Title').value, desc: document.getElementById('step3Desc').value }
+                },
+                akomodasi: currentAkomodasi,
+                referensi: {
+                    r1: { title: document.getElementById('ref1Title').value, desc: document.getElementById('ref1Desc').value },
+                    r2: { title: document.getElementById('ref2Title').value, desc: document.getElementById('ref2Desc').value },
+                    r3: { title: document.getElementById('ref3Title').value, desc: document.getElementById('ref3Desc').value },
+                    r4: { title: document.getElementById('ref4Title').value, desc: document.getElementById('ref4Desc').value }
+                },
+                workspace: {
+                    w1: { title: document.getElementById('ws1Title').value, desc: document.getElementById('ws1Desc').value, url: document.getElementById('ws1Url').value },
+                    w2: { title: document.getElementById('ws2Title').value, desc: document.getElementById('ws2Desc').value, url: document.getElementById('ws2Url').value },
+                    w3: { title: document.getElementById('ws3Title').value, desc: document.getElementById('ws3Desc').value, url: document.getElementById('ws3Url').value }
+                }
+            };
+
+            set(contentRef, payload).then(() => {
+                window.siteData = payload;
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+            }).catch(e => alert("Gagal menyimpan: " + e.message))
+              .finally(() => { btn.innerHTML = originalText; btn.disabled = false; });
+        });
+
+        // Tab Switching UI
+        window.switchTab = function(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const panel = document.getElementById(tabId);
+            if(panel) panel.classList.remove('hidden');
+
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('tab-active'));
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if(activeBtn) activeBtn.classList.add('tab-active');
+
+            // Sync Mobile Select Dropdown
+            const mobileSelect = document.getElementById('mobileTabSelect');
+            if(mobileSelect) mobileSelect.value = tabId;
+
+            if(tabId === 'contribTab') {
+                loadIncomingContributions();
+            }
+        };
+
+        // Incoming Contributions Manager (Tab 8)
+        window.loadIncomingContributions = function() {
+            const container = document.getElementById('incomingContribList');
+            if(!container) return;
+
+            let list = [];
+            try {
+                list = JSON.parse(localStorage.getItem('pelita_contributions') || '[]');
+            } catch(e) {}
+
+            if(!list || list.length === 0) {
+                container.innerHTML = `
+                    <div class="p-8 text-center bg-slate-50 border border-dashed border-slate-300 rounded-xl">
+                        <i class="ph ph-tray text-3xl text-slate-400 mb-2"></i>
+                        <p class="text-sm text-slate-500 font-semibold">Belum ada kontribusi masuk dari pengguna.</p>
+                        <p class="text-xs text-slate-400 mt-1">Kiriman cerita, metode UDL, audio, atau video dari web akan muncul di sini secara real-time.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map((item, idx) => `
+                <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 bg-indigo-100 text-indigo-800 rounded-md font-bold text-xs">${item.category || 'Praktik Baik'}</span>
+                            <span class="text-xs font-bold text-slate-700">${item.name} (${item.role})</span>
+                        </div>
+                        <span class="text-xs text-slate-400">${new Date(item.timestamp).toLocaleString('id-ID')}</span>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-base mb-1">${item.title}</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-100 whitespace-pre-line">${item.desc}</p>
+                    </div>
+
+                    ${item.mediaUrl ? `
+                        <div class="text-xs font-mono bg-purple-50 text-purple-700 p-2 rounded border border-purple-200 truncate">
+                            <span class="font-bold">Media:</span> ${item.mediaUrl}
+                        </div>
+                    ` : ''}
+
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                        <span class="text-xs text-slate-500">Kontak: ${item.contact || '-'}</span>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="approveContribution(${idx})" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold flex items-center gap-1 shadow-sm transition-colors">
+                                <i class="ph ph-check-circle"></i> Setujui & Tayangkan ke Web
+                            </button>
+                            <button type="button" onclick="deleteContribution(${idx})" class="px-3 py-1.5 bg-red-100 text-red-700 hover:bg-red-200 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors">
+                                <i class="ph ph-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        window.approveContribution = function(idx) {
+            let list = JSON.parse(localStorage.getItem('pelita_contributions') || '[]');
+            const item = list[idx];
+            if(!item) return;
+
+            if(!window.siteData.images) window.siteData.images = DEFAULT_DATA.images;
+            if(!window.siteData.images.galeri) window.siteData.images.galeri = [];
+
+            // Add to galeri
+            window.siteData.images.galeri.unshift({
+                title: item.title,
+                desc: `${item.desc}\n\n[Kontributor: ${item.name} - ${item.role}]`,
+                url: item.mediaUrl || "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80"
+            });
+
+            // Remove from submissions
+            list.splice(idx, 1);
+            localStorage.setItem('pelita_contributions', JSON.stringify(list));
+
+            // Trigger global save to Firebase
+            document.getElementById('saveBtn').click();
+            loadIncomingContributions();
+            renderGalleryAdminList(window.siteData.images.galeri);
+        };
+
+        window.deleteContribution = function(idx) {
+            let list = JSON.parse(localStorage.getItem('pelita_contributions') || '[]');
+            list.splice(idx, 1);
+            localStorage.setItem('pelita_contributions', JSON.stringify(list));
+            loadIncomingContributions();
+        };
+
+        // Admin Lock & Authentication Manager
+        const DEFAULT_PIN = 'Andalusia_2';
+
+        function checkAdminSession() {
+            const isAuth = sessionStorage.getItem('pelita_admin_auth');
+            const gate = document.getElementById('loginGate');
+            if (isAuth === 'true') {
+                if(gate) gate.style.display = 'none';
+            } else {
+                if(gate) gate.style.display = 'flex';
+            }
+        }
+
+        window.handleAdminLogin = function(e) {
+            e.preventDefault();
+            const inputPin = document.getElementById('adminPasswordInput').value.trim();
+            const storedPin = localStorage.getItem('pelita_admin_pin') || DEFAULT_PIN;
+            const errorMsg = document.getElementById('loginErrorMsg');
+
+            if (inputPin === storedPin) {
+                sessionStorage.setItem('pelita_admin_auth', 'true');
+                if(errorMsg) errorMsg.classList.add('hidden');
+                document.getElementById('loginGate').style.display = 'none';
+            } else {
+                if(errorMsg) errorMsg.classList.remove('hidden');
+            }
+        };
+
+        window.adminLogOut = function() {
+            sessionStorage.removeItem('pelita_admin_auth');
+            checkAdminSession();
+        };
+
+        window.changeAdminPassword = function() {
+            const currentPin = localStorage.getItem('pelita_admin_pin') || DEFAULT_PIN;
+            const oldInput = prompt("Masukkan Password Admin Saat Ini:");
+            if (oldInput !== currentPin) {
+                if(oldInput !== null) alert("Password saat ini salah!");
+                return;
+            }
+            const newPin = prompt("Masukkan Password Baru:");
+            if (newPin && newPin.trim().length >= 4) {
+                localStorage.setItem('pelita_admin_pin', newPin.trim());
+                alert("✨ Password Admin berhasil diubah! Gunakan password baru Anda saat login.");
+            } else if (newPin) {
+                alert("Password minimal 4 karakter!");
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAdminSession();
+        });
+    </script>
+</body>
+</html>

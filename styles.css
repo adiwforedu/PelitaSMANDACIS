@@ -160,21 +160,24 @@ button {
 }
 
 .nav-container {
-    max-width: 1200px;
+    max-width: 1440px;
+    width: 100%;
     margin: 0 auto;
-    padding: 1rem 2rem;
+    padding: 0.85rem 2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1.5rem;
 }
 
 .logo {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 1.5rem;
-    font-weight: 500;
+    font-size: 1.35rem;
+    font-weight: 700;
     color: var(--primary-blue);
+    white-space: nowrap;
 }
 
 .logo i {
@@ -183,25 +186,32 @@ button {
 }
 
 .school-logo {
-    height: 1.8rem;
+    height: 2.1rem;
     width: auto;
     object-fit: contain;
 }
 
 .nav-links {
     display: flex;
-    gap: 2rem;
+    align-items: center;
+    gap: 1.35rem;
+    margin: 0;
+    padding: 0;
 }
 
 .nav-links li a {
-    font-weight: 500;
-    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap; /* Prevents text from wrapping into 2 lines */
     position: relative;
-    padding-bottom: 0.25rem;
+    padding: 0.35rem 0.2rem;
+    transition: color var(--transition-fast);
 }
 
 .nav-links li a:hover, .nav-links li a.active {
     color: var(--primary-blue);
+    font-weight: 700;
 }
 
 .nav-links li a::after {
@@ -505,8 +515,73 @@ section {
 }
 
 .tab-content {
-    padding: 3rem;
+    padding: 2.5rem;
 }
+
+/* Sophisticated UDL Table Styling */
+.udl-table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    background: white;
+}
+
+.udl-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.udl-table th {
+    background-color: #0A3D62;
+    color: white;
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.udl-table th:first-child {
+    border-top-left-radius: 15px;
+}
+
+.udl-table th:last-child {
+    border-top-right-radius: 15px;
+}
+
+.udl-table td {
+    padding: 1.1rem 1.25rem;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: top;
+    color: var(--text-dark);
+}
+
+.udl-table tr:last-child td {
+    border-bottom: none;
+}
+
+.udl-table tr:hover td {
+    background-color: #F8FAFC;
+}
+
+.udl-badge {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.udl-badge.sensori { background: #E0F2FE; color: #0369A1; }
+.udl-badge.instruksi { background: #FEF3C7; color: #B45309; }
+.udl-badge.tugas { background: #DCFCE7; color: #15803D; }
+.udl-badge.sosial { background: #F3E8FF; color: #6B21A8; }
+
 
 .tab-pane {
     display: none;
@@ -684,29 +759,94 @@ footer {
     .pane-grid { grid-template-columns: 1fr; }
 }
 
+/* Desktop Default: Hide Mobile Bottom Bar */
+.mobile-bottom-bar {
+    display: none;
+}
+
 @media (max-width: 768px) {
-    .nav-links, .navbar .btn-primary {
-        display: none;
+    body {
+        padding-bottom: 65px; /* Memberi ruang di bawah agar konten tidak tertutup */
     }
-    
-    .menu-toggle {
-        display: block;
+
+    .navbar {
+        padding: 0;
     }
-    
-    .nav-links.active {
+
+    .nav-container {
         display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 0.6rem 1rem;
+    }
+
+    /* Sembunyikan navigasi atas & hamburger total pada HP */
+    .nav-links, .menu-toggle {
+        display: none !important;
+    }
+
+    .logo {
+        font-size: 1.15rem;
+    }
+
+    .school-logo {
+        height: 1.8rem;
+    }
+
+    .desktop-only-btn {
+        display: none !important;
+    }
+
+    /* Mobile Native Bottom Navigation Dock (Bar Bawah Melayang Ala iOS/Android) */
+    .mobile-bottom-bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
         left: 0;
         width: 100%;
-        background: white;
-        padding: 2rem;
-        box-shadow: var(--shadow-md);
+        height: 60px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(226, 232, 240, 0.9);
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+        z-index: 9999;
+        justify-content: space-around;
+        align-items: center;
+        padding: 0 0.5rem;
+    }
+
+    .mobile-bottom-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #64748B;
+        text-decoration: none;
+        font-size: 0.725rem;
+        font-weight: 600;
+        gap: 2px;
+        flex: 1;
+        transition: color 0.2s ease;
+    }
+
+    .mobile-bottom-item i {
+        font-size: 1.35rem;
+        transition: transform 0.2s ease;
+    }
+
+    .mobile-bottom-item.active {
+        color: var(--primary-blue);
+        font-weight: 700;
+    }
+
+    .mobile-bottom-item.active i {
+        transform: translateY(-2px);
     }
     
-    h1 { font-size: 2.25rem; }
-    h2 { font-size: 1.75rem; }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.6rem; }
     
     .footer-content {
         grid-template-columns: 1fr;
