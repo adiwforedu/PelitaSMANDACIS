@@ -204,96 +204,51 @@ window.closePilarModal = function() {
     if(modal) modal.style.display = 'none';
 };
 
-// Interactive Tool Spec Modal (Space-Saving Sophisticated Popup)
-window.openToolModal = function(aspect, desc) {
+// Interactive Tool Spec Modal (Expert Advanced Inclusive Education Standards)
+window.openToolModal = function(toolName, specText, stepsText, iconClass, toolImageUrl) {
     const modal = document.getElementById('toolModal');
     const container = document.getElementById('toolModalContent');
     if(!modal || !container) return;
 
-    // Smart Keyword Matching for Concrete Tools & Guides
-    const lower = (aspect + " " + desc).toLowerCase();
-    
-    let toolName = "Perkakas & Alat Bantu Adaptif";
-    let specText = "Spesifikasi standar alat pendukung pembelajaran inklusif.";
-    let stepsText = "Berikan panduan penggunaan yang terstruktur di kelas.";
-    let iconClass = "ph-wrench";
+    const icon = iconClass || 'ph-wrench';
 
-    if (lower.includes("sensori") || lower.includes("bising") || lower.includes("suara")) {
-        toolName = "Noise-Canceling Headphones & Sensory Corner";
-        iconClass = "ph-headphones";
-        specText = "Ear-muff peredam kebisingan frekuensi tinggi (25-30dB reduction) + Bilik penenangan diri karpet empuk 1.5m x 1.5m dengan lampu dimmable warm-white.";
-        stepsText = "1. Sediakan headphones di meja siswa saat jam kelas bising (diskusi/praktikum).<br>2. Izinkan siswa mengakses Sensory Corner selama 5-10 menit saat mengarah ke kondisi sensory overload.";
-    } else if (lower.includes("jadwal") || lower.includes("rutinitas") || lower.includes("visual")) {
-        toolName = "Papan Jadwal Visual (Visual Schedule Board) & Countdown Bar";
-        iconClass = "ph-calendar-blank";
-        specText = "Papan velcro magnetik 40cm x 60cm berperekatan kartu piktogram urutan sub-kegiatan + Visual Countdown Timer pasir digital.";
-        stepsText = "1. Pasang kartu urutan kegiatan dari kiri ke kanan di sudut meja siswa.<br>2. Pindahkan kartu ke kantong 'Selesai' begitu sub-tugas rampung untuk rasa pencapaian.";
-    } else if (lower.includes("baca") || lower.includes("teks") || lower.includes("disleksia") || lower.includes("font")) {
-        toolName = "Font OpenDyslexic & Penggaris Tracking Mika";
-        iconClass = "ph-book-open-text";
-        specText = "Ekstensi Font OpenDyslexic / Arial 14pt jarak antar-baris 1.5 + Penggaris penutup baris Mika transparan berfilter warna kuning/biru.";
-        stepsText = "1. Cetak modul dengan font sans-serif berjarak antarbaris renggang.<br>2. Izinkan penggunaan perangkat lunak pembaca layar (Text-to-Speech NVDA/Google Read Aloud).";
-    } else if (lower.includes("tulis") || lower.includes("tangan") || lower.includes("disgrafia") || lower.includes("catat")) {
-        toolName = "Pencil Grip Silikon Ergonomis & Voice Typing";
-        iconClass = "ph-pencil-line";
-        specText = "Dudukan pensil silikon ergonomis 3-jari + Fitur pendiktean suara ke teks (Google Docs Voice Typing) di perangkat digital.";
-        stepsText = "1. Pasang grip silikon pada alat tulis untuk mengurangi kelelahan otot motorik halus.<br>2. Sediakan draf lembar kerja terisi sebagian (Guided Notes) agar siswa fokus pada ide utama.";
-    } else if (lower.includes("hitung") || lower.includes("kalkulator") || lower.includes("diskalkulia") || lower.includes("angka")) {
-        toolName = "Kertas Bergaris Kotak (Grid Paper) & Balok Manipulatif";
-        iconClass = "ph-calculator";
-        specText = "Kertas HVS bergaris matriks kotak 1cm x 1cm penuntun nilai tempat (ratusan, puluhan, satuan) + Balok Cuisenaire/Dienes peraga konkrit.";
-        stepsText = "1. Izinkan penggunaan kalkulator saku sederhana dan tabel rumus perkalian visual.<br>2. Bantu siswa memecah soal cerita menjadi bagan flowchart langkah-demi-langkah.";
-    } else if (lower.includes("dengar") || lower.includes("tuli") || lower.includes("isyarat")) {
-        toolName = "Pemancar FM System & Video Auto-Subtitle Module";
-        iconClass = "ph-ear-slash";
-        specText = "Clip-on pemancar mikrofon FM terhubung langsung ke alat bantu dengar siswa + Modul video ber-subteks bahasa Indonesia otomatis.";
-        stepsText = "1. Posisikan siswa di baris depan kelas dengan pandangan bebas ke wajah guru.<br>2. Selalu bicara menghadap siswa (tidak membelakangi papan tulis) agar gerak bibir mudah dibaca.";
-    } else if (lower.includes("lihat") || lower.includes("kontras") || lower.includes("tunanetra")) {
-        toolName = "Dokumen Cetak High-Contrast (18pt) & NVDA Screen Reader";
-        iconClass = "ph-eye-slash";
-        specText = "Bahan ajar cetak font 18pt hitam di atas kertas kuning terang (kontras tinggi) + Format digital compatible Screen Reader NVDA/TalkBack.";
-        stepsText = "1. Verbalisasikan dan ucapkan secara rinci seluruh tulisan/gambar yang ada di papan tulis.<br>2. Sediakan format materi audio MP3 atau dokumen Word yang dapat dibaca pembaca layar.";
-    } else if (lower.includes("motorik") || lower.includes("kursi") || lower.includes("fisik")) {
-        toolName = "Keyboard Adaptif BigKeys, Trackball Mouse & Meja Adjusting";
-        iconClass = "ph-wheelchair";
-        specText = "Keyboard tombol ekstra besar ber-keyguard pelindung + Mouse bola meja + Meja belajar fleksibel setel ketinggian.";
-        stepsText = "1. Pastikan lorong kelas dan jalur menuju fasilitas sekolah bebas hambatan untuk pengguna kursi roda.<br>2. Pasang tali penyangga pergelangan tangan (Pencil Strap) jika mengontrol jari sulit.";
-    } else if (lower.includes("lambat") || lower.includes("lambung") || lower.includes("pemahaman")) {
-        toolName = "Graphic Organizer (Mind Map) & Spaced Repetition Flashcards";
-        iconClass = "ph-tree-structure";
-        specText = "Lembar kerja bagan visual peta konsep (Graphic Organizer) + Kartu rangkuman materi pengulangan berkala.";
-        stepsText = "1. Berikan pengulangan materi esensial secara bertahap (spaced repetition).<br>2. Berikan alokasi waktu pengerjaan tugas tambahan 25-50% lebih panjang dari siswa reguler.";
-    } else if (lower.includes("emosi") || lower.includes("perilaku") || lower.includes("tenang") || lower.includes("marah")) {
-        toolName = "Calming Zone Kit & Controlled Choices Card";
-        iconClass = "ph-heartbeat";
-        specText = "Matras empuk penenangan diri + Roda pilihan ekspresi emosi (Visual Emotion Wheel) + Kartu pilihan solusi terstruktur saat konflik.";
-        stepsText = "1. Sediakan sudut penenangan diri ketika siswa mengalami kecemasan/luapan emosi tinggi.<br>2. Gunakan nada suara tenang dan berikan pilihan solusi terkontrol (Controlled Choices).";
+    let imageHtml = '';
+    if (toolImageUrl && typeof toolImageUrl === 'string' && toolImageUrl.trim() !== '') {
+        imageHtml = `
+            <div style="height: 220px; overflow: hidden; border-radius: 16px; margin-bottom: 1.25rem; border: 1px solid #CBD5E1; box-shadow: 0 4px 14px rgba(0,0,0,0.08); position: relative;">
+                <img src="${toolImageUrl}" alt="${toolName}" style="width: 100%; height: 100%; object-fit: cover;">
+                <span style="position: absolute; top: 12px; left: 12px; background: rgba(15,23,42,0.85); color: #F8FAFC; padding: 0.35rem 0.85rem; border-radius: 8px; font-size: 0.725rem; font-weight: 800; backdrop-filter: blur(6px); letter-spacing: 0.5px; border: 1px solid rgba(255,255,255,0.2);">
+                    <i class="ph-bold ph-seal-check text-emerald-400"></i> Standar Akomodasi UDL
+                </span>
+            </div>
+        `;
     }
 
     const html = `
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.75rem;">
-            <div style="width: 44px; height: 44px; border-radius: 12px; background: #EFF6FF; color: #2563EB; display: flex; items-center; justify-content: center; font-size: 1.4rem; flex-shrink: 0;">
-                <i class="ph ${iconClass}"></i>
+        ${imageHtml}
+        <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem; border-bottom: 1px solid #E2E8F0; padding-bottom: 0.85rem;">
+            <div style="width: 50px; height: 50px; border-radius: 14px; background: linear-gradient(135deg, #EFF6FF, #DBEAFE); color: #2563EB; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; box-shadow: 0 3px 10px rgba(37,99,235,0.18); border: 1px solid #BFDBFE;">
+                <i class="ph-bold ${icon}"></i>
             </div>
             <div>
-                <div style="font-size: 0.75rem; font-weight: 800; color: #2563EB; text-transform: uppercase;">SPESIFIKASI KONKRIT ALAT BANTU</div>
-                <h3 style="font-size: 1.15rem; color: #0F172A; margin: 0; font-weight: 800;">${toolName}</h3>
+                <span style="background: #EFF6FF; color: #2563EB; font-weight: 800; font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;">Spesifikasi Konkrit & Panduan Guru</span>
+                <h3 style="font-size: 1.25rem; color: #0F172A; margin: 0.2rem 0 0; font-weight: 800; line-height: 1.3;">${toolName}</h3>
             </div>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 1rem;">
-            <div style="background: #F8FAFC; padding: 1rem; border-radius: 12px; border: 1px solid #E2E8F0;">
-                <div style="font-size: 0.75rem; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 0.3rem;">📌 Rincian Spesifikasi & Bentuk Konkrit:</div>
-                <p style="font-size: 0.875rem; color: #1E293B; margin: 0; line-height: 1.55; font-weight: 500;">${specText}</p>
+            <div style="background: #F8FAFC; padding: 1.15rem; border-radius: 14px; border: 1px solid #E2E8F0;">
+                <div style="font-size: 0.75rem; font-weight: 800; color: #334155; text-transform: uppercase; margin-bottom: 0.45rem; display: flex; align-items: center; gap: 0.4rem;">
+                    <i class="ph-bold ph-wrench text-blue-600"></i> Rincian Spesifikasi & Bentuk Konkrit:
+                </div>
+                <p style="font-size: 0.9rem; color: #1E293B; margin: 0; line-height: 1.6; font-weight: 500;">${specText}</p>
             </div>
 
-            <div style="background: #F0FDF4; padding: 1rem; border-radius: 12px; border: 1px solid #BBF7D0;">
-                <div style="font-size: 0.75rem; font-weight: 700; color: #15803D; text-transform: uppercase; margin-bottom: 0.3rem;">💡 Panduan Penerapan Guru di Kelas:</div>
-                <div style="font-size: 0.85rem; color: #166534; margin: 0; line-height: 1.55;">${stepsText}</div>
-            </div>
-
-            <div style="background: #FFFBEB; padding: 0.85rem 1rem; border-radius: 10px; border: 1px solid #FDE68A; font-size: 0.8rem; color: #92400E;">
-                <strong>ℹ️ Catatan Hemat Halaman:</strong> Informasi spesifikasi ini ditampilkan secara pop-up interaktif agar matriks tabel utama tetap ringkas, bersih, dan hemat ruang.
+            <div style="background: #F0FDF4; padding: 1.15rem; border-radius: 14px; border: 1px solid #BBF7D0;">
+                <div style="font-size: 0.75rem; font-weight: 800; color: #15803D; text-transform: uppercase; margin-bottom: 0.45rem; display: flex; align-items: center; gap: 0.4rem;">
+                    <i class="ph-bold ph-lightbulb text-emerald-600"></i> Langkah Praktis Penerapan Guru di Kelas:
+                </div>
+                <div style="font-size: 0.875rem; color: #166534; margin: 0; line-height: 1.6; font-weight: 500;">${stepsText}</div>
             </div>
         </div>
     `;
