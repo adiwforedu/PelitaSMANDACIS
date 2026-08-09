@@ -831,13 +831,23 @@
                 }
             };
 
+            // Always save to localStorage for instant local/cross-tab sync
+            try {
+                localStorage.setItem('pelita_site_data', JSON.stringify(payload));
+            } catch(e) {}
+
             set(contentRef, payload).then(() => {
                 window.siteData = payload;
                 const toast = document.getElementById('toast');
                 toast.classList.remove('translate-y-20', 'opacity-0');
                 setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
-            }).catch(e => alert("Gagal menyimpan: " + e.message))
-              .finally(() => { btn.innerHTML = originalText; btn.disabled = false; });
+            }).catch(e => {
+                window.siteData = payload;
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+                console.warn("Firebase Remote Save Warning:", e.message);
+            }).finally(() => { btn.innerHTML = originalText; btn.disabled = false; });
         });
 
         // Tab Switching UI

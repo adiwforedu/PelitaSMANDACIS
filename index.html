@@ -971,155 +971,174 @@
           appId: "1:629398383406:web:9050e040eedb708525e8bf"
         };
 
+        function applySiteData(data) {
+            if (!data) return;
+
+            // 1. Hero & App Sync
+            if (data.hero) {
+                if (data.hero.badge && document.getElementById('displayBadge')) document.getElementById('displayBadge').textContent = data.hero.badge;
+                if (data.hero.title && document.getElementById('displayTitle')) document.getElementById('displayTitle').textContent = data.hero.title;
+                if (data.hero.description && document.getElementById('displayDesc')) document.getElementById('displayDesc').textContent = data.hero.description;
+            }
+            if (data.apps) {
+                if (data.apps.identikBadge && document.getElementById('identikBadge')) document.getElementById('identikBadge').textContent = data.apps.identikBadge;
+                if (data.apps.identikTitle && document.getElementById('identikTitle')) document.getElementById('identikTitle').textContent = data.apps.identikTitle;
+                if (data.apps.identikDesc && document.getElementById('identikDesc')) document.getElementById('identikDesc').textContent = data.apps.identikDesc;
+                if (data.apps.identikUrl) {
+                    const identikFrame = document.getElementById('identikFrame');
+                    const identikExternalLink = document.getElementById('identikExternalLink');
+                    if (identikFrame && identikFrame.src !== data.apps.identikUrl && data.apps.identikUrl !== "") {
+                        identikFrame.src = data.apps.identikUrl;
+                        if (identikExternalLink) identikExternalLink.href = data.apps.identikUrl;
+                    }
+                }
+            }
+
+            // 2. Pilars Sync
+            if (data.pilars) {
+                const featureCards = document.querySelectorAll('.features .feature-card');
+                if (featureCards[0] && data.pilars.p1) { if(data.pilars.p1.title) featureCards[0].querySelector('h3').textContent = data.pilars.p1.title; if(data.pilars.p1.desc) featureCards[0].querySelector('p').textContent = data.pilars.p1.desc; }
+                if (featureCards[1] && data.pilars.p2) { if(data.pilars.p2.title) featureCards[1].querySelector('h3').textContent = data.pilars.p2.title; if(data.pilars.p2.desc) featureCards[1].querySelector('p').textContent = data.pilars.p2.desc; }
+                if (featureCards[2] && data.pilars.p3) { if(data.pilars.p3.title) featureCards[2].querySelector('h3').textContent = data.pilars.p3.title; if(data.pilars.p3.desc) featureCards[2].querySelector('p').textContent = data.pilars.p3.desc; }
+            }
+
+            // 3. Alur Penanganan Sync
+            if (data.alur) {
+                const steps = document.querySelectorAll('.steps .step');
+                if (steps[0] && data.alur.s1) { if(data.alur.s1.title) steps[0].querySelector('h4').textContent = data.alur.s1.title; if(data.alur.s1.desc) steps[0].querySelector('p').textContent = data.alur.s1.desc; }
+                if (steps[1] && data.alur.s2) { if(data.alur.s2.title) steps[1].querySelector('h4').textContent = data.alur.s2.title; if(data.alur.s2.desc) steps[1].querySelector('p').textContent = data.alur.s2.desc; }
+                if (steps[2] && data.alur.s3) { if(data.alur.s3.title) steps[2].querySelector('h4').textContent = data.alur.s3.title; if(data.alur.s3.desc) steps[2].querySelector('p').textContent = data.alur.s3.desc; }
+            }
+
+            // 4. 10 Akomodasi UDL Sync
+            if (data.akomodasi) {
+                Object.keys(data.akomodasi).forEach(catKey => {
+                    const pane = document.getElementById(catKey);
+                    if (pane) {
+                        const catData = data.akomodasi[catKey];
+                        if (catData.title) {
+                            const h3 = pane.querySelector('h3');
+                            if (h3) h3.textContent = catData.title;
+                        }
+                        if (catData.points && Array.isArray(catData.points)) {
+                            const tbody = pane.querySelector('tbody');
+                            if (tbody) {
+                                tbody.innerHTML = catData.points.map(pt => {
+                                    const parts = pt.split(':');
+                                    const aspect = parts.length > 1 ? parts[0] : 'Pedoman';
+                                    const desc = parts.length > 1 ? parts.slice(1).join(':') : pt;
+                                    const cleanAspect = aspect.replace(/'/g, "\\'");
+                                    const cleanDesc = desc.replace(/'/g, "\\'");
+                                    return `<tr>
+                                        <td><span class="udl-badge instruksi">${aspect}</span></td>
+                                        <td>${desc}</td>
+                                        <td>
+                                            <button type="button" onclick="openToolModal('${cleanAspect}', '${cleanDesc}')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;">
+                                                <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                            </button>
+                                        </td>
+                                    </tr>`;
+                                }).join('');
+                            }
+                        }
+                    }
+                });
+            }
+
+            // 5. Referensi Sync
+            if (data.referensi) {
+                const refCards = document.querySelectorAll('#referensi .feature-card');
+                if (refCards[0] && data.referensi.r1) { if(data.referensi.r1.title) refCards[0].querySelector('h4').textContent = data.referensi.r1.title; if(data.referensi.r1.desc) refCards[0].querySelector('p').textContent = data.referensi.r1.desc; }
+                if (refCards[1] && data.referensi.r2) { if(data.referensi.r2.title) refCards[1].querySelector('h4').textContent = data.referensi.r2.title; if(data.referensi.r2.desc) refCards[1].querySelector('p').textContent = data.referensi.r2.desc; }
+                if (refCards[2] && data.referensi.r3) { if(data.referensi.r3.title) refCards[2].querySelector('h4').textContent = data.referensi.r3.title; if(data.referensi.r3.desc) refCards[2].querySelector('p').textContent = data.referensi.r3.desc; }
+                if (refCards[3] && data.referensi.r4) { if(data.referensi.r4.title) refCards[4]?.querySelector('h4') ? refCards[3].querySelector('h4').textContent = data.referensi.r4.title : null; if(data.referensi.r4.desc && refCards[3]) refCards[3].querySelector('p').textContent = data.referensi.r4.desc; }
+            }
+
+            // 6. Workspace Sync
+            if (data.workspace) {
+                window.workspaceData = data.workspace;
+                const wsCards = document.querySelectorAll('#workspace .w-card');
+                if (wsCards[0] && data.workspace.w1) { 
+                    if(data.workspace.w1.title) wsCards[0].querySelector('h4').textContent = data.workspace.w1.title; 
+                    if(data.workspace.w1.desc) wsCards[0].querySelector('p').textContent = data.workspace.w1.desc; 
+                }
+                if (wsCards[1] && data.workspace.w2) { 
+                    if(data.workspace.w2.title) wsCards[1].querySelector('h4').textContent = data.workspace.w2.title; 
+                    if(data.workspace.w2.desc) wsCards[1].querySelector('p').textContent = data.workspace.w2.desc; 
+                }
+                if (wsCards[2] && data.workspace.w3) { 
+                    if(data.workspace.w3.title) wsCards[2].querySelector('h4').textContent = data.workspace.w3.title; 
+                    if(data.workspace.w3.desc) wsCards[2].querySelector('p').textContent = data.workspace.w3.desc; 
+                }
+            }
+
+            // 7. Images & Gallery Sync
+            if (data.images) {
+                if (data.images.logoUrl) {
+                    const navLogo = document.getElementById('navLogo');
+                    const footerLogo = document.getElementById('footerLogo');
+                    if (navLogo) navLogo.src = data.images.logoUrl;
+                    if (footerLogo) footerLogo.src = data.images.logoUrl;
+                }
+                if (data.images.heroImageUrl) {
+                    const heroImage = document.getElementById('heroImage');
+                    if (heroImage) heroImage.src = data.images.heroImageUrl;
+                }
+                if (data.images.alurImageUrl) {
+                    const alurImage = document.getElementById('alurImage');
+                    if (alurImage) alurImage.src = data.images.alurImageUrl;
+                }
+                if (data.images.galeri && Array.isArray(data.images.galeri)) {
+                    const container = document.getElementById('galeriContainer');
+                    if (container) {
+                        container.innerHTML = data.images.galeri.map(item => {
+                            const cleanTitle = (item.title || '').replace(/'/g, "\\'");
+                            const cleanDesc = (item.desc || '').replace(/'/g, "\\'");
+                            const cleanUrl = (item.url || '').replace(/'/g, "\\'");
+                            return `
+                                <div class="feature-card" onclick="openGalleryDetailModal('${cleanTitle}', '${cleanDesc}', '${cleanUrl}')" style="background: white; border-radius: 16px; overflow: hidden; padding: 0; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); cursor: pointer; transition: transform 0.2s;" title="Klik untuk membuka cerita lengkap & media">
+                                    <div style="height: 190px; overflow: hidden; position: relative;">
+                                        <img src="${item.url}" alt="${item.title}" style="width: 100%; height: 100%; object-fit: cover;">
+                                        <span style="position: absolute; bottom: 10px; right: 10px; background: rgba(15,23,42,0.8); color: white; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; backdrop-filter: blur(4px); font-weight: 700;">
+                                            <i class="ph ph-magnifying-glass-plus"></i> Detail & Media
+                                        </span>
+                                    </div>
+                                    <div style="padding: 1.5rem;">
+                                        <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 700;">${item.title}</h4>
+                                        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">${item.desc}</p>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('');
+                    }
+                }
+            }
+        }
+
+        // Apply local saved state immediately on page load
+        try {
+            const localData = JSON.parse(localStorage.getItem('pelita_site_data') || 'null');
+            if (localData) applySiteData(localData);
+        } catch(e) {}
+
+        // Listen for cross-tab storage changes
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'pelita_site_data' && e.newValue) {
+                try { applySiteData(JSON.parse(e.newValue)); } catch(err) {}
+            }
+        });
+
         try {
             const app = initializeApp(firebaseConfig);
             const db = getDatabase(app);
             const contentRef = ref(db, 'content');
 
-            // Listen for Real-time changes across ALL sections
+            // Listen for Real-time changes across ALL sections via Firebase
             onValue(contentRef, (snapshot) => {
                 const data = snapshot.val();
-                if (!data) return;
-
-                // 1. Hero & App Sync
-                if (data.hero) {
-                    if (data.hero.badge && document.getElementById('displayBadge')) document.getElementById('displayBadge').textContent = data.hero.badge;
-                    if (data.hero.title && document.getElementById('displayTitle')) document.getElementById('displayTitle').textContent = data.hero.title;
-                    if (data.hero.description && document.getElementById('displayDesc')) document.getElementById('displayDesc').textContent = data.hero.description;
-                }
-                if (data.apps) {
-                    if (data.apps.identikBadge && document.getElementById('identikBadge')) document.getElementById('identikBadge').textContent = data.apps.identikBadge;
-                    if (data.apps.identikTitle && document.getElementById('identikTitle')) document.getElementById('identikTitle').textContent = data.apps.identikTitle;
-                    if (data.apps.identikDesc && document.getElementById('identikDesc')) document.getElementById('identikDesc').textContent = data.apps.identikDesc;
-                    if (data.apps.identikUrl) {
-                        const identikFrame = document.getElementById('identikFrame');
-                        const identikExternalLink = document.getElementById('identikExternalLink');
-                        if (identikFrame && identikFrame.src !== data.apps.identikUrl && data.apps.identikUrl !== "") {
-                            identikFrame.src = data.apps.identikUrl;
-                            if (identikExternalLink) identikExternalLink.href = data.apps.identikUrl;
-                        }
-                    }
-                }
-
-                // 2. Pilars Sync
-                if (data.pilars) {
-                    const featureCards = document.querySelectorAll('.features .feature-card');
-                    if (featureCards[0] && data.pilars.p1) { if(data.pilars.p1.title) featureCards[0].querySelector('h3').textContent = data.pilars.p1.title; if(data.pilars.p1.desc) featureCards[0].querySelector('p').textContent = data.pilars.p1.desc; }
-                    if (featureCards[1] && data.pilars.p2) { if(data.pilars.p2.title) featureCards[1].querySelector('h3').textContent = data.pilars.p2.title; if(data.pilars.p2.desc) featureCards[1].querySelector('p').textContent = data.pilars.p2.desc; }
-                    if (featureCards[2] && data.pilars.p3) { if(data.pilars.p3.title) featureCards[2].querySelector('h3').textContent = data.pilars.p3.title; if(data.pilars.p3.desc) featureCards[2].querySelector('p').textContent = data.pilars.p3.desc; }
-                }
-
-                // 3. Alur Penanganan Sync
-                if (data.alur) {
-                    const steps = document.querySelectorAll('.steps .step');
-                    if (steps[0] && data.alur.s1) { if(data.alur.s1.title) steps[0].querySelector('h4').textContent = data.alur.s1.title; if(data.alur.s1.desc) steps[0].querySelector('p').textContent = data.alur.s1.desc; }
-                    if (steps[1] && data.alur.s2) { if(data.alur.s2.title) steps[1].querySelector('h4').textContent = data.alur.s2.title; if(data.alur.s2.desc) steps[1].querySelector('p').textContent = data.alur.s2.desc; }
-                    if (steps[2] && data.alur.s3) { if(data.alur.s3.title) steps[2].querySelector('h4').textContent = data.alur.s3.title; if(data.alur.s3.desc) steps[2].querySelector('p').textContent = data.alur.s3.desc; }
-                }
-
-                // 4. 10 Akomodasi UDL Sync
-                if (data.akomodasi) {
-                    Object.keys(data.akomodasi).forEach(catKey => {
-                        const pane = document.getElementById(catKey);
-                        if (pane) {
-                            const catData = data.akomodasi[catKey];
-                            if (catData.title) {
-                                const h3 = pane.querySelector('h3');
-                                if (h3) h3.textContent = catData.title;
-                            }
-                            if (catData.points && Array.isArray(catData.points)) {
-                                const tbody = pane.querySelector('tbody');
-                                if (tbody) {
-                                    tbody.innerHTML = catData.points.map(pt => {
-                                        const parts = pt.split(':');
-                                        const aspect = parts.length > 1 ? parts[0] : 'Pedoman';
-                                        const desc = parts.length > 1 ? parts.slice(1).join(':') : pt;
-                                        const cleanAspect = aspect.replace(/'/g, "\\'");
-                                        const cleanDesc = desc.replace(/'/g, "\\'");
-                                        return `<tr>
-                                            <td><span class="udl-badge instruksi">${aspect}</span></td>
-                                            <td>${desc}</td>
-                                            <td>
-                                                <button type="button" onclick="openToolModal('${cleanAspect}', '${cleanDesc}')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;">
-                                                    <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
-                                                </button>
-                                            </td>
-                                        </tr>`;
-                                    }).join('');
-                                }
-                            }
-                        }
-                    });
-                }
-
-                // 5. Referensi Sync
-                if (data.referensi) {
-                    const refCards = document.querySelectorAll('#referensi .feature-card');
-                    if (refCards[0] && data.referensi.r1) { if(data.referensi.r1.title) refCards[0].querySelector('h4').textContent = data.referensi.r1.title; if(data.referensi.r1.desc) refCards[0].querySelector('p').textContent = data.referensi.r1.desc; }
-                    if (refCards[1] && data.referensi.r2) { if(data.referensi.r2.title) refCards[1].querySelector('h4').textContent = data.referensi.r2.title; if(data.referensi.r2.desc) refCards[1].querySelector('p').textContent = data.referensi.r2.desc; }
-                    if (refCards[2] && data.referensi.r3) { if(data.referensi.r3.title) refCards[2].querySelector('h4').textContent = data.referensi.r3.title; if(data.referensi.r3.desc) refCards[2].querySelector('p').textContent = data.referensi.r3.desc; }
-                    if (refCards[3] && data.referensi.r4) { if(data.referensi.r4.title) refCards[4]?.querySelector('h4') ? refCards[3].querySelector('h4').textContent = data.referensi.r4.title : null; if(data.referensi.r4.desc && refCards[3]) refCards[3].querySelector('p').textContent = data.referensi.r4.desc; }
-                }
-
-                // 6. Workspace Sync
-                if (data.workspace) {
-                    window.workspaceData = data.workspace;
-                    const wsCards = document.querySelectorAll('#workspace .w-card');
-                    if (wsCards[0] && data.workspace.w1) { 
-                        if(data.workspace.w1.title) wsCards[0].querySelector('h4').textContent = data.workspace.w1.title; 
-                        if(data.workspace.w1.desc) wsCards[0].querySelector('p').textContent = data.workspace.w1.desc; 
-                    }
-                    if (wsCards[1] && data.workspace.w2) { 
-                        if(data.workspace.w2.title) wsCards[1].querySelector('h4').textContent = data.workspace.w2.title; 
-                        if(data.workspace.w2.desc) wsCards[1].querySelector('p').textContent = data.workspace.w2.desc; 
-                    }
-                    if (wsCards[2] && data.workspace.w3) { 
-                        if(data.workspace.w3.title) wsCards[2].querySelector('h4').textContent = data.workspace.w3.title; 
-                        if(data.workspace.w3.desc) wsCards[2].querySelector('p').textContent = data.workspace.w3.desc; 
-                    }
-                }
-
-                // 7. Images & Gallery Sync
-                if (data.images) {
-                    if (data.images.logoUrl) {
-                        const navLogo = document.getElementById('navLogo');
-                        const footerLogo = document.getElementById('footerLogo');
-                        if (navLogo) navLogo.src = data.images.logoUrl;
-                        if (footerLogo) footerLogo.src = data.images.logoUrl;
-                    }
-                    if (data.images.heroImageUrl) {
-                        const heroImage = document.getElementById('heroImage');
-                        if (heroImage) heroImage.src = data.images.heroImageUrl;
-                    }
-                    if (data.images.alurImageUrl) {
-                        const alurImage = document.getElementById('alurImage');
-                        if (alurImage) alurImage.src = data.images.alurImageUrl;
-                    }
-                    if (data.images.galeri && Array.isArray(data.images.galeri)) {
-                        const container = document.getElementById('galeriContainer');
-                        if (container) {
-                            container.innerHTML = data.images.galeri.map(item => {
-                                const cleanTitle = (item.title || '').replace(/'/g, "\\'");
-                                const cleanDesc = (item.desc || '').replace(/'/g, "\\'");
-                                const cleanUrl = (item.url || '').replace(/'/g, "\\'");
-                                return `
-                                    <div class="feature-card" onclick="openGalleryDetailModal('${cleanTitle}', '${cleanDesc}', '${cleanUrl}')" style="background: white; border-radius: 16px; overflow: hidden; padding: 0; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); cursor: pointer; transition: transform 0.2s;" title="Klik untuk membuka cerita lengkap & media">
-                                        <div style="height: 190px; overflow: hidden; position: relative;">
-                                            <img src="${item.url}" alt="${item.title}" style="width: 100%; height: 100%; object-fit: cover;">
-                                            <span style="position: absolute; bottom: 10px; right: 10px; background: rgba(15,23,42,0.8); color: white; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; backdrop-filter: blur(4px); font-weight: 700;">
-                                                <i class="ph ph-magnifying-glass-plus"></i> Detail & Media
-                                            </span>
-                                        </div>
-                                        <div style="padding: 1.5rem;">
-                                            <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 700;">${item.title}</h4>
-                                            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">${item.desc}</p>
-                                        </div>
-                                    </div>
-                                `;
-                            }).join('');
-                        }
-                    }
-                }
+                if (data) applySiteData(data);
+            });
+        } catch(e) { console.warn("Firebase Remote Sync Notice:", e); }
         // Active Tab Scroll Sync for Mobile Bottom Bar
         window.addEventListener('scroll', () => {
             const sections = ['beranda', 'panduan', 'identik', 'akomodasi'];
