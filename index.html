@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,75 +8,209 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <!-- Left: Mobile Menu Hamburger Toggle Icon (Mode HP) -->
-            <div class="menu-toggle">
-                <i class="ph ph-list"></i>
+    <!-- Header & Navigasi Utama -->
+    <header class="site-header">
+        <div class="top-bar">
+            <a href="#beranda" class="brand-group">
+                <img id="navLogo" src="https://drive.google.com/thumbnail?id=1JCFrKHla7j0bxwJhPKL3u-niPBZybL5D&sz=w200"
+                    alt="Logo SMAN 2 Ciamis" class="school-logo">
+                <div class="brand-divider"></div>
+                <div class="brand-text">
+                    <span class="brand-title">PELITA <span>SMANDACIS</span></span>
+                    <span class="brand-subtitle">Portal Pendidikan Inklusif</span>
+                </div>
+            </a>
+
+            <div class="header-tagline">
+                Pendidikan Inklusif,<br>Ruang Belajar untuk Semua
             </div>
 
-            <!-- Middle/Left: School Logo & Brand Title -->
-            <div class="logo">
-                <img id="navLogo" src="https://drive.google.com/thumbnail?id=1JCFrKHla7j0bxwJhPKL3u-niPBZybL5D&sz=w200" alt="Logo SMANDACIS" class="school-logo">
-                <span>Pelita<strong>SMANDACIS</strong></span>
-            </div>
-
-            <!-- Desktop Navigation Links -->
-            <ul class="nav-links">
-                <li><a href="#beranda" class="active">Beranda</a></li>
-                <li><a href="#panduan">Alur Penanganan</a></li>
-                <li><a href="#identik">IDENTIK</a></li>
-                <li><a href="#akomodasi">Akomodasi UDL</a></li>
-                <li><a href="#referensi">Referensi</a></li>
-                <li><a href="#galeri">Galeri Foto</a></li>
-                <li><a href="#workspace">Ruang Kolaborasi</a></li>
-            </ul>
-
-            <!-- Right: Action Buttons (Tombol Kelola di Kanan) -->
-            <div class="nav-actions" style="display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0;">
-                <button class="btn-primary desktop-only-btn" onclick="document.getElementById('panduan').scrollIntoView({behavior: 'smooth'})" style="padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap;">Mulai Panduan</button>
-                <a href="admin.html" style="background: #F8FAFC; color: #475569; border: 1px solid #CBD5E1; text-decoration: none; font-size: 0.85rem; padding: 0.45rem 0.85rem; border-radius: 8px; white-space: nowrap; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem; transition: all 0.2s;" title="Kelola Konten Website">
-                    <i class="ph-bold ph-gear" style="color: #64748B;"></i> Kelola
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="portalSearchInput" placeholder="Cari informasi..."
+                        aria-label="Cari informasi di portal">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <div id="portalSearchResults" class="search-results-dropdown"></div>
+                </div>
+                <a href="admin.html" class="btn-login-admin" title="Masuk ke Dashboard Admin CMS">
+                    <i class="ph-fill ph-user-circle"></i> Login Admin
                 </a>
             </div>
         </div>
-    </nav>
+
+        <nav class="main-nav-bar" aria-label="Navigasi Utama">
+            <div class="main-nav-inner">
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu Navigasi">
+                    <i class="ph ph-list"></i> <span>Menu Portal</span>
+                </button>
+                <ul class="main-nav-links" id="mainNavLinks">
+                    <li><a href="#beranda" class="active"><i class="ph-fill ph-house"></i> Beranda</a></li>
+                    <li><a href="#panduan"><i class="ph-fill ph-git-branch"></i> Alur Penanganan PDBK</a></li>
+                    <li><a href="#identik"><i class="ph-fill ph-clipboard-text"></i> IDENTIK</a></li>
+                    <li><a href="#akomodasi"><i class="ph-fill ph-person-arms-spread"></i> Akomodasi UDL</a></li>
+                    <li><a href="#referensi"><i class="ph-fill ph-book-open"></i> Referensi</a></li>
+                    <li><a href="#galeri"><i class="ph-fill ph-images"></i> Galeri Foto</a></li>
+                    <li><a href="#workspace"><i class="ph-fill ph-users-three"></i> Ruang Kolaborasi</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
 
     <!-- Hero Section -->
-    <section id="beranda" class="hero">
-        <div class="hero-content">
-            <div id="displayBadge" class="badge">Pusat Layanan Pendidik</div>
-            <h1 id="displayTitle">Pendidikan Inklusif SMA</h1>
-            <p id="displayDesc">Panduan komprehensif bagi guru SMA untuk mengidentifikasi, merancang akomodasi, dan menciptakan ekosistem belajar yang ramah bagi seluruh Peserta Didik Berkebutuhan Khusus (PDBK).</p>
-            <div class="hero-buttons">
-                <button class="btn-primary" onclick="document.getElementById('panduan').scrollIntoView({behavior: 'smooth'})">Lihat Alur Penanganan</button>
-                <button class="btn-secondary" onclick="document.getElementById('workspace').scrollIntoView({behavior: 'smooth'})"><i class="ph ph-google-logo"></i> Integrasi Workspace</button>
+    <section id="beranda" class="hero-portal">
+        <div class="hero-portal-grid">
+            <div class="hero-portal-content">
+                <div id="displayBadge" class="hero-pill-label">PUSAT LAYANAN PENDIDIK</div>
+                <h1 id="displayTitle" class="hero-portal-title">Pendidikan Inklusif, Ruang Belajar untuk Semua.</h1>
+                <p id="displayDesc" class="hero-portal-desc">Satu portal untuk membantu guru memahami kebutuhan peserta
+                    didik, merancang akomodasi, dan mewujudkan pembelajaran yang inklusif di jenjang SMA.</p>
+                <div class="hero-support-pills">
+                    <button type="button" class="support-pill-blue"
+                        onclick="document.getElementById('panduan').scrollIntoView({behavior: 'smooth'})">
+                        <i class="ph-fill ph-graduation-cap"></i> Panduan Guru SMA
+                    </button>
+                    <button type="button" class="support-pill-green"
+                        onclick="document.getElementById('akomodasi').scrollIntoView({behavior: 'smooth'})">
+                        <i class="ph-fill ph-check-circle"></i> Berbasis UDL
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-photo-wrapper">
+                <div class="hero-floating-badge top-badge">
+                    <i class="ph-fill ph-users-three"></i>
+                    <div>
+                        <h4>Kolaborasi Guru</h4>
+                        <span>Praktik Baik</span>
+                    </div>
+                </div>
+                <div class="hero-floating-badge bottom-badge">
+                    <i class="ph-fill ph-check-circle"></i>
+                    <div>
+                        <h4>Standar UDL</h4>
+                        <span>Kemendikdasmen</span>
+                    </div>
+                </div>
+                <img id="heroImage"
+                    src="https://drive.google.com/thumbnail?id=1KEgzT7uX2pQ8zGMWMVdM51QFf8azzZ2D&sz=w1200"
+                    alt="Kegiatan kolaborasi guru SMAN 2 Ciamis" class="main-image">
             </div>
         </div>
-        <div class="hero-image">
-            <div class="glass-card stat-card top-left">
-                <i class="ph-fill ph-users-three"></i>
-                <div>
-                    <h4>Kolaborasi Guru</h4>
-                    <span>Praktik Baik</span>
+    </section>
+
+    <!-- Quick Access: Mulai dari Kebutuhan Anda -->
+    <section class="quick-access-section" aria-label="Akses Cepat">
+        <div class="quick-access-box">
+            <div class="quick-access-label">Mulai dari<br>Kebutuhan Anda</div>
+            <div class="quick-access-cards">
+                <a href="#panduan" class="qa-card">
+                    <div class="qa-card-left">
+                        <div class="qa-icon blue"><i class="ph-fill ph-git-branch"></i></div>
+                        <span>Alur Penanganan PDBK</span>
+                    </div>
+                    <i class="ph ph-caret-right"></i>
+                </a>
+                <a href="#identik" class="qa-card">
+                    <div class="qa-card-left">
+                        <div class="qa-icon green"><i class="ph-fill ph-clipboard-text"></i></div>
+                        <span>IDENTIK</span>
+                    </div>
+                    <i class="ph ph-caret-right"></i>
+                </a>
+                <a href="#akomodasi" class="qa-card">
+                    <div class="qa-card-left">
+                        <div class="qa-icon purple"><i class="ph-fill ph-person-arms-spread"></i></div>
+                        <span>Akomodasi UDL</span>
+                    </div>
+                    <i class="ph ph-caret-right"></i>
+                </a>
+                <a href="#workspace" class="qa-card">
+                    <div class="qa-card-left">
+                        <div class="qa-icon orange"><i class="ph-fill ph-users-three"></i></div>
+                        <span>Kolaborasi</span>
+                    </div>
+                    <i class="ph ph-caret-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Utama PELITA & Ringkasan Alur Penanganan PDBK -->
+    <section class="portal-overview-section" aria-label="Layanan Utama dan Ringkasan Alur">
+        <div class="layanan-box">
+            <div class="layanan-header">
+                <div class="layanan-header-bar"></div>
+                <h2>Layanan Utama PELITA</h2>
+            </div>
+            <div class="layanan-grid">
+                <div class="layanan-card" onclick="openPilarModal(1)" role="button" tabindex="0">
+                    <div class="layanan-card-icon blue"><i class="ph-fill ph-clipboard-text"></i></div>
+                    <div>
+                        <h3>Identifikasi &amp; Asesmen</h3>
+                        <p>Panduan observasi PDBK</p>
+                    </div>
+                </div>
+                <div class="layanan-card" onclick="openPilarModal(3)" role="button" tabindex="0">
+                    <div class="layanan-card-icon navy"><i class="ph-fill ph-graduation-cap"></i></div>
+                    <div>
+                        <h3>Panduan GPK</h3>
+                        <p>Pendampingan peserta didik</p>
+                    </div>
+                </div>
+                <div class="layanan-card" onclick="openPilarModal(2)" role="button" tabindex="0">
+                    <div class="layanan-card-icon green"><i class="ph-fill ph-stack"></i></div>
+                    <div>
+                        <h3>Akomodasi UDL</h3>
+                        <p>Strategi pembelajaran</p>
+                    </div>
+                </div>
+                <a href="#referensi" class="layanan-card">
+                    <div class="layanan-card-icon purple"><i class="ph-fill ph-book-open"></i></div>
+                    <div>
+                        <h3>Referensi</h3>
+                        <p>Regulasi dan literatur</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="alur-summary-box">
+            <div>
+                <h3>Alur Penanganan PDBK</h3>
+                <div class="alur-steps-row">
+                    <div class="alur-step-mini">
+                        <div class="alur-step-num">01</div>
+                        <span>Observasi</span>
+                    </div>
+                    <i class="ph ph-arrow-right alur-step-arrow"></i>
+                    <div class="alur-step-mini">
+                        <div class="alur-step-num">02</div>
+                        <span>Koordinasi</span>
+                    </div>
+                    <i class="ph ph-arrow-right alur-step-arrow"></i>
+                    <div class="alur-step-mini">
+                        <div class="alur-step-num">03</div>
+                        <span>PPI</span>
+                    </div>
+                    <i class="ph ph-arrow-right alur-step-arrow"></i>
+                    <div class="alur-step-mini">
+                        <div class="alur-step-num">04</div>
+                        <span>Evaluasi</span>
+                    </div>
                 </div>
             </div>
-            <div class="glass-card stat-card bottom-right">
-                <i class="ph-fill ph-check-circle"></i>
-                <div>
-                    <h4>Standar UDL</h4>
-                    <span>Kemendikdasmen</span>
-                </div>
-            </div>
-            <img id="heroImage" src="https://drive.google.com/thumbnail?id=1KEgzT7uX2pQ8zGMWMVdM51QFf8azzZ2D&sz=w1200" alt="Kegiatan inklusif SMAN 2 Ciamis" class="main-image">
+            <a href="#panduan" class="btn-alur-more">
+                Pelajari Selengkapnya <i class="ph ph-arrow-right"></i>
+            </a>
         </div>
     </section>
 
@@ -86,33 +221,41 @@
             <p>Klik salah satu pilar di bawah untuk melihat rujukan panduan resmi Kemendikdasmen RI.</p>
         </div>
         <div class="feature-grid">
-            <div class="feature-card" onclick="openPilarModal(1)" style="cursor: pointer; transition: transform 0.2s;" title="Klik untuk membuka detail Pilar 1">
+            <div class="feature-card" onclick="openPilarModal(1)" style="cursor: pointer; transition: transform 0.2s;"
+                title="Klik untuk membuka detail Pilar 1">
                 <div class="icon-wrapper blue">
                     <i class="ph-fill ph-magnifying-glass"></i>
                 </div>
                 <h3>Identifikasi Dini & Asesmen</h3>
                 <p>Panduan observasi perilaku dan pemetaan profil belajar siswa secara akurat tanpa melabeli.</p>
-                <div style="margin-top: 1rem; color: var(--primary-blue); font-weight: 700; font-size: 0.85rem; display: flex; items-center; gap: 0.3rem;">
+                <div
+                    style="margin-top: 1rem; color: var(--primary-blue); font-weight: 700; font-size: 0.85rem; display: flex; items-center; gap: 0.3rem;">
                     <span>Lihat Panduan Resmi</span> <i class="ph ph-arrow-right"></i>
                 </div>
             </div>
-            <div class="feature-card" onclick="openPilarModal(2)" style="cursor: pointer; transition: transform 0.2s;" title="Klik untuk membuka detail Pilar 2">
+            <div class="feature-card" onclick="openPilarModal(2)" style="cursor: pointer; transition: transform 0.2s;"
+                title="Klik untuk membuka detail Pilar 2">
                 <div class="icon-wrapper yellow">
                     <i class="ph-fill ph-puzzle-piece"></i>
                 </div>
                 <h3>Akomodasi Kurikulum & UDL</h3>
-                <p>Modifikasi materi, proses, dan evaluasi pembelajaran menggunakan kerangka Universal Design for Learning.</p>
-                <div style="margin-top: 1rem; color: #B45309; font-weight: 700; font-size: 0.85rem; display: flex; items-center; gap: 0.3rem;">
+                <p>Modifikasi materi, proses, dan evaluasi pembelajaran menggunakan kerangka Universal Design for
+                    Learning.</p>
+                <div
+                    style="margin-top: 1rem; color: #B45309; font-weight: 700; font-size: 0.85rem; display: flex; items-center; gap: 0.3rem;">
                     <span>Lihat Panduan Resmi</span> <i class="ph ph-arrow-right"></i>
                 </div>
             </div>
-            <div class="feature-card" onclick="openPilarModal(3)" style="cursor: pointer; transition: transform 0.2s;" title="Klik untuk membuka detail Pilar 3">
+            <div class="feature-card" onclick="openPilarModal(3)" style="cursor: pointer; transition: transform 0.2s;"
+                title="Klik untuk membuka detail Pilar 3">
                 <div class="icon-wrapper teal">
                     <i class="ph-fill ph-handshake"></i>
                 </div>
                 <h3>Kolaborasi Multidisiplin</h3>
-                <p>Sinergitas antara Guru Mapel, GPK, Orang Tua, dan Profesional dalam ekosistem sekolah ramah inklusi.</p>
-                <div style="margin-top: 1rem; color: #15803D; font-weight: 700; font-size: 0.85rem; display: flex; items-center; gap: 0.3rem;">
+                <p>Sinergitas antara Guru Mapel, GPK, Orang Tua, dan Profesional dalam ekosistem sekolah ramah inklusi.
+                </p>
+                <div
+                    style="margin-top: 1rem; color: #15803D; font-weight: 700; font-size: 0.85rem; display: flex; items-center; gap: 0.3rem;">
                     <span>Lihat Panduan Resmi</span> <i class="ph ph-arrow-right"></i>
                 </div>
             </div>
@@ -120,9 +263,13 @@
     </section>
 
     <!-- Pilar Detail Modal Popup -->
-    <div id="pilarModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); z-index: 9999; align-items: center; justify-content: center; padding: 1.5rem;">
-        <div style="background: white; border-radius: 24px; max-width: 750px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);">
-            <button onclick="closePilarModal()" type="button" style="position: absolute; top: 1.5rem; right: 1.5rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: #64748B;"><i class="ph ph-x"></i></button>
+    <div id="pilarModal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); z-index: 9999; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div
+            style="background: white; border-radius: 24px; max-width: 750px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);">
+            <button onclick="closePilarModal()" type="button"
+                style="position: absolute; top: 1.5rem; right: 1.5rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; color: #64748B;"><i
+                    class="ph ph-x"></i></button>
             <div id="pilarModalContent">
                 <!-- Content injected dynamically via JS -->
             </div>
@@ -130,9 +277,13 @@
     </div>
 
     <!-- Spesifikasi Alat Bantu Adaptif Modal Popup -->
-    <div id="toolModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
-        <div style="background: white; border-radius: 20px; max-width: 600px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 2rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3); border: 1px solid #E2E8F0;">
-            <button onclick="closeToolModal()" type="button" style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: #64748B;"><i class="ph ph-x"></i></button>
+    <div id="toolModal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div
+            style="background: white; border-radius: 20px; max-width: 600px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 2rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3); border: 1px solid #E2E8F0;">
+            <button onclick="closeToolModal()" type="button"
+                style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: #64748B;"><i
+                    class="ph ph-x"></i></button>
             <div id="toolModalContent">
                 <!-- Tool Spec details injected dynamically via JS -->
             </div>
@@ -144,15 +295,18 @@
         <div class="guide-container">
             <div class="guide-text">
                 <h2>Alur Penanganan PDBK di Kelas</h2>
-                <p>Apa yang harus Anda lakukan saat menemui siswa yang membutuhkan pendampingan khusus? Ikuti 4 langkah terstruktur berikut.</p>
-                
+                <p>Apa yang harus Anda lakukan saat menemui siswa yang membutuhkan pendampingan khusus? Ikuti 4 langkah
+                    terstruktur berikut.</p>
+
                 <div class="steps">
                     <div class="step">
                         <div class="step-number">1</div>
                         <div class="step-content">
                             <h4>Observasi & Identifikasi Awal</h4>
-                            <p>Catat hambatan belajar dan perilaku spesifik menggunakan instrumen skrining standar. Jangan langsung mendiagnosis.</p>
-                            <a href="#identik" class="btn-primary" style="margin-top: 0.75rem; padding: 0.4rem 0.9rem; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem;">
+                            <p>Catat hambatan belajar dan perilaku spesifik menggunakan instrumen skrining standar.
+                                Jangan langsung mendiagnosis.</p>
+                            <a href="#identik" class="btn-primary"
+                                style="margin-top: 0.75rem; padding: 0.4rem 0.9rem; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem;">
                                 <i class="ph ph-lightning"></i> Buka Instrumen IDENTIK di Bawah
                             </a>
                         </div>
@@ -161,42 +315,55 @@
                         <div class="step-number">2</div>
                         <div class="step-content">
                             <h4>Koordinasi dengan Tim Sekolah</h4>
-                            <p>Diskusikan hasil observasi dengan Guru BK, Wali Kelas, atau Guru Pembimbing Khusus (GPK) jika ada.</p>
+                            <p>Diskusikan hasil observasi dengan Guru BK, Wali Kelas, atau Guru Pembimbing Khusus (GPK)
+                                jika ada.</p>
                         </div>
                     </div>
                     <div class="step">
                         <div class="step-number">3</div>
                         <div class="step-content">
                             <h4>Penyusunan PPI (Program Pembelajaran Individual)</h4>
-                            <p>Rancang penyesuaian target belajar bersama orang tua siswa berdasarkan asesmen yang ada.</p>
+                            <p>Rancang penyesuaian target belajar bersama orang tua siswa berdasarkan asesmen yang ada.
+                            </p>
                         </div>
                     </div>
                     <div class="step">
                         <div class="step-content last">
-                            <button class="btn-primary outline" onclick="document.getElementById('identik').scrollIntoView({behavior: 'smooth'})">Mulai Skrining Sekarang</button>
+                            <button class="btn-primary outline"
+                                onclick="document.getElementById('identik').scrollIntoView({behavior: 'smooth'})">Mulai
+                                Skrining Sekarang</button>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="guide-illustration">
                 <div class="blob-bg"></div>
-                <img id="alurImage" src="https://images.unsplash.com/photo-1531497865144-0464ef8fb9a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Guru berdiskusi">
+                <img id="alurImage"
+                    src="https://images.unsplash.com/photo-1531497865144-0464ef8fb9a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                    alt="Guru berdiskusi">
             </div>
         </div>
     </section>
 
     <!-- IDENTIK Application Integration (Contextually Placed directly after Step 1 of Guide) -->
-    <section id="identik" style="background-color: white; padding: 5rem 2rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <section id="identik"
+        style="background-color: white; padding: 5rem 2rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
         <div class="section-header">
-            <div id="identikBadge" class="badge" style="background: rgba(39, 174, 96, 0.15); color: #1e824c;">Perkakas Langkah 1</div>
+            <div id="identikBadge" class="badge" style="background: rgba(39, 174, 96, 0.15); color: #1e824c;">Perkakas
+                Langkah 1</div>
             <h2 id="identikTitle">Aplikasi Instrumen Identifikasi (IDENTIK)</h2>
-            <p id="identikDesc">Sesuai dengan <strong>Langkah 1 Alur Penanganan PDBK</strong> di atas, gunakan instrumen interaktif berikut untuk melakukan observasi dan skrining awal hambatan belajar peserta didik di SMAN 2 Ciamis.</p>
+            <p id="identikDesc">Sesuai dengan <strong>Langkah 1 Alur Penanganan PDBK</strong> di atas, gunakan instrumen
+                interaktif berikut untuk melakukan observasi dan skrining awal hambatan belajar peserta didik di SMAN 2
+                Ciamis.</p>
         </div>
-        <div style="max-width: 1200px; margin: 0 auto; height: 75vh; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); background: white;">
-            <iframe id="identikFrame" src="https://adiwforedu.github.io/IDENTIK/" style="width: 100%; height: 100%; border: none;" title="Aplikasi IDENTIK"></iframe>
+        <div
+            style="max-width: 1200px; margin: 0 auto; height: 75vh; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); background: white;">
+            <iframe id="identikFrame" src="https://adiwforedu.github.io/IDENTIK/"
+                style="width: 100%; height: 100%; border: none;" title="Aplikasi IDENTIK"></iframe>
         </div>
         <div style="text-align: center; margin-top: 1.5rem;">
-            <a id="identikExternalLink" href="https://adiwforedu.github.io/IDENTIK/" target="_blank" class="btn-secondary">
+            <a id="identikExternalLink" href="https://adiwforedu.github.io/IDENTIK/" target="_blank"
+                class="btn-secondary">
                 <i class="ph ph-arrow-square-out"></i> Buka Layar Penuh (Tab Baru)
             </a>
         </div>
@@ -206,7 +373,8 @@
     <section id="akomodasi" class="accommodation">
         <div class="section-header">
             <h2>Matriks Akomodasi UDL 10 Kategori Hambatan</h2>
-            <p>Pilih kategori hambatan di bawah untuk melihat rekomendasi konkret penyesuaian pembelajaran dan alat bantu asistif.</p>
+            <p>Pilih kategori hambatan di bawah untuk melihat rekomendasi konkret penyesuaian pembelajaran dan alat
+                bantu asistif.</p>
         </div>
         <div class="tabs-container">
             <div class="tabs">
@@ -237,46 +405,71 @@
                             <tbody>
                                 <tr>
                                     <td><span class="udl-badge sensori">Sensori & Lingkungan</span></td>
-                                    <td>Sediakan <em>Sensory Corner / Quiet Room</em> atau headphone peredam bising saat kebisingan tinggi. Posisikan bangku di area minim distraksi visual.</td>
+                                    <td>Sediakan <em>Sensory Corner / Quiet Room</em> atau headphone peredam bising saat
+                                        kebisingan tinggi. Posisikan bangku di area minim distraksi visual.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Noise-Canceling Headphones & Sensory Quiet Pod', 'Ear-muff peredam bising frekuensi tinggi (pengurangan suara 25-30dB) + Bilik penenangan diri karpet empuk 1.5m x 1.5m dengan pencahayaan hangat terkontrol.', '1. Sediakan headphones di meja siswa saat sesi kelas bising (diskusi/praktikum).<br>2. Izinkan siswa mengakses Sensory Corner selama 5-10 menit jika menunjukkan tanda kecemasan sensori.', 'ph-headphones')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Noise-Canceling Headphones & Sensory Quiet Pod', 'Ear-muff peredam bising frekuensi tinggi (pengurangan suara 25-30dB) + Bilik penenangan diri karpet empuk 1.5m x 1.5m dengan pencahayaan hangat terkontrol.', '1. Sediakan headphones di meja siswa saat sesi kelas bising (diskusi/praktikum).<br>2. Izinkan siswa mengakses Sensory Corner selama 5-10 menit jika menunjukkan tanda kecemasan sensori.', 'ph-headphones')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge instruksi">Struktur & Rutinitas</span></td>
-                                    <td>Berikan jadwal visual harian (Visual Schedule). Beritahu perubahan rutinitas jauh-jauh hari untuk mencegah kebingungan/kecemasan.</td>
+                                    <td>Berikan jadwal visual harian (Visual Schedule). Beritahu perubahan rutinitas
+                                        jauh-jauh hari untuk mencegah kebingungan/kecemasan.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Papan Jadwal Visual (Visual Schedule Board) & Timer Pasir', 'Papan velcro magnetik 40cm x 60cm berperekatan kartu piktogram urutan sub-kegiatan + Visual Countdown Timer digital.', '1. Susun kartu urutan kegiatan dari kiri ke kanan di sudut meja siswa.<br>2. Minta siswa memindahkan kartu ke kolom \'Selesai\' setiap kali menyelesaikan satu tahap kegiatan.', 'ph-calendar-blank')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Papan Jadwal Visual (Visual Schedule Board) & Timer Pasir', 'Papan velcro magnetik 40cm x 60cm berperekatan kartu piktogram urutan sub-kegiatan + Visual Countdown Timer digital.', '1. Susun kartu urutan kegiatan dari kiri ke kanan di sudut meja siswa.<br>2. Minta siswa memindahkan kartu ke kolom \'Selesai\' setiap kali menyelesaikan satu tahap kegiatan.', 'ph-calendar-blank')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge instruksi">Instruksi Komunikasi</span></td>
-                                    <td>Gunakan kalimat literal, langsung, dan lugas. Hindari metafora, ungkapan ambigu, atau sarkasme. Berikan waktu pemrosesan respon (5-10 detik).</td>
+                                    <td>Gunakan kalimat literal, langsung, dan lugas. Hindari metafora, ungkapan ambigu,
+                                        atau sarkasme. Berikan waktu pemrosesan respon (5-10 detik).</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Kartu Komunikasi Piktogram (PECS - Picture Exchange)', 'Buku binder ring komunikasi berisi kartu piktogram bergambar simbolis berlaminasi anti-air.', '1. Berikan kartu bergambar kebutuhan esensial di dekat jangkauan tangan siswa.<br>2. Latih siswa menunjukkan atau menyerahkan kartu saat ingin bertukar pesan.', 'ph-cards')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Kartu Komunikasi Piktogram (PECS - Picture Exchange)', 'Buku binder ring komunikasi berisi kartu piktogram bergambar simbolis berlaminasi anti-air.', '1. Berikan kartu bergambar kebutuhan esensial di dekat jangkauan tangan siswa.<br>2. Latih siswa menunjukkan atau menyerahkan kartu saat ingin bertukar pesan.', 'ph-cards')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge sosial">Interaksi & Kerja Kelompok</span></td>
-                                    <td>Berikan peran yang terstruktur dalam kelompok (misal: pencatat data) dan gunakan petunjuk sosial (Social Stories).</td>
+                                    <td>Berikan peran yang terstruktur dalam kelompok (misal: pencatat data) dan gunakan
+                                        petunjuk sosial (Social Stories).</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Social Storyboard & Visual Cue Cards', 'Panduan skenario bergambar berisi langkah-langkah interaksi sosial (misal: giliran bicara, meminta bantuan, berbagi alat kelompok).', '1. Bacakan Social Story bersama siswa sebelum kegiatan kelompok dimulai.<br>2. Berikan penanda peran visual dalam tugas kelompok.', 'ph-users-three')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Social Storyboard & Visual Cue Cards', 'Panduan skenario bergambar berisi langkah-langkah interaksi sosial (misal: giliran bicara, meminta bantuan, berbagi alat kelompok).', '1. Bacakan Social Story bersama siswa sebelum kegiatan kelompok dimulai.<br>2. Berikan penanda peran visual dalam tugas kelompok.', 'ph-users-three')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge tugas">Tugas & Evaluasi</span></td>
-                                    <td>Pecah tugas besar menjadi sub-tugas berurutan (chunking). Izinkan media ekspresi pilihan (visual/skema tulisan).</td>
+                                    <td>Pecah tugas besar menjadi sub-tugas berurutan (chunking). Izinkan media ekspresi
+                                        pilihan (visual/skema tulisan).</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Template Skema Visual (Sub-Task Chunking)', 'Template draf tugas yang memecah proyek besar menjadi 3-4 sub-langkah kecil berurutan dilengkapi ikon petunjuk visual.', '1. Hindari memberikan lembar soal panjang sekaligus.<br>2. Berikan lembar tugas per sub-bagian dan centang hijau setiap pencapaian.', 'ph-list-checks')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Template Skema Visual (Sub-Task Chunking)', 'Template draf tugas yang memecah proyek besar menjadi 3-4 sub-langkah kecil berurutan dilengkapi ikon petunjuk visual.', '1. Hindari memberikan lembar soal panjang sekaligus.<br>2. Berikan lembar tugas per sub-bagian dan centang hijau setiap pencapaian.', 'ph-list-checks')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
@@ -284,7 +477,7 @@
                         </table>
                     </div>
                 </div>
-                
+
                 <!-- 2. ADHD / GPPH -->
                 <div id="adhd" class="tab-pane">
                     <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: ADHD / GPPH</h3>
@@ -300,37 +493,57 @@
                             <tbody>
                                 <tr>
                                     <td><span class="udl-badge sensori">Regulasi Perhatian</span></td>
-                                    <td>Sediakan <em>Brain Breaks</em> (jeda istirahat otak 2-3 menit) setiap 15-20 menit pembelajaran.</td>
+                                    <td>Sediakan <em>Brain Breaks</em> (jeda istirahat otak 2-3 menit) setiap 15-20
+                                        menit pembelajaran.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Sensory Fidget Tools & Class Countdown Timer', 'Alat pemfokus sensori motorik halus (fidget cube/tangle) + Timer kelas visual digital besar.', '1. Berikan Brain Break 2-3 menit setiap 15-20 menit pembelajaran.<br>2. Izinkan memegang fidget tool secara tidak mencolok.', 'ph-timer')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Sensory Fidget Tools & Class Countdown Timer', 'Alat pemfokus sensori motorik halus (fidget cube/tangle) + Timer kelas visual digital besar.', '1. Berikan Brain Break 2-3 menit setiap 15-20 menit pembelajaran.<br>2. Izinkan memegang fidget tool secara tidak mencolok.', 'ph-timer')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge instruksi">Penyampaian Tugas</span></td>
-                                    <td>Berikan satu instruksi tunggal secara berurutan, hindari daftar perintah bertumpuk sekaligus.</td>
+                                    <td>Berikan satu instruksi tunggal secara berurutan, hindari daftar perintah
+                                        bertumpuk sekaligus.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Checklist Tugas Harian Single-Instruction', 'Papan akrilik mini dengan lembar kontrol tugas yang hanya berisi 1 instruksi tunggal aktif dalam satu waktu.', '1. Berikan instruksi secara bertahap (satu demi satu).<br>2. Minta siswa mencoret daftar yang telah selesai sebelum perintah berikutnya.', 'ph-check-square-offset')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Checklist Tugas Harian Single-Instruction', 'Papan akrilik mini dengan lembar kontrol tugas yang hanya berisi 1 instruksi tunggal aktif dalam satu waktu.', '1. Berikan instruksi secara bertahap (satu demi satu).<br>2. Minta siswa mencoret daftar yang telah selesai sebelum perintah berikutnya.', 'ph-check-square-offset')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge sosial">Kebutuhan Gerak Motorik</span></td>
-                                    <td>Salurkan kebutuhan gerak dengan memberikan peran aktif (misal: membagikan modul, memimpin barisan).</td>
+                                    <td>Salurkan kebutuhan gerak dengan memberikan peran aktif (misal: membagikan modul,
+                                        memimpin barisan).</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Wobble Cushion (Bantal Duduk Sensori Adaptif)', 'Bantal udara fleksibel bertekstur bintik sensori yang ditempatkan di atas kursi untuk menyalurkan kebutuhan stimulasi vestibular.', '1. Pasang Wobble Cushion pada kursi belajar siswa ADHD.<br>2. Berikan tugas fisik aktif yang bermanfaat di kelas.', 'ph-armchair')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Wobble Cushion (Bantal Duduk Sensori Adaptif)', 'Bantal udara fleksibel bertekstur bintik sensori yang ditempatkan di atas kursi untuk menyalurkan kebutuhan stimulasi vestibular.', '1. Pasang Wobble Cushion pada kursi belajar siswa ADHD.<br>2. Berikan tugas fisik aktif yang bermanfaat di kelas.', 'ph-armchair')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge tugas">Penguatan Positif</span></td>
-                                    <td>Gunakan umpan balik segera (immediate feedback) dan papan pencapaian perilaku positif.</td>
+                                    <td>Gunakan umpan balik segera (immediate feedback) dan papan pencapaian perilaku
+                                        positif.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Papan Penguatan Positif (Token Economy Board)', 'Papan magnetik penghargaan perilaku positif di mana siswa mengumpulkan bintang/token.', '1. Sepakati target perilaku spesifik di awal jam pelajaran.<br>2. Berikan token secara konkrit segera setelah siswa berhasil mempertahankan fokus.', 'ph-star')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Papan Penguatan Positif (Token Economy Board)', 'Papan magnetik penghargaan perilaku positif di mana siswa mengumpulkan bintang/token.', '1. Sepakati target perilaku spesifik di awal jam pelajaran.<br>2. Berikan token secara konkrit segera setelah siswa berhasil mempertahankan fokus.', 'ph-star')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
@@ -354,28 +567,43 @@
                             <tbody>
                                 <tr>
                                     <td><span class="udl-badge instruksi">Format Teks Pembelajaran</span></td>
-                                    <td>Gunakan jenis huruf Sans-serif bersih (OpenDyslexic, Arial 14pt) dengan jarak antar-baris (line spacing 1.5).</td>
+                                    <td>Gunakan jenis huruf Sans-serif bersih (OpenDyslexic, Arial 14pt) dengan jarak
+                                        antar-baris (line spacing 1.5).</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Font OpenDyslexic & Penggaris Mika Tracking Teks', 'Jenis huruf khusus OpenDyslexic / Arial 14pt berjarak 1.5 line spacing + Mika transparan kuning/biru (Meares-Irlen).', '1. Cetak seluruh modul materi menggunakan jenis huruf sans-serif berukuran minimal 14pt.<br>2. Letakkan penggaris mika warna transparan di atas baris kalimat.', 'ph-book-open-text')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Font OpenDyslexic & Penggaris Mika Tracking Teks', 'Jenis huruf khusus OpenDyslexic / Arial 14pt berjarak 1.5 line spacing + Mika transparan kuning/biru (Meares-Irlen).', '1. Cetak seluruh modul materi menggunakan jenis huruf sans-serif berukuran minimal 14pt.<br>2. Letakkan penggaris mika warna transparan di atas baris kalimat.', 'ph-book-open-text')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge sensori">Teknologi Asistif</span></td>
-                                    <td>Manfaatkan perangkat lunak <em>Text-to-Speech</em> atau rekaman audio buku teks.</td>
+                                    <td>Manfaatkan perangkat lunak <em>Text-to-Speech</em> atau rekaman audio buku teks.
+                                    </td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Aplikasi Text-to-Speech (TTS) & Buku Audio', 'Perangkat lunak pembaca suara otomatis (Google Read Aloud / NVDA) yang mengonversi dokumen cetak menjadi audio jernih.', '1. Sediakan file materi dalam format digital Word/PDF yang dapat diakses pembaca layar.<br>2. Izinkan siswa mendengarkan materi menggunakan earphone.', 'ph-speaker-high')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Aplikasi Text-to-Speech (TTS) & Buku Audio', 'Perangkat lunak pembaca suara otomatis (Google Read Aloud / NVDA) yang mengonversi dokumen cetak menjadi audio jernih.', '1. Sediakan file materi dalam format digital Word/PDF yang dapat diakses pembaca layar.<br>2. Izinkan siswa mendengarkan materi menggunakan earphone.', 'ph-speaker-high')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge tugas">Bentuk Evaluasi</span></td>
-                                    <td>Izinkan ujian lisan atau presentasi sebagai bentuk asesmen alternatif dari tes baca-tulis.</td>
+                                    <td>Izinkan ujian lisan atau presentasi sebagai bentuk asesmen alternatif dari tes
+                                        baca-tulis.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Perekam Suara Audio Assessment Digital', 'Voice recorder digital berkualitas tinggi untuk merekam pemahaman materi siswa melalui jawaban lisan.', '1. Gantikan ujian tertulis panjang dengan sesi wawancara lisan singkat.<br>2. Rekam penjelasan lisan siswa sebagai bukti penilaian asesmen.', 'ph-microphone')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Perekam Suara Audio Assessment Digital', 'Voice recorder digital berkualitas tinggi untuk merekam pemahaman materi siswa melalui jawaban lisan.', '1. Gantikan ujian tertulis panjang dengan sesi wawancara lisan singkat.<br>2. Rekam penjelasan lisan siswa sebagai bukti penilaian asesmen.', 'ph-microphone')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
@@ -399,19 +627,29 @@
                             <tbody>
                                 <tr>
                                     <td><span class="udl-badge instruksi">Alat Bantu Tulis</span></td>
-                                    <td>Izinkan mengetik di laptop/tablet atau menggunakan fitur <em>Speech-to-Text</em> (dikte suara ke teks).</td>
+                                    <td>Izinkan mengetik di laptop/tablet atau menggunakan fitur <em>Speech-to-Text</em>
+                                        (dikte suara ke teks).</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Voice Typing (Speech-to-Text Dictation Software)', 'Fitur pendiktean ucapan menjadi teks tertulis otomatis (Google Docs Voice Typing).', '1. Aktifkan fitur Voice Typing pada laptop/tablet belajar siswa.<br>2. Minta siswa mengucapkan gagasan tulisan secara langsung di depan mikrofon.', 'ph-microphone-stage')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Voice Typing (Speech-to-Text Dictation Software)', 'Fitur pendiktean ucapan menjadi teks tertulis otomatis (Google Docs Voice Typing).', '1. Aktifkan fitur Voice Typing pada laptop/tablet belajar siswa.<br>2. Minta siswa mengucapkan gagasan tulisan secara langsung di depan mikrofon.', 'ph-microphone-stage')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge tugas">Modifikasi Tulis Catatan</span></td>
-                                    <td>Berikan draf lembar kerja terstruktur, cetakan bagan isian, atau foto catatan kelas.</td>
+                                    <td>Berikan draf lembar kerja terstruktur, cetakan bagan isian, atau foto catatan
+                                        kelas.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Lembar Kerja Terisi Sebagian (Guided Notes)', 'Ringkasan materi pelajaran cetak di mana bagian kata kunci utama dikosongkan untuk diisi siswa.', '1. Bagikan cetakan Guided Notes sebelum materi dipresentasikan.<br>2. Berikan penanda visual pada kata kunci yang perlu diisi.', 'ph-file-text')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Lembar Kerja Terisi Sebagian (Guided Notes)', 'Ringkasan materi pelajaran cetak di mana bagian kata kunci utama dikosongkan untuk diisi siswa.', '1. Bagikan cetakan Guided Notes sebelum materi dipresentasikan.<br>2. Berikan penanda visual pada kata kunci yang perlu diisi.', 'ph-file-text')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
@@ -419,8 +657,12 @@
                                     <td><span class="udl-badge sensori">Waktu Pengerjaan</span></td>
                                     <td>Sediakan waktu tambahan 25-50% untuk tugas berbasis tulisan tangan.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Pencil Grip Silikon Ergonomis 3-Jari', 'Dudukan pensil berbahan silikon lembut medis dengan lekukan biologis 3-jari penuntun posisi pegangan tripod.', '1. Pasang silikon grip pada pensil/pena yang digunakan siswa.<br>2. Berikan waktu istirahat sejenak untuk peregangan otot jemari saat menulis.', 'ph-pencil-line')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Pencil Grip Silikon Ergonomis 3-Jari', 'Dudukan pensil berbahan silikon lembut medis dengan lekukan biologis 3-jari penuntun posisi pegangan tripod.', '1. Pasang silikon grip pada pensil/pena yang digunakan siswa.<br>2. Berikan waktu istirahat sejenak untuk peregangan otot jemari saat menulis.', 'ph-pencil-line')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
@@ -444,28 +686,43 @@
                             <tbody>
                                 <tr>
                                     <td><span class="udl-badge instruksi">Alat Bantu Matematika</span></td>
-                                    <td>Izinkan penggunaan kalkulator, tabel rumus, dan kertas bergaris kotak (grid paper).</td>
+                                    <td>Izinkan penggunaan kalkulator, tabel rumus, dan kertas bergaris kotak (grid
+                                        paper).</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Kertas Bergaris Kotak (Grid Paper) & Kalkulator Visual', 'Kertas HVS matriks kotak 1cm x 1cm pemisah digit nilai tempat + Kalkulator tombol besar ber-layar kontras tinggi.', '1. Izinkan penggunaan kalkulator saku sederhana dan tabel rumus perkalian visual.<br>2. Gunakan kertas kotak untuk menyusun operasi angka sejajar.', 'ph-calculator')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Kertas Bergaris Kotak (Grid Paper) & Kalkulator Visual', 'Kertas HVS matriks kotak 1cm x 1cm pemisah digit nilai tempat + Kalkulator tombol besar ber-layar kontras tinggi.', '1. Izinkan penggunaan kalkulator saku sederhana dan tabel rumus perkalian visual.<br>2. Gunakan kertas kotak untuk menyusun operasi angka sejajar.', 'ph-calculator')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge sensori">Pendekatan Konkrit</span></td>
-                                    <td>Gunakan alat peraga manipulatif visual (balok, gambar) sebelum konsep numerik abstrak.</td>
+                                    <td>Gunakan alat peraga manipulatif visual (balok, gambar) sebelum konsep numerik
+                                        abstrak.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Alat Peraga Manipulatif Visual (Base-Ten Blocks)', 'Set balok kayu/plastik peraga konkrit nilai tempat (satuan, puluhan, ratusan).', '1. Demonstrasikan operasi matematika menggunakan benda/balok konkrit terlebih dahulu.<br>2. Biarkan siswa memindahkan balok sebelum mentranslisikan ke simbol angka.', 'ph-cubes')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Alat Peraga Manipulatif Visual (Base-Ten Blocks)', 'Set balok kayu/plastik peraga konkrit nilai tempat (satuan, puluhan, ratusan).', '1. Demonstrasikan operasi matematika menggunakan benda/balok konkrit terlebih dahulu.<br>2. Biarkan siswa memindahkan balok sebelum mentranslisikan ke simbol angka.', 'ph-cubes')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge tugas">Visualisasi Soal Cerita</span></td>
-                                    <td>Bantu siswa memecah soal cerita menjadi diagram atau gambar langkah-demi-langkah.</td>
+                                    <td>Bantu siswa memecah soal cerita menjadi diagram atau gambar
+                                        langkah-demi-langkah.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Diagram Peta Konsep Matematika (Math Flowchart)', 'Bagan urutan langkah penyelesaian soal cerita yang memecah kata kunci matematika.', '1. Bantu siswa menandai kata kunci dalam soal cerita dengan stabilo warna.<br>2. Minta siswa memasukkan angka ke dalam kotak skema diagram.', 'ph-diagram')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Diagram Peta Konsep Matematika (Math Flowchart)', 'Bagan urutan langkah penyelesaian soal cerita yang memecah kata kunci matematika.', '1. Bantu siswa menandai kata kunci dalam soal cerita dengan stabilo warna.<br>2. Minta siswa memasukkan angka ke dalam kotak skema diagram.', 'ph-diagram')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
@@ -476,7 +733,8 @@
 
                 <!-- 6. Hambatan Pendengaran -->
                 <div id="pendengaran" class="tab-pane">
-                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: Hambatan Pendengaran (Tuli / Low Hearing)</h3>
+                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: Hambatan Pendengaran (Tuli / Low Hearing)
+                    </h3>
                     <div class="udl-table-container">
                         <table class="udl-table">
                             <thead>
@@ -489,28 +747,43 @@
                             <tbody>
                                 <tr>
                                     <td><span class="udl-badge sensori">Posisi Duduk & Visual</span></td>
-                                    <td>Posisikan siswa di baris depan dengan jarak pandang jelas ke wajah guru untuk membaca gerak bibir.</td>
+                                    <td>Posisikan siswa di baris depan dengan jarak pandang jelas ke wajah guru untuk
+                                        membaca gerak bibir.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Pemancar FM System & Hearing Aid Receiver', 'Mikrofon clip-on nirkabel yang dikenakan guru untuk memancarkan suara jernih langsung ke alat bantu dengar (Hearing Aid) siswa.', '1. Kenakan pemancar mikrofon FM sekitar 15cm di bawah mulut guru.<br>2. Bicara dengan kecepatan normal dan artikulasi jelas tanpa berteriak.', 'ph-broadcast')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Pemancar FM System & Hearing Aid Receiver', 'Mikrofon clip-on nirkabel yang dikenakan guru untuk memancarkan suara jernih langsung ke alat bantu dengar (Hearing Aid) siswa.', '1. Kenakan pemancar mikrofon FM sekitar 15cm di bawah mulut guru.<br>2. Bicara dengan kecepatan normal dan artikulasi jelas tanpa berteriak.', 'ph-broadcast')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge instruksi">Media Pembelajaran</span></td>
-                                    <td>Gunakan teks tertulis (captions/subtitles) untuk seluruh media audiovisual/video.</td>
+                                    <td>Gunakan teks tertulis (captions/subtitles) untuk seluruh media
+                                        audiovisual/video.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Software Auto-Captioning Live Subtitle Video', 'Fitur transkrip teks langsung berkecepatan tinggi yang menampilkan teks terjemahan bahasa Indonesia di bagian bawah layar video.', '1. Pastikan seluruh media video pembelajaran memiliki subtitles.<br>2. Sediakan materi presentasi dalam bentuk draf cetak sebelum kelas dimulai.', 'ph-closed-captioning')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Software Auto-Captioning Live Subtitle Video', 'Fitur transkrip teks langsung berkecepatan tinggi yang menampilkan teks terjemahan bahasa Indonesia di bagian bawah layar video.', '1. Pastikan seluruh media video pembelajaran memiliki subtitles.<br>2. Sediakan materi presentasi dalam bentuk draf cetak sebelum kelas dimulai.', 'ph-closed-captioning')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge sosial">Komunikasi Kelas</span></td>
-                                    <td>Pastikan guru menghadap ke siswa saat berbicara (tidak berbicara sambil menghadap papan tulis).</td>
+                                    <td>Pastikan guru menghadap ke siswa saat berbicara (tidak berbicara sambil
+                                        menghadap papan tulis).</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Papan Tulis Mini & Kartu Isyarat BISINDO/SIBI', 'Papan komunikasi tulis portable 20cm x 30cm + Kartu referensi kosakata isyarat dasar BISINDO.', '1. Selalu bicara menghadap langsung ke arah muka siswa.<br>2. Gunakan papan tulis mini untuk menuliskan istilah kunci.', 'ph-hands-clapping')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Papan Tulis Mini & Kartu Isyarat BISINDO/SIBI', 'Papan komunikasi tulis portable 20cm x 30cm + Kartu referensi kosakata isyarat dasar BISINDO.', '1. Selalu bicara menghadap langsung ke arah muka siswa.<br>2. Gunakan papan tulis mini untuk menuliskan istilah kunci.', 'ph-hands-clapping')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
@@ -521,7 +794,8 @@
 
                 <!-- 7. Hambatan Penglihatan -->
                 <div id="penglihatan" class="tab-pane">
-                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: Hambatan Penglihatan (Tunanetra / Low Vision)</h3>
+                    <h3 style="margin-bottom: 1.25rem;">Matriks Akomodasi: Hambatan Penglihatan (Tunanetra / Low Vision)
+                    </h3>
                     <div class="udl-table-container">
                         <table class="udl-table">
                             <thead>
@@ -534,28 +808,43 @@
                             <tbody>
                                 <tr>
                                     <td><span class="udl-badge instruksi">Bahan Ajar Kontras Tinggi</span></td>
-                                    <td>Sediakan dokumen cetak font besar (minimal 18pt) dengan kontras tinggi (teks hitam di kertas kuning/putih).</td>
+                                    <td>Sediakan dokumen cetak font besar (minimal 18pt) dengan kontras tinggi (teks
+                                        hitam di kertas kuning/putih).</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Dokumen Cetak Font Besar 18pt High-Contrast', 'Modul cetak kertas khusus kuning terang ber-teks hitam pekat ukuran font 18-24pt + Kaca pembesar genggam.', '1. Cetak materi ujian dan bahan ajar dengan skala font minimal 18pt.<br>2. Posisikan tempat duduk siswa di lokasi dengan pencahayaan cukup.', 'ph-magnifying-glass-plus')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Dokumen Cetak Font Besar 18pt High-Contrast', 'Modul cetak kertas khusus kuning terang ber-teks hitam pekat ukuran font 18-24pt + Kaca pembesar genggam.', '1. Cetak materi ujian dan bahan ajar dengan skala font minimal 18pt.<br>2. Posisikan tempat duduk siswa di lokasi dengan pencahayaan cukup.', 'ph-magnifying-glass-plus')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge sensori">Deskripsi Verbal</span></td>
-                                    <td>Verbalisasikan/ucapkan secara rinci semua tulisan dan gambar yang ada di papan tulis atau slide.</td>
+                                    <td>Verbalisasikan/ucapkan secara rinci semua tulisan dan gambar yang ada di papan
+                                        tulis atau slide.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Modul Audio Deskripsi Pembelajaran', 'Rekaman audio narasi terperinci yang mendeskripsikan secara eksplisit seluruh grafik, skema, dan ilustrasi visual.', '1. Verbalisasikan secara runtut setiap tulisan atau gambar di papan tulis.<br>2. Sediakan rekaman audio penjelasan materi yang dapat diputar ulang.', 'ph-headphones-category')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Modul Audio Deskripsi Pembelajaran', 'Rekaman audio narasi terperinci yang mendeskripsikan secara eksplisit seluruh grafik, skema, dan ilustrasi visual.', '1. Verbalisasikan secara runtut setiap tulisan atau gambar di papan tulis.<br>2. Sediakan rekaman audio penjelasan materi yang dapat diputar ulang.', 'ph-headphones-category')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge tugas">Teknologi Pembaca Layar</span></td>
-                                    <td>Sediakan format digital yang dapat dibaca oleh pembaca layar (Screen Reader/NVDA/TalkBack).</td>
+                                    <td>Sediakan format digital yang dapat dibaca oleh pembaca layar (Screen
+                                        Reader/NVDA/TalkBack).</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Braille Display & Screen Reader (NVDA / TalkBack)', 'Perangkat keras Refreshable Braille Display terhubung ke komputer berpembaca layar NVDA.', '1. Berikan materi dalam bentuk file .docx atau .txt murni tanpa scanned PDF.<br>2. Izinkan siswa menggunakan laptop ber-Screen Reader saat ujian.', 'ph-desktop-tower')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Braille Display & Screen Reader (NVDA / TalkBack)', 'Perangkat keras Refreshable Braille Display terhubung ke komputer berpembaca layar NVDA.', '1. Berikan materi dalam bentuk file .docx atau .txt murni tanpa scanned PDF.<br>2. Izinkan siswa menggunakan laptop ber-Screen Reader saat ujian.', 'ph-desktop-tower')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
@@ -579,28 +868,43 @@
                             <tbody>
                                 <tr>
                                     <td><span class="udl-badge sensori">Aksesibilitas Ruang</span></td>
-                                    <td>Pastikan lorong kelas dan jalur menuju fasilitas sekolah bebas hambatan untuk pengguna kursi roda/alat bantu.</td>
+                                    <td>Pastikan lorong kelas dan jalur menuju fasilitas sekolah bebas hambatan untuk
+                                        pengguna kursi roda/alat bantu.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Ramp Aksesibel Sekolah & Kursi Roda Adaptif', 'Jalur bidang miring landai (kemiringan maksimal 6 derajat) dengan pegangan rambatan (handrail) standar arsitektur inklusif.', '1. Pastikan lorong kelas dan laboratorium bebas dari hambatan.<br>2. Tempatkan ruang kelas di lantai dasar jika gedung sekolah belum memiliki lift.', 'ph-wheelchair')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Ramp Aksesibel Sekolah & Kursi Roda Adaptif', 'Jalur bidang miring landai (kemiringan maksimal 6 derajat) dengan pegangan rambatan (handrail) standar arsitektur inklusif.', '1. Pastikan lorong kelas dan laboratorium bebas dari hambatan.<br>2. Tempatkan ruang kelas di lantai dasar jika gedung sekolah belum memiliki lift.', 'ph-wheelchair')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge instruksi">Perabot Adaptif</span></td>
-                                    <td>Sesuaikan tinggi meja dan kursi, serta sediakan dudukan alat tulis ber-grip khusus.</td>
+                                    <td>Sesuaikan tinggi meja dan kursi, serta sediakan dudukan alat tulis ber-grip
+                                        khusus.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Meja Belajar Adjusting Height & Strap Alat Tulis', 'Meja belajar fleksibel yang dapat diatur ketinggian permukaannya + Tali penyangga alat tulis pergelangan tangan (Pencil Strap).', '1. Sesuaikan tinggi permukaan meja agar sejajar dengan posisi siku siswa.<br>2. Pasang perekat velcro pada alat tulis agar tidak mudah jatuh.', 'ph-desk')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Meja Belajar Adjusting Height & Strap Alat Tulis', 'Meja belajar fleksibel yang dapat diatur ketinggian permukaannya + Tali penyangga alat tulis pergelangan tangan (Pencil Strap).', '1. Sesuaikan tinggi permukaan meja agar sejajar dengan posisi siku siswa.<br>2. Pasang perekat velcro pada alat tulis agar tidak mudah jatuh.', 'ph-desk')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge tugas">Teknologi Asistif</span></td>
-                                    <td>Sediakan keyboard adaptif, mouse bola (trackball), atau fitur pengenalan suara.</td>
+                                    <td>Sediakan keyboard adaptif, mouse bola (trackball), atau fitur pengenalan suara.
+                                    </td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Keyboard Adaptif BigKeys & Trackball Mouse', 'Keyboard komputer dengan tombol besar berukuran 2cm x 2cm ber-keyguard + Mouse bola stasioner.', '1. Sambungkan BigKeys Keyboard pada perangkat komputer laboratorium.<br>2. Aktifkan fitur On-Screen Keyboard dan kustomisasi sensitivitas klik mouse.', 'ph-keyboard')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Keyboard Adaptif BigKeys & Trackball Mouse', 'Keyboard komputer dengan tombol besar berukuran 2cm x 2cm ber-keyguard + Mouse bola stasioner.', '1. Sambungkan BigKeys Keyboard pada perangkat komputer laboratorium.<br>2. Aktifkan fitur On-Screen Keyboard dan kustomisasi sensitivitas klik mouse.', 'ph-keyboard')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
@@ -624,28 +928,43 @@
                             <tbody>
                                 <tr>
                                     <td><span class="udl-badge instruksi">Pengulangan Konsep</span></td>
-                                    <td>Berikan pengulangan berkala (spaced repetition) dan contoh-contoh praktis kehidupan sehari-hari.</td>
+                                    <td>Berikan pengulangan berkala (spaced repetition) dan contoh-contoh praktis
+                                        kehidupan sehari-hari.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Kartu Flashcard Spaced Repetition', 'Set kartu rangkuman ringkas bertahap ber-metode pengulangan berselang untuk menguatkan retensi memori jangka panjang.', '1. Lakukan pengulangan 3-5 menit kata kunci esensial di setiap awal jam pelajaran.<br>2. Berikan kartu flashcard ringkas yang memuat 1 konsep utama per kartu.', 'ph-repeat')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Kartu Flashcard Spaced Repetition', 'Set kartu rangkuman ringkas bertahap ber-metode pengulangan berselang untuk menguatkan retensi memori jangka panjang.', '1. Lakukan pengulangan 3-5 menit kata kunci esensial di setiap awal jam pelajaran.<br>2. Berikan kartu flashcard ringkas yang memuat 1 konsep utama per kartu.', 'ph-repeat')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge tugas">Scaffolding Sederhana</span></td>
-                                    <td>Berikan kerangka berpikir (graphic organizers) dan panduan langkah-langkah belajar yang konkret.</td>
+                                    <td>Berikan kerangka berpikir (graphic organizers) dan panduan langkah-langkah
+                                        belajar yang konkret.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Bagan Konsep Visual Graphic Organizer', 'Kerangka peta pikiran bergambar (Mind Map Template) terstruktur yang memandu siswa mengelompokkan ide utama.', '1. Berikan bagan Graphic Organizer yang sudah terisi 50% sebagai panduan awal.<br>2. Minta siswa melengkapi sisa kotak bagan sesuai pemahamannya.', 'ph-git-fork')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Bagan Konsep Visual Graphic Organizer', 'Kerangka peta pikiran bergambar (Mind Map Template) terstruktur yang memandu siswa mengelompokkan ide utama.', '1. Berikan bagan Graphic Organizer yang sudah terisi 50% sebagai panduan awal.<br>2. Minta siswa melengkapi sisa kotak bagan sesuai pemahamannya.', 'ph-git-fork')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge sensori">Fleksibilitas Waktu & Target</span></td>
-                                    <td>Berikan alokasi waktu tambahan dan fokus pada penguasaan materi esensial (essential competencies).</td>
+                                    <td>Berikan alokasi waktu tambahan dan fokus pada penguasaan materi esensial
+                                        (essential competencies).</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Panduan Target Belajar Esensial', 'Alokasi waktu pengerjaan tugas tambahan 25-50% lebih panjang dari siswa reguler serta pengulangan fokus materi esensial.', '1. Berikan perpanjangan waktu pengerjaan tugas secara fleksibel.<br>2. Fokuskan indikator keberhasilan pada kompetensi esensial materi.', 'ph-clock-afternoon')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Panduan Target Belajar Esensial', 'Alokasi waktu pengerjaan tugas tambahan 25-50% lebih panjang dari siswa reguler serta pengulangan fokus materi esensial.', '1. Berikan perpanjangan waktu pengerjaan tugas secara fleksibel.<br>2. Fokuskan indikator keberhasilan pada kompetensi esensial materi.', 'ph-clock-afternoon')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
@@ -669,28 +988,43 @@
                             <tbody>
                                 <tr>
                                     <td><span class="udl-badge sensori">Zona Regulasi Emosi</span></td>
-                                    <td>Sediakan sudut penenangan diri (Calming Zone) ketika siswa mengalami luapan emosi/stress tinggi.</td>
+                                    <td>Sediakan sudut penenangan diri (Calming Zone) ketika siswa mengalami luapan
+                                        emosi/stress tinggi.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Bilik Calming Zone & Stress Relief Sensory Kit', 'Area relaksasi di sudut kelas dilengkapi matras empuk, bantal pemeluk sensori, stress ball, dan kartu pengenal emosi (Emotion Wheel).', '1. Sepakati penggunaan Calming Zone secara mandiri saat siswa merasa emosinya meningkat.<br>2. Gunakan pendekatan de-eskalasi dengan suara tenang dan beri pilihan solusi terkontrol.', 'ph-heartbeat')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Bilik Calming Zone & Stress Relief Sensory Kit', 'Area relaksasi di sudut kelas dilengkapi matras empuk, bantal pemeluk sensori, stress ball, dan kartu pengenal emosi (Emotion Wheel).', '1. Sepakati penggunaan Calming Zone secara mandiri saat siswa merasa emosinya meningkat.<br>2. Gunakan pendekatan de-eskalasi dengan suara tenang dan beri pilihan solusi terkontrol.', 'ph-heartbeat')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge sosial">Kesepakatan Aturan Visual</span></td>
-                                    <td>Buat aturan kelas yang jelas, konsisten, dan ditampilkan secara visual di dinding kelas.</td>
+                                    <td>Buat aturan kelas yang jelas, konsisten, dan ditampilkan secara visual di
+                                        dinding kelas.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Poster Visual Aturan & Konsekuensi Logis', 'Poster aturan kelas visual konsisten yang dipasang di dinding kelas beserta ilustrasi konsekuensi logis.', '1. Pajang poster aturan visual di dinding kelas yang mudah terlihat.<br>2. Ingatkan aturan secara konsisten dan tenang tanpa nada mengancam.', 'ph-clipboard-text')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Poster Visual Aturan & Konsekuensi Logis', 'Poster aturan kelas visual konsisten yang dipasang di dinding kelas beserta ilustrasi konsekuensi logis.', '1. Pajang poster aturan visual di dinding kelas yang mudah terlihat.<br>2. Ingatkan aturan secara konsisten dan tenang tanpa nada mengancam.', 'ph-clipboard-text')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td><span class="udl-badge instruksi">Strategi De-eskalasi</span></td>
-                                    <td>Gunakan nada suara tenang, berikan pilihan terkontrol (controlled choices), dan hindari konfrontasi di depan umum.</td>
+                                    <td>Gunakan nada suara tenang, berikan pilihan terkontrol (controlled choices), dan
+                                        hindari konfrontasi di depan umum.</td>
                                     <td>
-                                        <button type="button" onclick="openToolModal('Kartu Isyarat Emosi & Strategi De-eskalasi', 'Penggunaan nada suara tenang, pemberian opsi pilihan solusi terstruktur (controlled choices), dan pendekatan de-eskalasi.', '1. Berikan 2 pilihan solusi terkontrol saat siswa mengalami dorongan emosional.<br>2. Lakukan diskusi refleksi individu di tempat terpisah secara pribadi.', 'ph-chats-circle')" style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;" title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
-                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat & Panduan Konkrit
+                                        <button type="button"
+                                            onclick="openToolModal('Kartu Isyarat Emosi & Strategi De-eskalasi', 'Penggunaan nada suara tenang, pemberian opsi pilihan solusi terstruktur (controlled choices), dan pendekatan de-eskalasi.', '1. Berikan 2 pilihan solusi terkontrol saat siswa mengalami dorongan emosional.<br>2. Lakukan diskusi refleksi individu di tempat terpisah secara pribadi.', 'ph-chats-circle')"
+                                            style="background: #F8FAFC; color: #1E293B; border: 1px solid #CBD5E1; padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;"
+                                            title="Klik untuk melihat spesifikasi konkrit alat & panduan guru">
+                                            <i class="ph ph-magnifying-glass-plus text-blue-600"></i> Contoh Alat &
+                                            Panduan Konkrit
                                         </button>
                                     </td>
                                 </tr>
@@ -704,93 +1038,140 @@
     </section>
 
     <!-- Landasan & Referensi Kredibel Section -->
-    <section id="referensi" style="background-color: var(--bg-light); padding: 5rem 2rem; border-top: 1px solid var(--border-color);">
+    <section id="referensi"
+        style="background-color: var(--bg-light); padding: 5rem 2rem; border-top: 1px solid var(--border-color);">
         <div class="section-header">
-            <div class="badge" style="background: rgba(10, 61, 98, 0.1); color: var(--primary-blue);">Pedoman & Landasan Ilmiah</div>
+            <div class="badge" style="background: rgba(10, 61, 98, 0.1); color: var(--primary-blue);">Pedoman & Landasan
+                Ilmiah</div>
             <h2>Referensi & Regulasi Resmi</h2>
-            <p>Penyusunan portal Pelita SMANDACIS berpedoman pada regulasi hukum nasional dan rujukan ilmiah internasional yang kredibel.</p>
+            <p>Penyusunan portal Pelita SMANDACIS berpedoman pada regulasi hukum nasional dan rujukan ilmiah
+                internasional yang kredibel.</p>
         </div>
-        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
-            <div class="feature-card" style="background: white; border-radius: 16px; padding: 2rem; border: 1px solid var(--border-color);">
+        <div
+            style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+            <div class="feature-card"
+                style="background: white; border-radius: 16px; padding: 2rem; border: 1px solid var(--border-color);">
                 <div class="icon-wrapper blue"><i class="ph-fill ph-scales"></i></div>
-                <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem;">Permendikbudristek No. 48 Th 2023</h4>
-                <p style="font-size: 0.9rem; color: var(--text-muted);">Landasan utama penyediaan Akomodasi yang Layak untuk Peserta Didik Penyandang Disabilitas pada Satuan Pendidikan.</p>
-                <span class="badge" style="font-size: 0.75rem; background: #e0f2fe; color: #0369a1;">Regulasi Resmi RI</span>
+                <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem;">Permendikbudristek No.
+                    48 Th 2023</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Landasan utama penyediaan Akomodasi yang Layak
+                    untuk Peserta Didik Penyandang Disabilitas pada Satuan Pendidikan.</p>
+                <span class="badge" style="font-size: 0.75rem; background: #e0f2fe; color: #0369a1;">Regulasi Resmi
+                    RI</span>
             </div>
-            <div class="feature-card" style="background: white; border-radius: 16px; padding: 2rem; border: 1px solid var(--border-color);">
+            <div class="feature-card"
+                style="background: white; border-radius: 16px; padding: 2rem; border: 1px solid var(--border-color);">
                 <div class="icon-wrapper yellow"><i class="ph-fill ph-book-bookmark"></i></div>
-                <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem;">Pedoman Inklusif Kemendikdasmen RI</h4>
-                <p style="font-size: 0.9rem; color: var(--text-muted);">Panduan Pelaksanaan Pendidikan Inklusif SMA & Pedoman Asesmen PDBK dari Direktorat PMPK.</p>
-                <span class="badge" style="font-size: 0.75rem; background: #fef3c7; color: #b45309;">Kemendikdasmen</span>
+                <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem;">Pedoman Inklusif
+                    Kemendikdasmen RI</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Panduan Pelaksanaan Pendidikan Inklusif SMA &
+                    Pedoman Asesmen PDBK dari Direktorat PMPK.</p>
+                <span class="badge"
+                    style="font-size: 0.75rem; background: #fef3c7; color: #b45309;">Kemendikdasmen</span>
             </div>
-            <div class="feature-card" style="background: white; border-radius: 16px; padding: 2rem; border: 1px solid var(--border-color);">
+            <div class="feature-card"
+                style="background: white; border-radius: 16px; padding: 2rem; border: 1px solid var(--border-color);">
                 <div class="icon-wrapper teal"><i class="ph-fill ph-globe-hemisphere-west"></i></div>
-                <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem;">CAST UDL Guidelines 2.2</h4>
-                <p style="font-size: 0.9rem; color: var(--text-muted);">Kerangka kerja ilmiah Universal Design for Learning: Multiple Means of Engagement, Representation, & Expression.</p>
-                <span class="badge" style="font-size: 0.75rem; background: #dcfce7; color: #15803d;">Standar Internasional</span>
+                <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem;">CAST UDL Guidelines
+                    2.2</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Kerangka kerja ilmiah Universal Design for
+                    Learning: Multiple Means of Engagement, Representation, & Expression.</p>
+                <span class="badge" style="font-size: 0.75rem; background: #dcfce7; color: #15803d;">Standar
+                    Internasional</span>
             </div>
-            <div class="feature-card" style="background: white; border-radius: 16px; padding: 2rem; border: 1px solid var(--border-color);">
+            <div class="feature-card"
+                style="background: white; border-radius: 16px; padding: 2rem; border: 1px solid var(--border-color);">
                 <div class="icon-wrapper blue"><i class="ph-fill ph-heartbeat"></i></div>
-                <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem;">Yayasan Autisme Indonesia & UNICEF</h4>
-                <p style="font-size: 0.9rem; color: var(--text-muted);">Rujukan praktik baik klinis & edukatif dalam penanganan spektrum autisme dan pendampingan di sekolah umum.</p>
+                <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem;">Yayasan Autisme
+                    Indonesia & UNICEF</h4>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Rujukan praktik baik klinis & edukatif dalam
+                    penanganan spektrum autisme dan pendampingan di sekolah umum.</p>
                 <span class="badge" style="font-size: 0.75rem; background: #f3e8ff; color: #6b21a8;">Praktik Baik</span>
             </div>
         </div>
     </section>
 
     <!-- Galeri Dokumentasi & Praktik Baik Section -->
-    <section id="galeri" style="background-color: white; padding: 5rem 2rem; border-top: 1px solid var(--border-color);">
+    <section id="galeri"
+        style="background-color: white; padding: 5rem 2rem; border-top: 1px solid var(--border-color);">
         <div class="section-header">
-            <div class="badge" style="background: rgba(37, 99, 235, 0.1); color: var(--primary-blue);">Dokumentasi Kegiatan</div>
+            <div class="badge" style="background: rgba(37, 99, 235, 0.1); color: var(--primary-blue);">Dokumentasi
+                Kegiatan</div>
             <h2>Galeri Praktik Baik Sekolah</h2>
             <p>Dokumentasi foto kegiatan pendampingan dan penerapan kelas inklusif di SMAN 2 Ciamis.</p>
         </div>
-        <div id="galeriContainer" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
-            <div class="feature-card" onclick="openGalleryDetailModal('Pendampingan Khusus & Asesmen Diagnostik PDBK', 'Dokumentasi kegiatan asesmen awal dan pendampingan individual oleh Guru Pendamping Khusus (GPK) bersama tim psikologi sekolah di SMAN 2 Ciamis.', 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80')" style="background: white; border-radius: 16px; overflow: hidden; padding: 0; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); cursor: pointer;" title="Klik untuk membuka cerita lengkap & media">
+        <div id="galeriContainer"
+            style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+            <div class="feature-card"
+                onclick="openGalleryDetailModal('Pendampingan Khusus & Asesmen Diagnostik PDBK', 'Dokumentasi kegiatan asesmen awal dan pendampingan individual oleh Guru Pendamping Khusus (GPK) bersama tim psikologi sekolah di SMAN 2 Ciamis.', 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80')"
+                style="background: white; border-radius: 16px; overflow: hidden; padding: 0; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); cursor: pointer;"
+                title="Klik untuk membuka cerita lengkap & media">
                 <div style="height: 190px; overflow: hidden; position: relative;">
-                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" alt="Pendampingan Khusus PDBK" style="width: 100%; height: 100%; object-fit: cover;">
-                    <span style="position: absolute; bottom: 10px; right: 10px; background: rgba(15,23,42,0.8); color: white; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; backdrop-filter: blur(4px); font-weight: 700;">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80"
+                        alt="Pendampingan Khusus PDBK" style="width: 100%; height: 100%; object-fit: cover;">
+                    <span
+                        style="position: absolute; bottom: 10px; right: 10px; background: rgba(15,23,42,0.8); color: white; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; backdrop-filter: blur(4px); font-weight: 700;">
                         <i class="ph ph-magnifying-glass-plus"></i> Detail & Media
                     </span>
                 </div>
                 <div style="padding: 1.5rem;">
-                    <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 700;">Pendampingan Khusus & Asesmen Diagnostik PDBK</h4>
-                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">Dokumentasi kegiatan asesmen awal dan pendampingan individual oleh Guru Pendamping Khusus (GPK).</p>
+                    <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 700;">
+                        Pendampingan Khusus & Asesmen Diagnostik PDBK</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">Dokumentasi kegiatan
+                        asesmen awal dan pendampingan individual oleh Guru Pendamping Khusus (GPK).</p>
                 </div>
             </div>
 
-            <div class="feature-card" onclick="openGalleryDetailModal('Implementasi Kelas Inklusif UDL & Kolaborasi Peer-Learning', 'Suasana kelas inklusif Kurikulum Merdeka di mana siswa reguler dan PDBK belajar bersama menggunakan alat bantu visual dan media digital.', 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80')" style="background: white; border-radius: 16px; overflow: hidden; padding: 0; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); cursor: pointer;" title="Klik untuk membuka cerita lengkap & media">
+            <div class="feature-card"
+                onclick="openGalleryDetailModal('Implementasi Kelas Inklusif UDL & Kolaborasi Peer-Learning', 'Suasana kelas inklusif Kurikulum Merdeka di mana siswa reguler dan PDBK belajar bersama menggunakan alat bantu visual dan media digital.', 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80')"
+                style="background: white; border-radius: 16px; overflow: hidden; padding: 0; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); cursor: pointer;"
+                title="Klik untuk membuka cerita lengkap & media">
                 <div style="height: 190px; overflow: hidden; position: relative;">
-                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="Kelas Inklusif UDL" style="width: 100%; height: 100%; object-fit: cover;">
-                    <span style="position: absolute; bottom: 10px; right: 10px; background: rgba(15,23,42,0.8); color: white; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; backdrop-filter: blur(4px); font-weight: 700;">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80"
+                        alt="Kelas Inklusif UDL" style="width: 100%; height: 100%; object-fit: cover;">
+                    <span
+                        style="position: absolute; bottom: 10px; right: 10px; background: rgba(15,23,42,0.8); color: white; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; backdrop-filter: blur(4px); font-weight: 700;">
                         <i class="ph ph-magnifying-glass-plus"></i> Detail & Media
                     </span>
                 </div>
                 <div style="padding: 1.5rem;">
-                    <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 700;">Implementasi Kelas Inklusif UDL & Kolaborasi Peer-Learning</h4>
-                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">Suasana kelas inklusif Kurikulum Merdeka dengan media ajar audio-visual dan diferensiasi.</p>
+                    <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 700;">
+                        Implementasi Kelas Inklusif UDL & Kolaborasi Peer-Learning</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">Suasana kelas inklusif
+                        Kurikulum Merdeka dengan media ajar audio-visual dan diferensiasi.</p>
                 </div>
             </div>
 
-            <div class="feature-card" onclick="openGalleryDetailModal('Pelatihan In-House Training (IHT) Guru Pendamping Inklusif', 'Kegiatan penguatan kapasitas guru mata pelajaran SMAN 2 Ciamis mengenai identifikasi hambatan dan penyusunan modul ajar UDL.', 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80')" style="background: white; border-radius: 16px; overflow: hidden; padding: 0; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); cursor: pointer;" title="Klik untuk membuka cerita lengkap & media">
+            <div class="feature-card"
+                onclick="openGalleryDetailModal('Pelatihan In-House Training (IHT) Guru Pendamping Inklusif', 'Kegiatan penguatan kapasitas guru mata pelajaran SMAN 2 Ciamis mengenai identifikasi hambatan dan penyusunan modul ajar UDL.', 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80')"
+                style="background: white; border-radius: 16px; overflow: hidden; padding: 0; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); cursor: pointer;"
+                title="Klik untuk membuka cerita lengkap & media">
                 <div style="height: 190px; overflow: hidden; position: relative;">
-                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80" alt="IHT Guru Inklusif" style="width: 100%; height: 100%; object-fit: cover;">
-                    <span style="position: absolute; bottom: 10px; right: 10px; background: rgba(15,23,42,0.8); color: white; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; backdrop-filter: blur(4px); font-weight: 700;">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80"
+                        alt="IHT Guru Inklusif" style="width: 100%; height: 100%; object-fit: cover;">
+                    <span
+                        style="position: absolute; bottom: 10px; right: 10px; background: rgba(15,23,42,0.8); color: white; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; backdrop-filter: blur(4px); font-weight: 700;">
                         <i class="ph ph-magnifying-glass-plus"></i> Detail & Media
                     </span>
                 </div>
                 <div style="padding: 1.5rem;">
-                    <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 700;">Pelatihan In-House Training (IHT) Guru Inklusif</h4>
-                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">Kegiatan penguatan kapasitas guru mata pelajaran mengenai penyusunan modul ajar UDL.</p>
+                    <h4 style="color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 700;">
+                        Pelatihan In-House Training (IHT) Guru Inklusif</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">Kegiatan penguatan
+                        kapasitas guru mata pelajaran mengenai penyusunan modul ajar UDL.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Google Workspace Card Detail Modal Popup -->
-    <div id="workspaceModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
-        <div style="background: white; border-radius: 24px; max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3); border: 1px solid #E2E8F0;">
-            <button onclick="closeWorkspaceModal()" type="button" style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #64748B;"><i class="ph ph-x"></i></button>
+    <div id="workspaceModal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div
+            style="background: white; border-radius: 24px; max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3); border: 1px solid #E2E8F0;">
+            <button onclick="closeWorkspaceModal()" type="button"
+                style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #64748B;"><i
+                    class="ph ph-x"></i></button>
             <div id="workspaceModalContent">
                 <!-- Content injected dynamically via JS -->
             </div>
@@ -802,36 +1183,47 @@
         <div class="workspace-container">
             <div class="section-header center">
                 <h2>Ruang Kolaborasi (Google Workspace)</h2>
-                <p>Akses berbagai dokumen, formulir asesmen, dan data praktik baik melalui integrasi Google Workspace for Education.</p>
+                <p>Akses berbagai dokumen, formulir asesmen, dan data praktik baik melalui integrasi Google Workspace
+                    for Education.</p>
             </div>
-            
+
             <div class="workspace-grid">
-                <div class="w-card" onclick="openWorkspaceModal(1)" style="cursor: pointer;" title="Klik untuk melihat detail & akses Drive">
+                <div class="w-card" onclick="openWorkspaceModal(1)" style="cursor: pointer;"
+                    title="Klik untuk melihat detail & akses Drive">
                     <i class="ph-fill ph-google-drive-logo google-icon" style="color:#1FA463"></i>
                     <h4>Drive Materi Bersama</h4>
                     <p>Akses bank soal modifikasi dan modul ajar inklusif dari guru seluruh Indonesia.</p>
-                    <button class="btn-text" type="button" onclick="event.stopPropagation(); openWorkspaceModal(1)">Buka Drive &rarr;</button>
+                    <button class="btn-text" type="button" onclick="event.stopPropagation(); openWorkspaceModal(1)">Buka
+                        Drive &rarr;</button>
                 </div>
-                <div class="w-card" onclick="openWorkspaceModal(2)" style="cursor: pointer;" title="Klik untuk melihat detail & akses Form">
+                <div class="w-card" onclick="openWorkspaceModal(2)" style="cursor: pointer;"
+                    title="Klik untuk melihat detail & akses Form">
                     <i class="ph-fill ph-file-text google-icon" style="color:#7B1FA2"></i>
                     <h4>Form Asesmen Diagnostik</h4>
                     <p>Gunakan Google Forms untuk memetakan gaya belajar dan profil siswa di awal semester.</p>
-                    <button class="btn-text" type="button" onclick="event.stopPropagation(); openWorkspaceModal(2)">Gunakan Template &rarr;</button>
+                    <button class="btn-text" type="button"
+                        onclick="event.stopPropagation(); openWorkspaceModal(2)">Gunakan Template &rarr;</button>
                 </div>
-                <div class="w-card" onclick="openWorkspaceModal(3)" style="cursor: pointer;" title="Klik untuk melihat detail & akses Slides">
+                <div class="w-card" onclick="openWorkspaceModal(3)" style="cursor: pointer;"
+                    title="Klik untuk melihat detail & akses Slides">
                     <i class="ph-fill ph-presentation-chart google-icon" style="color:#F4B400"></i>
                     <h4>Slide Panduan In-House</h4>
                     <p>Presentasi untuk disosialisasikan kepada rekan sejawat di sekolah (In-House Training).</p>
-                    <button class="btn-text" type="button" onclick="event.stopPropagation(); openWorkspaceModal(3)">Buka Slides &rarr;</button>
+                    <button class="btn-text" type="button" onclick="event.stopPropagation(); openWorkspaceModal(3)">Buka
+                        Slides &rarr;</button>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Tautan Penting Detail Modal Popup -->
-    <div id="linkModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
-        <div style="background: white; border-radius: 24px; max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3); border: 1px solid #E2E8F0;">
-            <button onclick="closeLinkModal()" type="button" style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #64748B;"><i class="ph ph-x"></i></button>
+    <div id="linkModal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(8px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div
+            style="background: white; border-radius: 24px; max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3); border: 1px solid #E2E8F0;">
+            <button onclick="closeLinkModal()" type="button"
+                style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #64748B;"><i
+                    class="ph ph-x"></i></button>
             <div id="linkModalContent">
                 <!-- Content injected dynamically via JS -->
             </div>
@@ -839,40 +1231,63 @@
     </div>
 
     <!-- Form Kontribusi Praktik Baik Multi-Media Modal Popup -->
-    <div id="contributionModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(10px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
-        <div style="background: white; border-radius: 24px; max-width: 750px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #E2E8F0;">
-            <button onclick="closeContributionModal()" type="button" style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #64748B;"><i class="ph ph-x"></i></button>
-            
-            <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.5rem; border-bottom: 1px solid #E2E8F0; padding-bottom: 1rem;">
-                <div style="width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #2563EB, #0D9488); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
+    <div id="contributionModal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(10px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div
+            style="background: white; border-radius: 24px; max-width: 750px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #E2E8F0;">
+            <button onclick="closeContributionModal()" type="button"
+                style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #64748B;"><i
+                    class="ph ph-x"></i></button>
+
+            <div
+                style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1.5rem; border-bottom: 1px solid #E2E8F0; padding-bottom: 1rem;">
+                <div
+                    style="width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, #2563EB, #0D9488); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);">
                     <i class="ph-bold ph-share-network"></i>
                 </div>
                 <div>
-                    <span style="background: #EFF6FF; color: #2563EB; font-weight: 800; font-size: 0.725rem; padding: 0.25rem 0.65rem; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Portal Berbagi Inklusif</span>
-                    <h3 style="font-size: 1.35rem; color: #0F172A; margin: 0.2rem 0 0; font-weight: 800;">Kirim Kontribusi Praktik Baik</h3>
+                    <span
+                        style="background: #EFF6FF; color: #2563EB; font-weight: 800; font-size: 0.725rem; padding: 0.25rem 0.65rem; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Portal
+                        Berbagi Inklusif</span>
+                    <h3 style="font-size: 1.35rem; color: #0F172A; margin: 0.2rem 0 0; font-weight: 800;">Kirim
+                        Kontribusi Praktik Baik</h3>
                 </div>
             </div>
 
             <p style="color: #475569; font-size: 0.9rem; line-height: 1.55; margin-bottom: 1.5rem;">
-                Terbuka untuk <strong>Internal Guru SMAN 2 Ciamis</strong> maupun <strong>Eksternal (Guru Luar Sekolah, Terapis, Orang Tua, & Akademisi)</strong>. Bagikan pengalaman mengajar, metode UDL, teknologi adaptif, karya visual, audio, atau video pembelajaran Anda.
+                Terbuka untuk <strong>Internal Guru SMAN 2 Ciamis</strong> maupun <strong>Eksternal (Guru Luar Sekolah,
+                    Terapis, Orang Tua, & Akademisi)</strong>. Bagikan pengalaman mengajar, metode UDL, teknologi
+                adaptif, karya visual, audio, atau video pembelajaran Anda.
             </p>
 
-            <form id="contribForm" onsubmit="submitContribution(event)" style="display: flex; flex-direction: column; gap: 1.1rem;">
+            <form id="contribForm" onsubmit="submitContribution(event)"
+                style="display: flex; flex-direction: column; gap: 1.1rem;">
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
                     <div>
-                        <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Nama Lengkap Kontributor *</label>
-                        <input type="text" id="cName" required placeholder="Contoh: Dra. Hj. Nining / Budi Prasetyo, M.Pd." style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem;">
+                        <label
+                            style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Nama
+                            Lengkap Kontributor *</label>
+                        <input type="text" id="cName" required
+                            placeholder="Contoh: Dra. Hj. Nining / Budi Prasetyo, M.Pd."
+                            style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem;">
                     </div>
                     <div>
-                        <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Asal Instansi / Peran *</label>
-                        <input type="text" id="cRole" required placeholder="Contoh: Guru SMAN 2 Ciamis / Guru SLB / Praktisi Luar" style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem;">
+                        <label
+                            style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Asal
+                            Instansi / Peran *</label>
+                        <input type="text" id="cRole" required
+                            placeholder="Contoh: Guru SMAN 2 Ciamis / Guru SLB / Praktisi Luar"
+                            style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem;">
                     </div>
                 </div>
 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
                     <div>
-                        <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Kategori Praktik Baik *</label>
-                        <select id="cCategory" required style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #2563EB; background: #EFF6FF; color: #1E3A8A; font-weight: 700; border-radius: 10px; font-size: 0.875rem;">
+                        <label
+                            style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Kategori
+                            Praktik Baik *</label>
+                        <select id="cCategory" required
+                            style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #2563EB; background: #EFF6FF; color: #1E3A8A; font-weight: 700; border-radius: 10px; font-size: 0.875rem;">
                             <option value="Cerita & Pengalaman">📝 Cerita & Pengalaman Mengajar</option>
                             <option value="Metode & UDL">💡 Metode Pembelajaran & Adaptasi UDL</option>
                             <option value="Teknologi Asistif">🛠️ Teknologi Asistif & Perkakas Adaptif</option>
@@ -882,30 +1297,48 @@
                         </select>
                     </div>
                     <div>
-                        <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Kontak / Email (Opsional)</label>
-                        <input type="text" id="cContact" placeholder="Email atau No. WhatsApp" style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem;">
+                        <label
+                            style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Kontak
+                            / Email (Opsional)</label>
+                        <input type="text" id="cContact" placeholder="Email atau No. WhatsApp"
+                            style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem;">
                     </div>
                 </div>
 
                 <div>
-                    <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Judul Praktik Baik *</label>
-                    <input type="text" id="cTitle" required placeholder="Contoh: Penerapan Visual Schedule & Dikte Suara pada Siswa Disgrafia Kelas X" style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem; font-weight: 700;">
+                    <label
+                        style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Judul
+                        Praktik Baik *</label>
+                    <input type="text" id="cTitle" required
+                        placeholder="Contoh: Penerapan Visual Schedule & Dikte Suara pada Siswa Disgrafia Kelas X"
+                        style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem; font-weight: 700;">
                 </div>
 
                 <div>
-                    <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Deskripsi Pengalaman, Metode, & Langkah-Langkah *</label>
-                    <textarea id="cDesc" required rows="5" placeholder="Tuliskan latar belakang hambatan siswa, langkah metode/teknologi yang Anda gunakan, serta hasil positif yang dicapai..." style="width: 100%; padding: 0.75rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem; line-height: 1.5;"></textarea>
+                    <label
+                        style="display: block; font-size: 0.825rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem;">Deskripsi
+                        Pengalaman, Metode, & Langkah-Langkah *</label>
+                    <textarea id="cDesc" required rows="5"
+                        placeholder="Tuliskan latar belakang hambatan siswa, langkah metode/teknologi yang Anda gunakan, serta hasil positif yang dicapai..."
+                        style="width: 100%; padding: 0.75rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.875rem; line-height: 1.5;"></textarea>
                 </div>
 
                 <div style="background: #F8FAFC; padding: 1rem; border-radius: 12px; border: 1px solid #E2E8F0;">
-                    <label style="display: block; font-size: 0.825rem; font-weight: 700; color: #0F172A; margin-bottom: 0.35rem;">📎 Lampiran URL Media (Foto, Audio, atau Video YouTube/Drive)</label>
-                    <input type="url" id="cMediaUrl" placeholder="https://images.unsplash.com/... atau https://youtube.com/watch?v=... atau link Drive MP3" style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.825rem; font-family: monospace;">
-                    <span style="font-size: 0.75rem; color: #64748B; margin-top: 0.3rem; display: block;">* Masukkan link foto, audio podcast, atau video YouTube untuk memperkaya kontribusi Anda.</span>
+                    <label
+                        style="display: block; font-size: 0.825rem; font-weight: 700; color: #0F172A; margin-bottom: 0.35rem;">📎
+                        Lampiran URL Media (Foto, Audio, atau Video YouTube/Drive)</label>
+                    <input type="url" id="cMediaUrl"
+                        placeholder="https://images.unsplash.com/... atau https://youtube.com/watch?v=... atau link Drive MP3"
+                        style="width: 100%; padding: 0.65rem 0.85rem; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 0.825rem; font-family: monospace;">
+                    <span style="font-size: 0.75rem; color: #64748B; margin-top: 0.3rem; display: block;">* Masukkan
+                        link foto, audio podcast, atau video YouTube untuk memperkaya kontribusi Anda.</span>
                 </div>
 
                 <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem;">
-                    <button type="button" onclick="closeContributionModal()" style="padding: 0.65rem 1.25rem; border-radius: 10px; border: 1px solid #CBD5E1; background: white; color: #475569; font-weight: 600; cursor: pointer;">Batal</button>
-                    <button type="submit" id="btnSubmitContrib" style="padding: 0.65rem 1.5rem; border-radius: 10px; border: none; background: linear-gradient(135deg, #2563EB, #0D9488); color: white; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);">
+                    <button type="button" onclick="closeContributionModal()"
+                        style="padding: 0.65rem 1.25rem; border-radius: 10px; border: 1px solid #CBD5E1; background: white; color: #475569; font-weight: 600; cursor: pointer;">Batal</button>
+                    <button type="submit" id="btnSubmitContrib"
+                        style="padding: 0.65rem 1.5rem; border-radius: 10px; border: none; background: linear-gradient(135deg, #2563EB, #0D9488); color: white; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);">
                         <i class="ph-bold ph-paper-plane-tilt"></i> Kirim Praktik Baik
                     </button>
                 </div>
@@ -914,9 +1347,13 @@
     </div>
 
     <!-- Multi-Media Detail Showcase Modal Popup -->
-    <div id="galleryDetailModal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(10px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
-        <div style="background: white; border-radius: 24px; max-width: 800px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #E2E8F0;">
-            <button onclick="closeGalleryDetailModal()" type="button" style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #64748B;"><i class="ph ph-x"></i></button>
+    <div id="galleryDetailModal" class="modal-overlay"
+        style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(10px); z-index: 10000; align-items: center; justify-content: center; padding: 1.5rem;">
+        <div
+            style="background: white; border-radius: 24px; max-width: 800px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 2.5rem; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35); border: 1px solid #E2E8F0;">
+            <button onclick="closeGalleryDetailModal()" type="button"
+                style="position: absolute; top: 1.25rem; right: 1.25rem; border: none; background: #F1F5F9; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #64748B;"><i
+                    class="ph ph-x"></i></button>
             <div id="galleryDetailModalContent">
                 <!-- Dynamic Multi-Media showcase injected via JS -->
             </div>
@@ -924,51 +1361,88 @@
     </div>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-brand">
-                <div class="logo">
-                    <img id="footerLogo" src="https://drive.google.com/thumbnail?id=1JCFrKHla7j0bxwJhPKL3u-niPBZybL5D&sz=w200" alt="Logo SMANDACIS" class="school-logo">
-                    <span>Pelita<strong>SMANDACIS</strong></span>
+    <footer class="portal-footer">
+        <div class="portal-footer-inner">
+            <div class="portal-footer-top">
+                <div class="footer-motto">
+                    Bersama Mewujudkan Pendidikan yang Ramah dan Inklusif.
                 </div>
-                <p>Portal Edukasi Layanan Inklusif Terpadu & Akomodatif (PELITA) SMAN 2 Ciamis yang berpedoman pada standar Kemendikdasmen RI.</p>
+                <div class="footer-pillars">
+                    <div class="footer-pillar-item">
+                        <i class="ph-fill ph-book-open"></i>
+                        <span>Pendidikan<br>untuk Semua</span>
+                    </div>
+                    <div class="footer-pillar-item">
+                        <i class="ph-fill ph-handshake"></i>
+                        <span>Kolaborasi<br>untuk Prestasi</span>
+                    </div>
+                    <div class="footer-pillar-item">
+                        <i class="ph-fill ph-star"></i>
+                        <span>Inklusif<br>untuk Masa Depan</span>
+                    </div>
+                </div>
             </div>
-            <div class="footer-links">
-                <h4>Tautan Penting</h4>
-                <ul>
-                    <li><a href="javascript:void(0)" onclick="openLinkModal(1)" style="cursor: pointer; text-decoration: underline;" title="Klik untuk membuka panduan resmi">Buku Panduan Resmi</a></li>
-                    <li><a href="javascript:void(0)" onclick="openLinkModal(2)" style="cursor: pointer; text-decoration: underline;" title="Klik untuk membuka regulasi pemerintah">Regulasi Pemerintah</a></li>
-                    <li><a href="javascript:void(0)" onclick="openLinkModal(3)" style="cursor: pointer; text-decoration: underline;" title="Klik untuk membuka jurnal penelitian">Jurnal Penelitian Edukasi</a></li>
-                </ul>
+
+            <div class="footer-content" style="padding: 0; max-width: 100%; margin: 0;">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img id="footerLogo"
+                            src="https://drive.google.com/thumbnail?id=1JCFrKHla7j0bxwJhPKL3u-niPBZybL5D&sz=w200"
+                            alt="Logo SMANDACIS" class="school-logo">
+                        <span>Pelita<strong>SMANDACIS</strong></span>
+                    </div>
+                    <p>Portal Edukasi Layanan Inklusif Terpadu & Akomodatif (PELITA) SMAN 2 Ciamis yang berpedoman pada
+                        standar Kemendikdasmen RI.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Tautan Penting</h4>
+                    <ul>
+                        <li><a href="javascript:void(0)" onclick="openLinkModal(1)"
+                                style="cursor: pointer; text-decoration: underline;"
+                                title="Klik untuk membuka panduan resmi">Buku Panduan Resmi</a></li>
+                        <li><a href="javascript:void(0)" onclick="openLinkModal(2)"
+                                style="cursor: pointer; text-decoration: underline;"
+                                title="Klik untuk membuka regulasi pemerintah">Regulasi Pemerintah</a></li>
+                        <li><a href="javascript:void(0)" onclick="openLinkModal(3)"
+                                style="cursor: pointer; text-decoration: underline;"
+                                title="Klik untuk membuka jurnal penelitian">Jurnal Penelitian Edukasi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Kontribusi Praktik Baik</h4>
+                    <p style="font-size: 0.85rem; color: #CBD5E1; margin-bottom: 0.75rem;">Bagikan cerita mengajar,
+                        metode
+                        UDL, teknologi asistif, foto, audio podcast, atau video demonstrasi Anda (Internal & Publik).
+                    </p>
+                    <button onclick="openContributionModal()" class="btn-primary small" type="button"
+                        style="background: linear-gradient(135deg, #0284C7, #0D9488); border: none; font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.1rem; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);">
+                        <i class="ph-bold ph-plus-circle" style="font-size: 1.1rem;"></i> Bagikan Praktik Baik
+                    </button>
+                </div>
             </div>
-            <div class="footer-contact">
-                <h4>Kontribusi Praktik Baik</h4>
-                <p style="font-size: 0.85rem; color: #94A3B8; margin-bottom: 0.75rem;">Bagikan cerita mengajar, metode UDL, teknologi asistif, foto, audio podcast, atau video demonstrasi Anda (Internal & Publik).</p>
-                <button onclick="openContributionModal()" class="btn-primary small" type="button" style="background: linear-gradient(135deg, #2563EB, #0D9488); border: none; font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.1rem; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);">
-                    <i class="ph-bold ph-plus-circle" style="font-size: 1.1rem;"></i> Bagikan Praktik Baik
-                </button>
+
+            <div class="portal-footer-bottom">
+                <p>&copy; 2026 PELITA SMANDACIS • SMAN 2 Ciamis. All rights reserved.</p>
+                <span>Portal Pendidikan Inklusif Jenjang SMA</span>
             </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 PELITA SMANDACIS • SMAN 2 Ciamis. All rights reserved.</p>
         </div>
     </footer>
 
     <script src="script.js"></script>
-    
+
     <!-- Firebase Real-time Data Sync -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
         const firebaseConfig = {
-          apiKey: "AIzaSyCOMWclUga1hlFYegmVBuI7WjwEZY27xhA",
-          authDomain: "pelita-smandacis.firebaseapp.com",
-          databaseURL: "https://pelita-smandacis-default-rtdb.asia-southeast1.firebasedatabase.app",
-          projectId: "pelita-smandacis",
-          storageBucket: "pelita-smandacis.firebasestorage.app",
-          messagingSenderId: "629398383406",
-          appId: "1:629398383406:web:9050e040eedb708525e8bf"
+            apiKey: "AIzaSyCOMWclUga1hlFYegmVBuI7WjwEZY27xhA",
+            authDomain: "pelita-smandacis.firebaseapp.com",
+            databaseURL: "https://pelita-smandacis-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "pelita-smandacis",
+            storageBucket: "pelita-smandacis.firebasestorage.app",
+            messagingSenderId: "629398383406",
+            appId: "1:629398383406:web:9050e040eedb708525e8bf"
         };
 
         function applySiteData(data) {
@@ -997,17 +1471,17 @@
             // 2. Pilars Sync
             if (data.pilars) {
                 const featureCards = document.querySelectorAll('.features .feature-card');
-                if (featureCards[0] && data.pilars.p1) { if(data.pilars.p1.title) featureCards[0].querySelector('h3').textContent = data.pilars.p1.title; if(data.pilars.p1.desc) featureCards[0].querySelector('p').textContent = data.pilars.p1.desc; }
-                if (featureCards[1] && data.pilars.p2) { if(data.pilars.p2.title) featureCards[1].querySelector('h3').textContent = data.pilars.p2.title; if(data.pilars.p2.desc) featureCards[1].querySelector('p').textContent = data.pilars.p2.desc; }
-                if (featureCards[2] && data.pilars.p3) { if(data.pilars.p3.title) featureCards[2].querySelector('h3').textContent = data.pilars.p3.title; if(data.pilars.p3.desc) featureCards[2].querySelector('p').textContent = data.pilars.p3.desc; }
+                if (featureCards[0] && data.pilars.p1) { if (data.pilars.p1.title) featureCards[0].querySelector('h3').textContent = data.pilars.p1.title; if (data.pilars.p1.desc) featureCards[0].querySelector('p').textContent = data.pilars.p1.desc; }
+                if (featureCards[1] && data.pilars.p2) { if (data.pilars.p2.title) featureCards[1].querySelector('h3').textContent = data.pilars.p2.title; if (data.pilars.p2.desc) featureCards[1].querySelector('p').textContent = data.pilars.p2.desc; }
+                if (featureCards[2] && data.pilars.p3) { if (data.pilars.p3.title) featureCards[2].querySelector('h3').textContent = data.pilars.p3.title; if (data.pilars.p3.desc) featureCards[2].querySelector('p').textContent = data.pilars.p3.desc; }
             }
 
             // 3. Alur Penanganan Sync
             if (data.alur) {
                 const steps = document.querySelectorAll('.steps .step');
-                if (steps[0] && data.alur.s1) { if(data.alur.s1.title) steps[0].querySelector('h4').textContent = data.alur.s1.title; if(data.alur.s1.desc) steps[0].querySelector('p').textContent = data.alur.s1.desc; }
-                if (steps[1] && data.alur.s2) { if(data.alur.s2.title) steps[1].querySelector('h4').textContent = data.alur.s2.title; if(data.alur.s2.desc) steps[1].querySelector('p').textContent = data.alur.s2.desc; }
-                if (steps[2] && data.alur.s3) { if(data.alur.s3.title) steps[2].querySelector('h4').textContent = data.alur.s3.title; if(data.alur.s3.desc) steps[2].querySelector('p').textContent = data.alur.s3.desc; }
+                if (steps[0] && data.alur.s1) { if (data.alur.s1.title) steps[0].querySelector('h4').textContent = data.alur.s1.title; if (data.alur.s1.desc) steps[0].querySelector('p').textContent = data.alur.s1.desc; }
+                if (steps[1] && data.alur.s2) { if (data.alur.s2.title) steps[1].querySelector('h4').textContent = data.alur.s2.title; if (data.alur.s2.desc) steps[1].querySelector('p').textContent = data.alur.s2.desc; }
+                if (steps[2] && data.alur.s3) { if (data.alur.s3.title) steps[2].querySelector('h4').textContent = data.alur.s3.title; if (data.alur.s3.desc) steps[2].querySelector('p').textContent = data.alur.s3.desc; }
             }
 
             // 4. 10 Akomodasi UDL Sync
@@ -1048,27 +1522,27 @@
             // 5. Referensi Sync
             if (data.referensi) {
                 const refCards = document.querySelectorAll('#referensi .feature-card');
-                if (refCards[0] && data.referensi.r1) { if(data.referensi.r1.title) refCards[0].querySelector('h4').textContent = data.referensi.r1.title; if(data.referensi.r1.desc) refCards[0].querySelector('p').textContent = data.referensi.r1.desc; }
-                if (refCards[1] && data.referensi.r2) { if(data.referensi.r2.title) refCards[1].querySelector('h4').textContent = data.referensi.r2.title; if(data.referensi.r2.desc) refCards[1].querySelector('p').textContent = data.referensi.r2.desc; }
-                if (refCards[2] && data.referensi.r3) { if(data.referensi.r3.title) refCards[2].querySelector('h4').textContent = data.referensi.r3.title; if(data.referensi.r3.desc) refCards[2].querySelector('p').textContent = data.referensi.r3.desc; }
-                if (refCards[3] && data.referensi.r4) { if(data.referensi.r4.title) refCards[4]?.querySelector('h4') ? refCards[3].querySelector('h4').textContent = data.referensi.r4.title : null; if(data.referensi.r4.desc && refCards[3]) refCards[3].querySelector('p').textContent = data.referensi.r4.desc; }
+                if (refCards[0] && data.referensi.r1) { if (data.referensi.r1.title) refCards[0].querySelector('h4').textContent = data.referensi.r1.title; if (data.referensi.r1.desc) refCards[0].querySelector('p').textContent = data.referensi.r1.desc; }
+                if (refCards[1] && data.referensi.r2) { if (data.referensi.r2.title) refCards[1].querySelector('h4').textContent = data.referensi.r2.title; if (data.referensi.r2.desc) refCards[1].querySelector('p').textContent = data.referensi.r2.desc; }
+                if (refCards[2] && data.referensi.r3) { if (data.referensi.r3.title) refCards[2].querySelector('h4').textContent = data.referensi.r3.title; if (data.referensi.r3.desc) refCards[2].querySelector('p').textContent = data.referensi.r3.desc; }
+                if (refCards[3] && data.referensi.r4) { if (data.referensi.r4.title) refCards[4]?.querySelector('h4') ? refCards[3].querySelector('h4').textContent = data.referensi.r4.title : null; if (data.referensi.r4.desc && refCards[3]) refCards[3].querySelector('p').textContent = data.referensi.r4.desc; }
             }
 
             // 6. Workspace Sync
             if (data.workspace) {
                 window.workspaceData = data.workspace;
                 const wsCards = document.querySelectorAll('#workspace .w-card');
-                if (wsCards[0] && data.workspace.w1) { 
-                    if(data.workspace.w1.title) wsCards[0].querySelector('h4').textContent = data.workspace.w1.title; 
-                    if(data.workspace.w1.desc) wsCards[0].querySelector('p').textContent = data.workspace.w1.desc; 
+                if (wsCards[0] && data.workspace.w1) {
+                    if (data.workspace.w1.title) wsCards[0].querySelector('h4').textContent = data.workspace.w1.title;
+                    if (data.workspace.w1.desc) wsCards[0].querySelector('p').textContent = data.workspace.w1.desc;
                 }
-                if (wsCards[1] && data.workspace.w2) { 
-                    if(data.workspace.w2.title) wsCards[1].querySelector('h4').textContent = data.workspace.w2.title; 
-                    if(data.workspace.w2.desc) wsCards[1].querySelector('p').textContent = data.workspace.w2.desc; 
+                if (wsCards[1] && data.workspace.w2) {
+                    if (data.workspace.w2.title) wsCards[1].querySelector('h4').textContent = data.workspace.w2.title;
+                    if (data.workspace.w2.desc) wsCards[1].querySelector('p').textContent = data.workspace.w2.desc;
                 }
-                if (wsCards[2] && data.workspace.w3) { 
-                    if(data.workspace.w3.title) wsCards[2].querySelector('h4').textContent = data.workspace.w3.title; 
-                    if(data.workspace.w3.desc) wsCards[2].querySelector('p').textContent = data.workspace.w3.desc; 
+                if (wsCards[2] && data.workspace.w3) {
+                    if (data.workspace.w3.title) wsCards[2].querySelector('h4').textContent = data.workspace.w3.title;
+                    if (data.workspace.w3.desc) wsCards[2].querySelector('p').textContent = data.workspace.w3.desc;
                 }
             }
 
@@ -1119,12 +1593,12 @@
         try {
             const localData = JSON.parse(localStorage.getItem('pelita_site_data') || 'null');
             if (localData) applySiteData(localData);
-        } catch(e) {}
+        } catch (e) { }
 
         // Listen for cross-tab storage changes
         window.addEventListener('storage', (e) => {
             if (e.key === 'pelita_site_data' && e.newValue) {
-                try { applySiteData(JSON.parse(e.newValue)); } catch(err) {}
+                try { applySiteData(JSON.parse(e.newValue)); } catch (err) { }
             }
         });
 
@@ -1138,7 +1612,7 @@
                 const data = snapshot.val();
                 if (data) applySiteData(data);
             });
-        } catch(e) { console.warn("Firebase Remote Sync Notice:", e); }
+        } catch (e) { console.warn("Firebase Remote Sync Notice:", e); }
         // Active Tab Scroll Sync for Mobile Bottom Bar
         window.addEventListener('scroll', () => {
             const sections = ['beranda', 'panduan', 'identik', 'akomodasi'];
@@ -1146,13 +1620,13 @@
             let current = 'beranda';
             sections.forEach(sec => {
                 const el = document.getElementById(sec);
-                if(el && window.scrollY >= (el.offsetTop - 150)) {
+                if (el && window.scrollY >= (el.offsetTop - 150)) {
                     current = sec;
                 }
             });
             navItems.forEach(item => {
                 item.classList.remove('active');
-                if(item.getAttribute('href') === '#' + current) {
+                if (item.getAttribute('href') === '#' + current) {
                     item.classList.add('active');
                 }
             });
@@ -1183,4 +1657,5 @@
         </a>
     </div>
 </body>
+
 </html>

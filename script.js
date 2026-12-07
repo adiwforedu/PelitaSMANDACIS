@@ -654,3 +654,118 @@ window.closeGalleryDetailModal = function() {
     const modal = document.getElementById('galleryDetailModal');
     if(modal) modal.style.display = 'none';
 };
+
+
+// ==========================================================================
+// PELITA SMANDACIS 2.0 - PORTAL NAVIGATION, SEARCH & DYNAMIC CMS SUPPORT
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Mobile Menu Toggle & Active State for Redesigned Navy Navbar
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mainNavLinks = document.getElementById('mainNavLinks');
+    if (mainNavLinks) {
+        const navAnchors = Array.from(mainNavLinks.querySelectorAll('a'));
+        const setActiveNav = (targetHref) => {
+            navAnchors.forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === targetHref);
+            });
+        };
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mainNavLinks.classList.toggle('open');
+            });
+        }
+
+        navAnchors.forEach(link => {
+            link.addEventListener('click', () => {
+                setActiveNav(link.getAttribute('href'));
+                mainNavLinks.classList.remove('open');
+            });
+        });
+
+        // Update active nav item on scroll
+        const sections = navAnchors
+            .map(a => document.querySelector(a.getAttribute('href')))
+            .filter(Boolean);
+
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY + 140;
+            let currentId = '#beranda';
+            for (const sec of sections) {
+                if (sec.offsetTop <= scrollPos) {
+                    currentId = '#' + sec.id;
+                }
+            }
+            setActiveNav(currentId);
+        }, { passive: true });
+    }
+
+    // 2. Live Portal Search
+    const searchInput = document.getElementById('portalSearchInput');
+    const searchResults = document.getElementById('portalSearchResults');
+    const searchIndex = [
+        { title: 'Beranda', desc: 'Halaman utama portal PELITA SMANDACIS', href: '#beranda' },
+        { title: 'Alur Penanganan PDBK', desc: 'Observasi, Koordinasi, PPI, dan Evaluasi', href: '#panduan' },
+        { title: 'IDENTIK', desc: 'Instrumen Deteksi Dini & Identifikasi PDBK', href: '#identik' },
+        { title: 'Akomodasi UDL', desc: 'Strategi pembelajaran Universal Design for Learning', href: '#akomodasi' },
+        { title: 'Referensi & Regulasi', desc: 'Permendikbudristek No. 48/2023, Kemendikdasmen, CAST UDL', href: '#referensi' },
+        { title: 'Galeri Foto Praktik Baik', desc: 'Dokumentasi kegiatan kelas inklusif SMAN 2 Ciamis', href: '#galeri' },
+        { title: 'Ruang Kolaborasi', desc: 'Integrasi Google Workspace & Berbagi Praktik Baik', href: '#workspace' }
+    ];
+
+    if (searchInput && searchResults) {
+        searchInput.addEventListener('input', (e) => {
+            const q = e.target.value.trim().toLowerCase();
+            if (!q) {
+                searchResults.classList.remove('active');
+                searchResults.innerHTML = '';
+                return;
+            }
+            const matches = searchIndex.filter(item =>
+                item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+            );
+            if (matches.length === 0) {
+                searchResults.innerHTML = '<div class="search-result-item"><span>Tidak ditemukan hasil yang cocok.</span></div>';
+            } else {
+                searchResults.innerHTML = matches.map(m => `
+                    <a href="${m.href}" class="search-result-item">
+                        <strong>${m.title}</strong>
+                        <span>${m.desc}</span>
+                    </a>
+                `).join('');
+            }
+            searchResults.classList.add('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        searchResults.addEventListener('click', () => {
+            searchResults.classList.remove('active');
+        });
+    }
+
+    // 3. Apply Dynamic CMS Section Visibility & Custom Sections (if saved)
+    try {
+        const raw = localStorage.getItem('pelita_site_data');
+        if (raw) {
+            const data = JSON.parse(raw);
+            if (data.cmsSections && Array.isArray(data.cmsSections)) {
+                data.cmsSections.forEach(sec => {
+                    if (sec.targetId) {
+                        const el = document.getElementById(sec.targetId);
+                        if (el) {
+                            el.style.display = sec.visible === false ? 'none' : '';
+                        }
+                    }
+                });
+            }
+        }
+    } catch (err) {
+        console.warn('CMS Dynamic Section apply skipped:', err);
+    }
+});
