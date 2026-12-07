@@ -204,18 +204,60 @@
                         </h2>
                         
                         <div class="space-y-4 mb-8">
-                            <div class="p-4 bg-purple-50/50 rounded-xl border border-purple-200 space-y-3">
+                            <div class="p-4 bg-purple-50/50 rounded-xl border border-purple-200 space-y-4">
                                 <div>
-                                    <label class="block text-sm font-semibold text-purple-900 mb-1">URL Logo Sekolah (Navbar & Footer)</label>
-                                    <input type="url" id="logoUrl" class="w-full px-3 py-2 border rounded-md font-mono text-xs text-purple-700">
+                                    <label class="block text-sm font-semibold text-purple-900 mb-1">Logo Sekolah (Navbar & Footer)</label>
+                                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                                        <div class="w-14 h-14 bg-white rounded-lg border border-purple-200 overflow-hidden flex-shrink-0 flex items-center justify-center">
+                                            <img id="logoUrlPreview" src="" alt="Preview Logo" class="w-full h-full object-contain">
+                                        </div>
+                                        <div class="flex-1 w-full space-y-2">
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <label class="cursor-pointer px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                                                    <i class="ph ph-upload-simple text-sm"></i> Upload Gambar
+                                                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'logoUrl', 'logoUrlPreview', 400)">
+                                                </label>
+                                                <span class="text-[11px] text-slate-500">atau masukkan URL gambar di bawah:</span>
+                                            </div>
+                                            <input type="text" id="logoUrl" oninput="document.getElementById('logoUrlPreview').src = this.value" class="w-full px-3 py-2 border rounded-md font-mono text-xs text-purple-700 bg-white">
+                                        </div>
+                                    </div>
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-purple-900 mb-1">URL Gambar Ilustrasi Utama Hero</label>
-                                    <input type="url" id="heroImageUrl" class="w-full px-3 py-2 border rounded-md font-mono text-xs text-purple-700">
+                                    <label class="block text-sm font-semibold text-purple-900 mb-1">Gambar Ilustrasi Utama Hero</label>
+                                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                                        <div class="w-20 h-14 bg-white rounded-lg border border-purple-200 overflow-hidden flex-shrink-0 flex items-center justify-center">
+                                            <img id="heroImageUrlPreview" src="" alt="Preview Hero" class="w-full h-full object-cover">
+                                        </div>
+                                        <div class="flex-1 w-full space-y-2">
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <label class="cursor-pointer px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                                                    <i class="ph ph-upload-simple text-sm"></i> Upload Gambar
+                                                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'heroImageUrl', 'heroImageUrlPreview', 1200)">
+                                                </label>
+                                                <span class="text-[11px] text-slate-500">atau masukkan URL gambar di bawah:</span>
+                                            </div>
+                                            <input type="text" id="heroImageUrl" oninput="document.getElementById('heroImageUrlPreview').src = this.value" class="w-full px-3 py-2 border rounded-md font-mono text-xs text-purple-700 bg-white">
+                                        </div>
+                                    </div>
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-semibold text-purple-900 mb-1">URL Gambar Ilustrasi Alur Penanganan</label>
-                                    <input type="url" id="alurImageUrl" class="w-full px-3 py-2 border rounded-md font-mono text-xs text-purple-700">
+                                    <label class="block text-sm font-semibold text-purple-900 mb-1">Gambar Ilustrasi Alur Penanganan</label>
+                                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                                        <div class="w-20 h-14 bg-white rounded-lg border border-purple-200 overflow-hidden flex-shrink-0 flex items-center justify-center">
+                                            <img id="alurImageUrlPreview" src="" alt="Preview Alur" class="w-full h-full object-cover">
+                                        </div>
+                                        <div class="flex-1 w-full space-y-2">
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <label class="cursor-pointer px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                                                    <i class="ph ph-upload-simple text-sm"></i> Upload Gambar
+                                                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'alurImageUrl', 'alurImageUrlPreview', 1200)">
+                                                </label>
+                                                <span class="text-[11px] text-slate-500">atau masukkan URL gambar di bawah:</span>
+                                            </div>
+                                            <input type="text" id="alurImageUrl" oninput="document.getElementById('alurImageUrlPreview').src = this.value" class="w-full px-3 py-2 border rounded-md font-mono text-xs text-purple-700 bg-white">
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -637,9 +679,24 @@
 
             // Images & Gallery
             if(d.images) {
-                if (activeId !== 'logoUrl') document.getElementById('logoUrl').value = d.images.logoUrl || DEFAULT_DATA.images.logoUrl;
-                if (activeId !== 'heroImageUrl') document.getElementById('heroImageUrl').value = d.images.heroImageUrl || DEFAULT_DATA.images.heroImageUrl;
-                if (activeId !== 'alurImageUrl') document.getElementById('alurImageUrl').value = d.images.alurImageUrl || DEFAULT_DATA.images.alurImageUrl;
+                const logoVal = d.images.logoUrl || DEFAULT_DATA.images.logoUrl;
+                const heroVal = d.images.heroImageUrl || DEFAULT_DATA.images.heroImageUrl;
+                const alurVal = d.images.alurImageUrl || DEFAULT_DATA.images.alurImageUrl;
+                if (activeId !== 'logoUrl') {
+                    document.getElementById('logoUrl').value = logoVal;
+                    const lp = document.getElementById('logoUrlPreview');
+                    if (lp) lp.src = logoVal;
+                }
+                if (activeId !== 'heroImageUrl') {
+                    document.getElementById('heroImageUrl').value = heroVal;
+                    const hp = document.getElementById('heroImageUrlPreview');
+                    if (hp) hp.src = heroVal;
+                }
+                if (activeId !== 'alurImageUrl') {
+                    document.getElementById('alurImageUrl').value = alurVal;
+                    const ap = document.getElementById('alurImageUrlPreview');
+                    if (ap) ap.src = alurVal;
+                }
                 if (!document.getElementById('galleryAdminList').contains(document.activeElement)) {
                     renderGalleryAdminList(d.images.galeri || DEFAULT_DATA.images.galeri);
                 }
@@ -719,6 +776,84 @@
             loadCategoryData();
         }
 
+        // Image Upload & Compression Helpers (supports any image format)
+        function compressImageFile(file, maxDim = 1200) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type.startsWith('image/')) {
+                    reject(new Error('File harus berupa gambar.'));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+                reader.onload = (e) => {
+                    const dataUrl = e.target.result;
+                    if (file.type === 'image/svg+xml' || file.type === 'image/gif') {
+                        resolve(dataUrl);
+                        return;
+                    }
+                    const img = new Image();
+                    img.onerror = () => resolve(dataUrl);
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const outType = (file.type === 'image/png' || file.type === 'image/webp') ? file.type : 'image/jpeg';
+                        resolve(canvas.toDataURL(outType, 0.82));
+                    };
+                    img.src = dataUrl;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        window.handleImageUpload = async function(inputEl, targetInputId, previewImgId, maxDim = 1200) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) return;
+            try {
+                const dataUrl = await compressImageFile(file, maxDim);
+                const targetInput = document.getElementById(targetInputId);
+                if (targetInput) targetInput.value = dataUrl;
+                const previewImg = document.getElementById(previewImgId);
+                if (previewImg) previewImg.src = dataUrl;
+                if (window.siteData && window.siteData.images) {
+                    window.siteData.images[targetInputId] = dataUrl;
+                }
+            } catch (err) {
+                alert(err.message || 'Gagal memproses gambar.');
+            } finally {
+                inputEl.value = '';
+            }
+        };
+
+        window.handleGalleryImageUpload = async function(inputEl, idx) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) return;
+            try {
+                const dataUrl = await compressImageFile(file, 1200);
+                if (window.siteData && window.siteData.images && window.siteData.images.galeri && window.siteData.images.galeri[idx]) {
+                    window.siteData.images.galeri[idx].url = dataUrl;
+                    renderGalleryAdminList(window.siteData.images.galeri);
+                }
+            } catch (err) {
+                alert(err.message || 'Gagal memproses gambar.');
+            } finally {
+                inputEl.value = '';
+            }
+        };
+
         // Gallery Dynamic Admin Manager Functions
         window.renderGalleryAdminList = function(list) {
             const container = document.getElementById('galleryAdminList');
@@ -731,7 +866,13 @@
                     <div class="flex-1 space-y-2 w-full">
                         <input type="text" value="${item.title}" onchange="updateGalleryItem(${idx}, 'title', this.value)" placeholder="Judul Foto" class="w-full px-3 py-1.5 border rounded text-sm font-bold">
                         <input type="text" value="${item.desc}" onchange="updateGalleryItem(${idx}, 'desc', this.value)" placeholder="Keterangan Deskripsi" class="w-full px-3 py-1.5 border rounded text-xs">
-                        <input type="url" value="${item.url}" onchange="updateGalleryItem(${idx}, 'url', this.value)" placeholder="URL Gambar Foto" class="w-full px-3 py-1.5 border rounded text-xs font-mono text-purple-700">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+                            <label class="cursor-pointer px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded text-xs font-bold inline-flex items-center gap-1.5 flex-shrink-0 transition-colors">
+                                <i class="ph ph-upload-simple text-sm"></i> Upload Foto
+                                <input type="file" accept="image/*" class="hidden" onchange="handleGalleryImageUpload(this, ${idx})">
+                            </label>
+                            <input type="text" value="${item.url}" onchange="updateGalleryItem(${idx}, 'url', this.value)" placeholder="Atau tempel URL Gambar Foto" class="w-full px-3 py-1.5 border rounded text-xs font-mono text-purple-700">
+                        </div>
                     </div>
                     <button type="button" onclick="deleteGalleryItem(${idx})" class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors flex-shrink-0 font-semibold text-xs flex items-center gap-1">
                         <i class="ph ph-trash text-base"></i> Hapus
